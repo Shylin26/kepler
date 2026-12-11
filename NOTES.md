@@ -1235,3 +1235,84 @@ without a number. The rule's 40-line limit may conflict with tasks like Q2
 (weight magnitude at each of 100 iterations); not yet checked in a benchmark
 run. The runaway detector did not catch a 3.3 MB output because its lines
 differed (it only flags the same line repeated).
+
+## [11 december 2026] -- v2 scoring rules, three v2 runs, Oct 25 findings
+
+**Scoring rules, committed before any v2 output was read:**
+benchmark/v2_scoring_rules.md (82df7b2). Amendment 1 (13e571c): when
+final_sandbox_output hits its 5000-char cap, the scoring text is the SANDBOX
+RESULT of the last passing attempt in the run log (checked: that line held
+7210 chars for l2_weight_shrinkage_01, run 3). "Passing" means passed: True in
+the log's CRITIC VERDICT line. The verdict_match fields in the v2 results files
+are NOT used: they were computed against the labels set before the rules.
+The five truth labels in the rules file are still my own and not confirmed.
+
+**v2 decision (a0fe802):** batch_size_gradient_variance_01 and
+epochs_always_improve_01 were replaced by batch_size_loss_std_02 and
+l2_penalty_train_mse_02, because epochs_always_improve_01 had an ill-posed
+ground truth (see the Oct 25 correction above).
+
+**Three v2 runs (results_20261110T110541Z, T115825Z, T125643Z; committed in
+fae908c with their logs):** 15 question-runs, 7 reached a verdict, 8 did not
+(zero_init_symmetry_01 in all 3 runs; batch in runs 1 and 3; l2_penalty in
+runs 1 and 2; lr_divergence in run 3). Under the committed rules: 0 MATCH,
+0 MISS, 7 NOT COMPARABLE. These are counts from files, n is tiny, no rate is
+claimed. From the logs: 40 Critic-stage attempts, 7 passed, 33 failed. Of the
+33, 23 were crashes ("Non-zero exit code") and 10 were Critic-LLM rejections
+(run 2: 3, run 3: 7, run 1: 0); no runaway kills or no-output failures.
+
+**Why each verdict-producing run is NOT COMPARABLE (read from the code and
+the log, not re-run):**
+- run 1 lr_divergence_01: the "well-tuned" run (lr 0.01) itself diverges (loss
+  rises every epoch); rates are 0.01 vs 100, not 100x.
+- run 1 l2_weight_shrinkage_01: one weight printed per fit (2.932 vs 3.017),
+  gap about 2.8%, under the 5% rule.
+- run 2 lr_divergence_01: predictions printed, no loss; x and y drawn from one
+  running random stream, so the two fits see different data.
+- run 2 l2_weight_shrinkage_01: update has the wrong sign (errors = y - pred,
+  then weight - lr * gradient), so both fits diverge to about -2e8.
+- run 2 batch_size_loss_std_02: the loss is computed on all 1000 samples, not
+  the minibatch; printed every 10th step with only the std printed; w and b
+  initialised differently per fit; loss still falling.
+- run 3 l2_weight_shrinkage_01: w is set once before both loops, so the L2 fit
+  starts from the trained weights; gap about 0.3% (my arithmetic from sum x^2
+  and lambda 0.1; the printed tail showed 1.007 vs 1.004).
+- run 3 l2_penalty_train_mse_02: one MSE per fit (0.009111, 0.3435); theta is
+  re-drawn randomly inside each call, so inits differ.
+In 7 of 7 the experiment could not test the question, whatever the Analyst
+said. This says nothing about Analyst accuracy.
+
+**Corrections:**
+- tests/debug_failures.py labels every reason that does not start with a crash
+  or kill phrase as CRITIC-LLM-REJECTION, including passes, because it never
+  reads passed; it also prints only the last 260 chars. Critic counts I gave
+  from it earlier today are withdrawn, as is a "0 verdicts out of 10"
+  tally. The log's passed field is the source for Critic outcomes.
+
+**Examples (not rates; I have not seen the Critic prompt):**
+- Critic passed code its own reason calls faulty (run 2, l2_weight_shrinkage_01:
+  "diverges due to numerical instability, a guaranteed error condition").
+- Critic passed code that never resets the weights between fits (run 3, same
+  question).
+- Analyst said "refutes" while its reasoning says the L2 weights are smaller
+  (run 3, l2_weight_shrinkage_01): another #13 example, on a run that is not
+  comparable anyway.
+- The Coder put the L2 penalty inside the per-sample gradient in two runs
+  (run 3 l2_penalty, run 1 l2_weight), which makes the effective penalty much
+  larger than the stated lambda.
+- The Oct 24 caveat about the 40-line rule and 100-iteration tasks: run 3
+  l2_weight_shrinkage_01 printed about 200 lines. Whether the rule was in the
+  Coder prompt for that run is not verified here.
+
+**Oct 25 findings (from my session brief; not re-checked today):** three full
+v1 runs reached a verdict 2/5, 3/5, 0/5 (matches 1, 1, 0); at that point 11 of
+13 failures were Coder crashes, not Critic rejections. Coder single-attempt
+exit-0 on the Oct 25 specs: 8-9 of 15, per task 0/6 (zero_init) to 5/6
+(epochs). Coder output-size rule A/B: 9/15 vs 8/15 exit-0 with vs without it,
+neutral, kept.
+
+**Open:** v1 batch run 20261025T113158Z not read (Analyst misread or cap?);
+the fresh-venv import check for c0a0570 not finished; truth labels not
+confirmed; zero_init stays reported separately. Decision pending: report the
+NOT COMPARABLE count as a pipeline result, or change the Planner to ask for
+losses at intervals (needs its own test, rule committed first).
