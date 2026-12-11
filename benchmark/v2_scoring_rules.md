@@ -92,4 +92,14 @@ penalty cannot lower it (assuming both fits converge).
 
 ## Amendments
 
-(none yet)
+### 2026-12-11 Amendment 1: scoring text comes from the run log
+Written after reading run 3 (results_20261110T125643Z) for l2_weight_shrinkage_01
+and l2_penalty_train_mse_02, and run 1 lr_divergence_01. Applies to runs read
+from this date on. Those three stay NOT COMPARABLE.
+- final_sandbox_output in the results JSON is capped at 5000 chars. When a
+  question output reaches the cap, the scoring text is the SANDBOX RESULT of
+  the last passing attempt in the paired run log (checked: that line held
+  7210 chars for l2_weight_shrinkage_01, run 3).
+- Passing means passed: True in the log CRITIC VERDICT line. Labels from
+  tests/debug_failures.py are not used, because that script does not read
+  passed.
