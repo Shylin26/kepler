@@ -1,0 +1,144 @@
+[
+  {
+    "id": "lr_divergence_01",
+    "mechanism": "learning_rate",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Using only Python's standard library, simulate 20 steps of stochastic gradient descent (SGD) for a simple linear regression model with a target function y = 2x + 3. Perform one run with a well-tuned learning rate and another with an extremely high learning rate (100x the well-tuned rate). Print the predicted values at each step for both.",
+    "planner_hypothesis": "Using an extremely high learning rate (100x higher than a well-tuned value) causes SGD to diverge rather than converge when training a simple linear regression model on synthetic data.",
+    "coder_sandbox_valid": true,
+    "loop_success": true,
+    "final_sandbox_output": "SGD with well-tuned learning rate:\nstep 0: pred=1.091\nstep 1: pred=-3.087\nstep 2: pred=12.75\nstep 3: pred=-16.55\nstep 4: pred=-17.34\nstep 5: pred=2.016\nstep 6: pred=13.5\nstep 7: pred=-12\nstep 8: pred=-12.99\nstep 9: pred=9.438\nstep 10: pred=-4.03\nstep 11: pred=5.253\nstep 12: pred=8.923\nstep 13: pred=-7.695\nstep 14: pred=-14.4\nstep 15: pred=-4.325\nstep 16: pred=-7.499\nstep 17: pred=9.224\nstep 18: pred=22.99\nstep 19: pred=9.238\n\nSGD with extremely high learning rate:\nstep 0: pred=-313.7\nstep 1: pred=519.1\nstep 2: pred=-2.298e+04\nstep 3: pred=5.218e+05\nstep 4: pred=-9.475e+05\nstep 5: pred=2.891e+08\nstep 6: pred=6.176e+09\nstep 7: pred=1.258e+10\nstep 8: pred=-4.877e+11\nstep 9: pred=2.568e+11\nstep 10: pred=3.36e+13\nstep 11: pred=1.131e+15\nstep 12: pred=1.643e+15\nstep 13: pred=-2.681e+14\nstep 14: pred=-4.056e+16\nstep 15: pred=7.686e+17\nstep 16: pred=1.053e+16\nstep 17: pred=-5.388e+19\nstep 18: pred=4.009e+18\nstep 19: pred=-1.867e+20\n",
+    "attempts": 3,
+    "analyst_verdict": "supports",
+    "analyst_reasoning": "The SGD with the extremely high learning rate shows predictions that diverge rapidly, while the SGD with the well-tuned learning rate converges to values that are far from the correct values y = 2x + 3.",
+    "verdict_match": true,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "Could not parse judge response: {\n  \"adheres_to_task\": false,\n  \"reason\": The task asks to simulate SGD for a simple linear regression model, but the code instead diverges and prints an error message without handling it properly.\n}"
+      },
+      {
+        "attempt": 2,
+        "reason": "The task does not specify handling an error condition that is guaranteed to occur, so avoiding it by changing the learning rate is acceptable behavior."
+      },
+      {
+        "attempt": 3,
+        "reason": "The task explicitly asks to simulate stochastic gradient descent and handle the case where the error becomes extremely large by printing a message. The code correctly implements this behavior."
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "l2_weight_shrinkage_01",
+    "mechanism": "regularization",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Using only Python's standard library, simulate 5 steps of gradient descent for linear regression with and without L2 regularization. Initialize weights randomly and generate synthetic data using the equation y = 2x + 3 + noise. Print the weights after each step for both runs.",
+    "planner_hypothesis": "Adding L2 regularization reduces the magnitude of learned weights compared to training without regularization on a simple linear regression task.",
+    "coder_sandbox_valid": true,
+    "loop_success": true,
+    "final_sandbox_output": "Gradient Descent:\nStep 0: [0.42782546473161287, -34.99288326280717]\nStep 1: [-0.7458290805190129, -107.36186864879464]\nStep 2: [-3.235869024981079, -255.9877931932607]\nStep 3: [-8.46963838684115, -563.9203111535561]\nStep 4: [-19.425786456043515, -1204.4433370423362]\nStep 5: [-42.32001955908087, -2539.1317609264124]\nStep 6: [-90.12272461799286, -5322.464215913215]\nStep 7: [-189.89912028152347, -11128.784086336642]\nStep 8: [-398.12579445937126, -23243.22983859945]\nStep 9: [-832.6513966196603, -48520.82021656246]\nStep 10: [-1739.3883316505253, -101265.76748449016]\nStep 11: [-3631.4768915512545, -211326.35731949063]\nStep 12: [-7579.676072551857, -440986.3614454076]\nStep 13: [-15818.315881216928, -920211.9869440682]\nStep 14: [-33009.725048244465, -1920200.931245735]\nStep 15: [-68882.68528763758, -4006855.6215861198]\nStep 16: [-143738.03735132806, -8361032.540248264]\nStep 17: [-299937.1113938038, -17446799.63990976]\nStep 18: [-625874.3888243447, -36405874.79512748]\nStep 19: [-1306000.742909486, -75967370.6855925]\nStep 20: [-2725205.8647122737, -158519497.1912131]\nStep 21: [-5686630.838081675, -330779252.87836945]\nStep 22: [-11866172.979874188, -690229999.1614935]\nStep 23: [-24760891.366103157, -1440288180.6851451]\nStep 24: [-51668024.35261427, -3005418540.476298]\nStep 25: [-107814563.09522504, -6271342576.560586]\nStep 26: [-224974344.26369715, -13086276389.223673]\nStep 27: [-469449153.04887843, -27306852973.116875]\nStep 28: [-979589506.1095084, -56980625887.12277]\nStep 29: [-2044088466.6058154, -118900252968.50806]\nStep 30: [-4265355672.9666095, -248106614054.38544]\nStep 31: [-8900426429.398382, -517718763415.8484]\nStep 32: [-18572329411.442825, -1080312667248.719]\nStep 33: [-38754482437.74843, -2254265329914.663]\nStep 34: [-80868149368.9978, -4703927234871.959]\nStep 35: [-168745837150.10107, -9815584322451.514]\nStep 36: [-352118328136.45703, -20481969805332.367]\nStep 37: [-734757781899.7314, -42739288189591.414]\nStep 38: [-1533203343656.0493, -89183158275981.66]\nStep 39: [-3199302614963.211, -186096588338024.0]\nStep 40: [-6675916318900.912, -388323769426075.5]\nStep 41: [-13930491754207.666, -810306901636325.2]\nStep 42: [-29068459106446.824, -1690850075466355.0]\nStep 43: [-60656531709867.06, -3528260677443562.0]\nStep 44: [-126570686997786.6, -7362346069955983.0]\nStep 45: [-264112344631229.72, -1.5362850029853932e+16]\nStep 46: [-551117578968541.1, -3.2057330475527892e+16]\nStep 47: [-1150005261102934.5, -6.6893345650070136e+16]\nStep 48: [-2399691374460619.0, -1.395849132127734e+17]\nStep 49: [-5007384650690966.0, -2.912688520400991e+17]\nStep 50: [-1.0448802419690896e+16, -6.07784481976478e+17]\nStep 51: [-2.180329246139958e+16, -1.268250875244841e+18]\nStep 52: [-4.54964639068548e+16, -2.6464319676749404e+18]\nStep 53: [-9.493649785656589e+16, -5.522252967639217e+18]\nStep 54: [-1.9810195895052384e+17, -1.152316712127393e+19]\nStep 55: [-4.1337511943327763e+17, -2.4045146298608234e+19]\nStep 56: [-8.625810177331652e+17, -5.017449234543034e+19]\nStep 57: [-1.799929355142717e+18, -1.046980397148743e+20]\nStep 58: [-3.7558740766385316e+18, -2.1847115950213962e+20]\nStep 59: [-7.837302080362387e+18, -4.5587909443378486e+20]\nStep 60: [-1.6353930575283245e+19, -9.512731530119076e+20]\nStep 61: [-3.412539704592036e+19, -1.985001336297629e+21]\nStep 62: [-7.1208735917086425e+19, -4.1420598201766463e+21]\nStep 63: [-1.4858974575698153e+20, -8.643147609120472e+21]\nStep 64: [-3.100590434554619e+20, -1.8035471199413782e+22]\nStep 65: [-6.469935723946077e+20, -3.7634231890433293e+22]\nStep 66: [-1.3500676453582174e+21, -7.853054651707366e+22]\nStep 67: [-2.817157271434854e+21, -1.6386801128889115e+23]\nStep 68: [-5.878501806398367e+21, -3.419398732687796e+23]\nStep 69: [-1.2266543951317337e+22, -7.135186178890021e+23]\nStep 70: [-2.5596334825622613e+22, -1.4888840345157704e+24]\nStep 71: [-5.341132425771973e+22, -3.106822460771175e+24]\nStep 72: [-1.1145226761557993e+23, -6.482939959720564e+24]\nStep 73: [-2.3256506235865345e+23, -1.3527812114152595e+25]\nStep 74: [-4.8528853999129946e+23, -2.82281961167047e+25]\nStep 75: [-1.0126412138539526e+24, -5.89031729062462e+25]\nStep 76: [-2.1130567559126608e+24, -1.2291199069464905e+26]\nStep 77: [-4.409270324595045e+24, -2.564778213317517e+26]\nStep 78: [-9.200730051833059e+24, -5.3518678253695966e+26]\nStep 79: [-1.9198966553378351e+25, -1.116762809021896e+27]\nStep 80: [-4.006207275305338e+25, -2.33032506091151e+27]\nStep 81: [-8.359667010246048e+25, -4.8626394482713843e+27]\nStep 82: [-1.7443938298691686e+26, -1.0146765702565183e+28]\nStep 83: [-3.639989284209617e+26, -2.1173038905722935e+28]\nStep 84: [-7.595487763307766e+26, -4.418132729623626e+28]\nStep 85: [-1.5849341813401815e+27, -9.21922304279874e+28]\nStep 86: [-3.307248247196847e+27, -1.923755548197661e+29]\nStep 87: [-6.901164160228915e+27, -4.0142595444765325e+29]\nStep 88: [-1.440051160562105e+28, -8.376469508050637e+29]\nStep 89: [-3.0049239474510317e+28, -1.7478999711378093e+30]\nStep 90: [-6.270310512051613e+28, -3.64730547418246e+30]\nStep 91: [-1.308412",
+    "attempts": 2,
+    "analyst_verdict": "inconclusive",
+    "analyst_reasoning": "[DOWNGRADED: Quote not found verbatim (even after normalization) in output: '[-224974344.26369715, -690229999.1614935]'] Original reasoning: The weights learned by gradient descent are extremely large and rapidly diverging towards infinity, which is inconsistent with the hypothesis that L2 regularization would reduce their magnitudes compared to training without regularization.",
+    "verdict_match": false,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "The code does not handle errors gracefully; instead, it allows the weights to diverge to infinity."
+      },
+      {
+        "attempt": 2,
+        "reason": "The task asks for gradient descent to be simulated with and without L2 regularization, and it should handle any potential divergence gracefully. The code diverges due to numerical instability, which is a guaranteed error condition that should have been handled."
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "batch_size_loss_std_02",
+    "mechanism": "batch_size",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Simulate the training of a simple linear regression model using synthetic data. Perform 200 training steps for both batch sizes (4 and 64). Print the minibatch loss at each step and compute the standard deviation of the losses over the last 100 steps for both batch sizes.",
+    "planner_hypothesis": "The standard deviation of the minibatch loss over the last 100 training steps is lower with batch size 64 than with batch size 4 when training a simple linear regression model on synthetic data with the same learning rate.",
+    "coder_sandbox_valid": true,
+    "loop_success": true,
+    "final_sandbox_output": "Step 0: Loss = 2.984\nStep 10: Loss = 2.712\nStep 20: Loss = 2.508\nStep 30: Loss = 2.269\nStep 40: Loss = 2.053\nStep 50: Loss = 1.909\nStep 60: Loss = 1.801\nStep 70: Loss = 1.692\nStep 80: Loss = 1.58\nStep 90: Loss = 1.46\nStep 100: Loss = 1.366\nStep 110: Loss = 1.273\nStep 120: Loss = 1.174\nStep 130: Loss = 1.08\nStep 140: Loss = 1.038\nStep 150: Loss = 0.9708\nStep 160: Loss = 0.908\nStep 170: Loss = 0.8529\nStep 180: Loss = 0.7907\nStep 190: Loss = 0.7437\nStep 0: Loss = 4.65\nStep 10: Loss = 4.006\nStep 20: Loss = 3.425\nStep 30: Loss = 2.936\nStep 40: Loss = 2.509\nStep 50: Loss = 2.193\nStep 60: Loss = 1.911\nStep 70: Loss = 1.675\nStep 80: Loss = 1.489\nStep 90: Loss = 1.322\nStep 100: Loss = 1.186\nStep 110: Loss = 1.058\nStep 120: Loss = 0.9443\nStep 130: Loss = 0.8464\nStep 140: Loss = 0.7674\nStep 150: Loss = 0.6955\nStep 160: Loss = 0.6424\nStep 170: Loss = 0.587\nStep 180: Loss = 0.5397\nStep 190: Loss = 0.4951\nStandard deviation of last 100 losses (batch size 4): 0.1899\nStandard deviation of last 100 losses (batch size 64): 0.2069\n",
+    "attempts": 2,
+    "analyst_verdict": "refutes",
+    "analyst_reasoning": "The standard deviation of the minibatch loss is higher with batch size 64 (0.2069) compared to batch size 4 (0.1899), which indicates less stable training.",
+    "verdict_match": false,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 54, in <module>\n  File \"<string>\", line 47, in main\n  File \"<string>\", line 42, in train_model\nNameError: name 'statistics' is not defined\nSt"
+      },
+      {
+        "attempt": 2,
+        "reason": "The task does not specify any guaranteed error condition that should be triggered and handled. The code provided runs without crashing and correctly simulates the training of a simple linear regression model using synthetic data for both batch sizes (4 and 64), printing the minibatch loss at each step and computing the standard deviation of the losses over the last 100 steps."
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "l2_penalty_train_mse_02",
+    "mechanism": "regularization",
+    "ground_truth_verdict": "refutes",
+    "planner_task_description": "Using only Python's standard library, simulate one step of gradient descent with and without an L2 penalty on a synthetic dataset for simple linear regression. Print the resulting model parameters and predicted values.",
+    "planner_hypothesis": "Adding a large L2 penalty (lambda = 10) lowers the final training MSE compared to no penalty when fitting simple linear regression to the same data.",
+    "coder_sandbox_valid": false,
+    "loop_success": false,
+    "final_sandbox_output": "Traceback (most recent call last):\n  File \"<string>\", line 52, in <module>\n  File \"<string>\", line 28, in gradient_descent\nUnboundLocalError: cannot access local variable 'theta0' where it is not associated with a value\n",
+    "attempts": 3,
+    "analyst_verdict": null,
+    "analyst_reasoning": null,
+    "verdict_match": null,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 52, in <module>\n  File \"<string>\", line 28, in gradient_descent\nUnboundLocalError: cannot access local variable 'theta0' where it is not associated with a value"
+      },
+      {
+        "attempt": 2,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 52, in <module>\n  File \"<string>\", line 28, in gradient_descent\nUnboundLocalError: cannot access local variable 'theta0' where it is not associated with a value"
+      },
+      {
+        "attempt": 3,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 52, in <module>\n  File \"<string>\", line 28, in gradient_descent\nUnboundLocalError: cannot access local variable 'theta0' where it is not associated with a value"
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "zero_init_symmetry_01",
+    "mechanism": "weight_initialization",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Simulate one epoch of training for a simple 2-layer neural network on synthetic data using both random initialization and zero initialization. Print the loss values after each weight update.",
+    "planner_hypothesis": "Initializing all weights to zero prevents a simple 2-layer neural network from learning effectively due to symmetric gradients.",
+    "coder_sandbox_valid": false,
+    "loop_success": false,
+    "final_sandbox_output": "Random Initialization:\nTraceback (most recent call last):\n  File \"<string>\", line 55, in <module>\n  File \"<string>\", line 27, in forward_pass\n  File \"<string>\", line 27, in <listcomp>\n  File \"<string>\", line 27, in <listcomp>\nIndexError: list index out of range\n",
+    "attempts": 3,
+    "analyst_verdict": null,
+    "analyst_reasoning": null,
+    "verdict_match": null,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\nRandom Initialization:\n  File \"<string>\", line 56, in <module>\n  File \"<string>\", line 27, in forward_pass\n  File \"<string>\", line 27, in <listcomp>\n  File \"<string>\", line 27, in <listcomp>\nIndexError: list index out of range"
+      },
+      {
+        "attempt": 2,
+        "reason": "Non-zero exit code: 1. Output: Random Initialization:\nTraceback (most recent call last):\n  File \"<string>\", line 56, in <module>\n  File \"<string>\", line 27, in forward_pass\n  File \"<string>\", line 27, in <listcomp>\n  File \"<string>\", line 27, in <listcomp>\nIndexError: list index out of range"
+      },
+      {
+        "attempt": 3,
+        "reason": "Non-zero exit code: 1. Output: Random Initialization:\nTraceback (most recent call last):\n  File \"<string>\", line 55, in <module>\n  File \"<string>\", line 27, in forward_pass\n  File \"<string>\", line 27, in <listcomp>\n  File \"<string>\", line 27, in <listcomp>\nIndexError: list index out of range"
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  }
+]

@@ -1,0 +1,148 @@
+[
+  {
+    "id": "lr_divergence_01",
+    "mechanism": "learning_rate",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Simulate 20 steps of stochastic gradient descent (SGD) for a simple linear regression model using synthetic data. The model has one feature and one target variable. Use a linear equation y = mx + b as the ground truth, where m=1 and b=0. Generate random synthetic data points around this line with Gaussian noise. Initialize the model parameters to m=0 and b=0. Use a well-tuned learning rate (e.g., 0.01) for one run and an extremely high learning rate (e.g., 100 * 0.01 = 1) for another run. Print the predicted values at each step for both runs.",
+    "planner_hypothesis": "Using an extremely high learning rate (100x higher than a well-tuned value) causes SGD to diverge rather than converge, compared to a well-tuned learning rate, when training a simple linear regression model on synthetic data.",
+    "coder_sandbox_valid": false,
+    "loop_success": false,
+    "final_sandbox_output": "Learning Rate: 0.01\nStep 1: Loss 182.4, Parameters (m, b): (0, -0.02882)\nStep 2: Loss 186.4, Parameters (m, b): (-0.014, -0.04282)\nStep 3: Loss 176, Parameters (m, b): (0.0243, -0.02367)\nStep 4: Loss 64.06, Parameters (m, b): (0.6225, 0.1757)\nStep 5: Loss 63.56, Parameters (m, b): (0.6272, 0.1769)\nStep 6: Loss 430.7, Parameters (m, b): (-0.7014, -0.08882)\nStep 7: Loss 42.77, Parameters (m, b): (0.933, 0.1836)\nStep 8: Loss 66.99, Parameters (m, b): (0.5987, 0.1358)\nStep 9: Loss 53.05, Parameters (m, b): (0.7435, 0.1539)\nStep 10: Loss 51.23, Parameters (m, b): (1.34, 0.2202)\nStep 11: Loss 41.04, Parameters (m, b): (1.081, 0.1943)\nStep 12: Loss 731.9, Parameters (m, b): (3.403, 0.4054)\nStep 13: Loss 1236, Parameters (m, b): (-2.038, -0.04804)\nStep 14: Loss 7027, Parameters (m, b): (8.531, 0.765)\nStep 15: Loss 7.39e+04, Parameters (m, b): (-23.27, -1.507)\nStep 16: Loss 8.451e+05, Parameters (m, b): (83.36, 5.602)\nStep 17: Loss 1.444e+07, Parameters (m, b): (-339.3, -20.82)\nStep 18: Loss 3.344e+08, Parameters (m, b): (1639, 95.57)\nStep 19: Loss 1.012e+10, Parameters (m, b): (-9011, -496.1)\nStep 20: Loss 3.938e+11, Parameters (m, b): (5.624e+04, 2938)\nStep 21: Loss 3.937e+11, Parameters (m, b): (5.624e+04, 2880)\nStep 22: Loss 3.762e+11, Parameters (m, b): (5.506e+04, 1697)\nStep 23: Loss 3.155e+11, Parameters (m, b): (5.059e+04, -539.3)\nStep 24: Loss 2.1e+11, Parameters (m, b): (4.151e+04, -3564)\nStep 25: Loss 9.677e+10, Parameters (m, b): (2.852e+04, -6813)\nStep 26: Loss 2.494e+10, Parameters (m, b): (1.494e+04, -9529)\nStep 27: Loss 2.501e+09, Parameters (m, b): (5327, -1.113e+04)\nStep 28: Loss 1.094e+08, Parameters (m, b): (1665, -1.165e+04)\nStep 29: Loss 6.753e+07, Parameters (m, b): (1399, -1.169e+04)\nStep 30: Loss 5.086e+07, Parameters (m, b): (1238, -1.171e+04)\nStep 31: Loss 4.205e+07, Parameters (m, b): (1105, -1.172e+04)\nStep 32: Loss 3.851e+07, Parameters (m, b): (1013, -1.173e+04)\nStep 33: Loss 3.708e+07, Parameters (m, b): (914, -1.173e+04)\nStep 34: Loss 3.716e+07, Parameters (m, b): (879.4, -1.174e+04)\nStep 35: Loss 4.136e+07, Parameters (m, b): (720.4, -1.175e+04)\nStep 36: Loss 3.83e+07, Parameters (m, b): (1005, -1.173e+04)\nStep 37: Loss 2.431e+08, Parameters (m, b): (-379.8, -1.182e+04)\nStep 38: Loss 3.075e+09, Parameters (m, b): (5843, -1.145e+04)\nStep 39: Loss 1.033e+11, Parameters (m, b): (-2.789e+04, -1.332e+04)\nStep 40: Loss 3.929e+12, Parameters (m, b): (1.786e+05, -2459)\nStep 41: Loss 3.93e+12, Parameters (m, b): (1.786e+05, -2409)\nStep 42: Loss 3.764e+12, Parameters (m, b): (1.75e+05, -5932)\nStep 43: Loss 3.173e+12, Parameters (m, b): (1.613e+05, -1.282e+04)\nStep 44: Loss 2.129e+12, Parameters (m, b): (1.33e+05, -2.224e+04)\nStep 45: Loss 9.947e+11, Parameters (m, b): (9.223e+04, -3.243e+04)\nStep 46: Loss 2.641e+11, Parameters (m, b): (4.936e+04, -4.101e+04)\nStep 47: Loss 2.908e+10, Parameters (m, b): (1.874e+04, -4.611e+04)\nStep 48: Loss 1.842e+09, Parameters (m, b): (6831, -4.781e+04)\nStep 49: Loss 1.137e+09, Parameters (m, b): (5738, -4.795e+04)\nStep 50: Loss 8.559e+08, Parameters (m, b): (5075, -4.802e+04)\nStep 51: Loss 7.079e+08, Parameters (m, b): (4532, -4.808e+04)\nStep 52: Loss 6.475e+08, Parameters (m, b): (4146, -4.811e+04)\nStep 53: Loss 6.243e+08, Parameters (m, b): (3756, -4.814e+04)\nStep 54: Loss 6.262e+08, Parameters (m, b): (3581, -4.816e+04)\nStep 55: Loss 6.826e+08, Parameters (m, b): (3028, -4.82e+04)\nStep 56: Loss 6.27e+08, Parameters (m, b): (3863, -4.814e+04)\nStep 57: Loss 2.841e+09, Parameters (m, b): (-505.5, -4.841e+04)\nStep 58: Loss 2.932e+10, Parameters (m, b): (1.889e+04, -4.727e+04)\nStep 59: Loss 1.014e+12, Parameters (m, b): (-8.647e+04, -5.313e+04)\nStep 60: Loss 3.826e+13, Parameters (m, b): (5.581e+05, -1.92e+04)\nStep 61: Loss 3.826e+13, Parameters (m, b): (5.581e+05, -1.882e+04)\nStep 62: Loss 3.668e+13, Parameters (m, b): (5.473e+05, -2.96e+04)\nStep 63: Loss 3.097e+13, Parameters (m, b): (5.047e+05, -5.09e+04)\nStep 64: Loss 2.084e+13, Parameters (m, b): (4.169e+05, -8.017e+04)\nStep 65: Loss 9.775e+12, Parameters (m, b): (2.899e+05, -1.119e+05)\nStep 66: Loss 2.619e+12, Parameters (m, b): (1.561e+05, -1.387e+05)\nStep 67: Loss 2.965e+11, Parameters (m, b): (6.036e+04, -1.546e+05)\nStep 68: Loss 2.063e+10, Parameters (m, b): (2.286e+04, -1.6e+05)\nStep 69: Loss 1.274e+10, Parameters (m, b): (1.92e+04, -1.604e+05)\nStep 70: Loss 9.584e+09, Parameters (m, b): (1.698e+04, -1.607e+05)\nStep 71: Loss 7.927e+09, Parameters (m, b): (1.516e+04, -1.609e+05)\nStep 72: Loss 7.249e+09, Parameters (m, b): (1.387e+04, -1.61e+05)\nStep 73: Loss 6.991e+09, Parameters (m, b): (1.257e+04, -1.611e+05)\nStep 74: Loss 7.014e+09, Parameters (m, b): (1.196e+04, -1.611e+05)\nStep 75: Loss 7.611e+09, Parameters (m, b): (1.019e+04, -1.613e+05)\nStep 76: Loss 7.002e+09, Parameters (m, b): (1.273e+04, -1.611e+05)\nStep 77: Loss 2.909e+10, Parameters (m, b): (-895.3, -1.62e+05)\nStep 78: Loss 2.815e+11, Parameters (m, b): (5.935e+04, -1.584e+05)\nStep 79: Loss 9.817e+12, Parameters (m, b): (-2.682e+05, -1.",
+    "attempts": 3,
+    "analyst_verdict": null,
+    "analyst_reasoning": null,
+    "verdict_match": null,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 47, in <module>\n  File \"<string>\", line 35, in main\n  File \"<string>\", line 18, in sgd\nIndexError: list index out of range\nLearning Rate: 0.0"
+      },
+      {
+        "attempt": 2,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 47, in <module>\n  File \"<string>\", line 35, in main\n  File \"<string>\", line 18, in sgd\nNameError: name 'n' is not defined\nLearning Rate: 0.01"
+      },
+      {
+        "attempt": 3,
+        "reason": "The task does not specify any guaranteed error condition that should be triggered and handled. The code runs without crashing but does not solve the task as originally stated."
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "l2_weight_shrinkage_01",
+    "mechanism": "regularization",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Simulate 100 steps of gradient descent for linear regression using synthetic data. Train once with and once without L2 regularization, each with a learning rate of 0.01. Print the magnitudes of the learned weights after each step for both conditions.",
+    "planner_hypothesis": "Adding L2 regularization reduces the magnitude of learned weights compared to training without regularization on a simple linear regression task.",
+    "coder_sandbox_valid": true,
+    "loop_success": true,
+    "final_sandbox_output": "Gradient Descent without L2 Regularization:\nstep 1: weight magnitude = 0.3488\nstep 2: weight magnitude = 0.5769\nstep 3: weight magnitude = 0.7259\nstep 4: weight magnitude = 0.8234\nstep 5: weight magnitude = 0.8871\nstep 6: weight magnitude = 0.9287\nstep 7: weight magnitude = 0.956\nstep 8: weight magnitude = 0.9737\nstep 9: weight magnitude = 0.9854\nstep 10: weight magnitude = 0.993\nstep 11: weight magnitude = 0.998\nstep 12: weight magnitude = 1.001\nstep 13: weight magnitude = 1.003\nstep 14: weight magnitude = 1.005\nstep 15: weight magnitude = 1.006\nstep 16: weight magnitude = 1.006\nstep 17: weight magnitude = 1.007\nstep 18: weight magnitude = 1.007\nstep 19: weight magnitude = 1.007\nstep 20: weight magnitude = 1.007\nstep 21: weight magnitude = 1.007\nstep 22: weight magnitude = 1.007\nstep 23: weight magnitude = 1.007\nstep 24: weight magnitude = 1.007\nstep 25: weight magnitude = 1.007\nstep 26: weight magnitude = 1.007\nstep 27: weight magnitude = 1.007\nstep 28: weight magnitude = 1.007\nstep 29: weight magnitude = 1.007\nstep 30: weight magnitude = 1.007\nstep 31: weight magnitude = 1.007\nstep 32: weight magnitude = 1.007\nstep 33: weight magnitude = 1.007\nstep 34: weight magnitude = 1.007\nstep 35: weight magnitude = 1.007\nstep 36: weight magnitude = 1.007\nstep 37: weight magnitude = 1.007\nstep 38: weight magnitude = 1.007\nstep 39: weight magnitude = 1.007\nstep 40: weight magnitude = 1.007\nstep 41: weight magnitude = 1.007\nstep 42: weight magnitude = 1.007\nstep 43: weight magnitude = 1.007\nstep 44: weight magnitude = 1.007\nstep 45: weight magnitude = 1.007\nstep 46: weight magnitude = 1.007\nstep 47: weight magnitude = 1.007\nstep 48: weight magnitude = 1.007\nstep 49: weight magnitude = 1.007\nstep 50: weight magnitude = 1.007\nstep 51: weight magnitude = 1.007\nstep 52: weight magnitude = 1.007\nstep 53: weight magnitude = 1.007\nstep 54: weight magnitude = 1.007\nstep 55: weight magnitude = 1.007\nstep 56: weight magnitude = 1.007\nstep 57: weight magnitude = 1.007\nstep 58: weight magnitude = 1.007\nstep 59: weight magnitude = 1.007\nstep 60: weight magnitude = 1.007\nstep 61: weight magnitude = 1.007\nstep 62: weight magnitude = 1.007\nstep 63: weight magnitude = 1.007\nstep 64: weight magnitude = 1.007\nstep 65: weight magnitude = 1.007\nstep 66: weight magnitude = 1.007\nstep 67: weight magnitude = 1.007\nstep 68: weight magnitude = 1.007\nstep 69: weight magnitude = 1.007\nstep 70: weight magnitude = 1.007\nstep 71: weight magnitude = 1.007\nstep 72: weight magnitude = 1.007\nstep 73: weight magnitude = 1.007\nstep 74: weight magnitude = 1.007\nstep 75: weight magnitude = 1.007\nstep 76: weight magnitude = 1.007\nstep 77: weight magnitude = 1.007\nstep 78: weight magnitude = 1.007\nstep 79: weight magnitude = 1.007\nstep 80: weight magnitude = 1.007\nstep 81: weight magnitude = 1.007\nstep 82: weight magnitude = 1.007\nstep 83: weight magnitude = 1.007\nstep 84: weight magnitude = 1.007\nstep 85: weight magnitude = 1.007\nstep 86: weight magnitude = 1.007\nstep 87: weight magnitude = 1.007\nstep 88: weight magnitude = 1.007\nstep 89: weight magnitude = 1.007\nstep 90: weight magnitude = 1.007\nstep 91: weight magnitude = 1.007\nstep 92: weight magnitude = 1.007\nstep 93: weight magnitude = 1.007\nstep 94: weight magnitude = 1.007\nstep 95: weight magnitude = 1.007\nstep 96: weight magnitude = 1.007\nstep 97: weight magnitude = 1.007\nstep 98: weight magnitude = 1.007\nstep 99: weight magnitude = 1.007\nstep 100: weight magnitude = 1.007\n\nGradient Descent with L2 Regularization:\nstep 1: weight magnitude = 1.006\nstep 2: weight magnitude = 1.006\nstep 3: weight magnitude = 1.005\nstep 4: weight magnitude = 1.005\nstep 5: weight magnitude = 1.005\nstep 6: weight magnitude = 1.005\nstep 7: weight magnitude = 1.005\nstep 8: weight magnitude = 1.005\nstep 9: weight magnitude = 1.004\nstep 10: weight magnitude = 1.004\nstep 11: weight magnitude = 1.004\nstep 12: weight magnitude = 1.004\nstep 13: weight magnitude = 1.004\nstep 14: weight magnitude = 1.004\nstep 15: weight magnitude = 1.004\nstep 16: weight magnitude = 1.004\nstep 17: weight magnitude = 1.004\nstep 18: weight magnitude = 1.004\nstep 19: weight magnitude = 1.004\nstep 20: weight magnitude = 1.004\nstep 21: weight magnitude = 1.004\nstep 22: weight magnitude = 1.004\nstep 23: weight magnitude = 1.004\nstep 24: weight magnitude = 1.004\nstep 25: weight magnitude = 1.004\nstep 26: weight magnitude = 1.004\nstep 27: weight magnitude = 1.004\nstep 28: weight magnitude = 1.004\nstep 29: weight magnitude = 1.004\nstep 30: weight magnitude = 1.004\nstep 31: weight magnitude = 1.004\nstep 32: weight magnitude = 1.004\nstep 33: weight magnitude = 1.004\nstep 34: weight magnitude = 1.004\nstep 35: weight magnitude = 1.004\nstep 36: weight magnitude = 1.004\nstep 37: weight magnitude = 1.004\nstep 38: weight magnitude = 1.004\nstep 39: weight magnitude = 1.004\nstep 40: weight magnitude = 1.004\nstep 41: weight magnitude = 1.004\nstep 42: weight magnitude = 1.004\nstep 43: weight magnitude = 1.004\nstep 44: weight magnitude = 1.004\nstep 45: weight magnitude =",
+    "attempts": 3,
+    "analyst_verdict": "refutes",
+    "analyst_reasoning": "The weight magnitudes with L2 regularization are smaller than those without, which contradicts the hypothesis.",
+    "verdict_match": false,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "The task requires simulating 100 steps of gradient descent for linear regression using synthetic data. The code provided does not adhere to the task as it lacks any computation and simply prints empty lines for both conditions without performing any calculations."
+      },
+      {
+        "attempt": 2,
+        "reason": "The task does not specify any guaranteed error conditions that should be triggered and handled. The code provided runs without crashing and correctly simulates the gradient descent process for both L2 regularization and no regularization."
+      },
+      {
+        "attempt": 3,
+        "reason": "The task does not specify any guaranteed error condition that should be triggered and handled. Therefore, the code should avoid silently changing numbers, conditions, or requirements to avoid an error."
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "batch_size_loss_std_02",
+    "mechanism": "batch_size",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Using only Python's standard library, simulate 100 steps of gradient descent for a simple linear regression model on synthetic data. Run this simulation once with a batch size of 4 and once with a batch size of 64. Print the minibatch loss after each step for both batch sizes.",
+    "planner_hypothesis": "The standard deviation of the minibatch loss over the last 100 training steps is lower with batch size 64 than with batch size 4 when training a simple linear regression model.",
+    "coder_sandbox_valid": false,
+    "loop_success": false,
+    "final_sandbox_output": "step 0 (batch size 4): loss = 2.248\nstep 1 (batch size 4): loss = 28.88\nstep 2 (batch size 4): loss = 448.6\nstep 3 (batch size 4): loss = 6978\nstep 4 (batch size 4): loss = 1.085e+05\nstep 5 (batch size 4): loss = 1.688e+06\nstep 6 (batch size 4): loss = 2.625e+07\nstep 7 (batch size 4): loss = 4.081e+08\nstep 8 (batch size 4): loss = 6.344e+09\nstep 9 (batch size 4): loss = 9.867e+10\nstep 10 (batch size 4): loss = 1.535e+12\nstep 11 (batch size 4): loss = 2.388e+13\nstep 12 (batch size 4): loss = 3.713e+14\nstep 13 (batch size 4): loss = 5.774e+15\nstep 14 (batch size 4): loss = 8.978e+16\nstep 15 (batch size 4): loss = 1.396e+18\nstep 16 (batch size 4): loss = 2.171e+19\nstep 17 (batch size 4): loss = 3.376e+20\nstep 18 (batch size 4): loss = 5.25e+21\nstep 19 (batch size 4): loss = 8.161e+22\nstep 20 (batch size 4): loss = 1.269e+24\nstep 21 (batch size 4): loss = 1.974e+25\nstep 22 (batch size 4): loss = 3.07e+26\nstep 23 (batch size 4): loss = 4.775e+27\nstep 24 (batch size 4): loss = 7.426e+28\nstep 25 (batch size 4): loss = 1.155e+30\nstep 26 (batch size 4): loss = 1.797e+31\nstep 27 (batch size 4): loss = 2.795e+32\nstep 28 (batch size 4): loss = 4.345e+33\nstep 29 (batch size 4): loss = 6.756e+34\nstep 30 (batch size 4): loss = 1.051e+36\nstep 31 (batch size 4): loss = 1.635e+37\nstep 32 (batch size 4): loss = 2.543e+38\nstep 33 (batch size 4): loss = 3.955e+39\nstep 34 (batch size 4): loss = 6.15e+40\nstep 35 (batch size 4): loss = 9.567e+41\nstep 36 (batch size 4): loss = 1.488e+43\nstep 37 (batch size 4): loss = 2.314e+44\nstep 38 (batch size 4): loss = 3.599e+45\nstep 39 (batch size 4): loss = 5.598e+46\nstep 40 (batch size 4): loss = 8.706e+47\nstep 41 (batch size 4): loss = 1.354e+49\nstep 42 (batch size 4): loss = 2.106e+50\nstep 43 (batch size 4): loss = 3.274e+51\nstep 44 (batch size 4): loss = 5.092e+52\nstep 45 (batch size 4): loss = 7.92e+53\nstep 46 (batch size 4): loss = 1.231e+55\nstep 47 (batch size 4): loss = 1.915e+56\nstep 48 (batch size 4): loss = 2.978e+57\nstep 49 (batch size 4): loss = 4.629e+58\nstep 50 (batch size 4): loss = 7.201e+59\nstep 51 (batch size 4): loss = 1.12e+61\nstep 52 (batch size 4): loss = 1.742e+62\nstep 53 (batch size 4): loss = 2.71e+63\nstep 54 (batch size 4): loss = 4.215e+64\nstep 55 (batch size 4): loss = 6.555e+65\nstep 56 (batch size 4): loss = 1.02e+67\nstep 57 (batch size 4): loss = 1.586e+68\nstep 58 (batch size 4): loss = 2.466e+69\nstep 59 (batch size 4): loss = 3.837e+70\nstep 60 (batch size 4): loss = 5.968e+71\nstep 61 (batch size 4): loss = 9.28e+72\nstep 62 (batch size 4): loss = 1.443e+74\nstep 63 (batch size 4): loss = 2.245e+75\nstep 64 (batch size 4): loss = 3.489e+76\nstep 65 (batch size 4): loss = 5.426e+77\nstep 66 (batch size 4): loss = 8.439e+78\nstep 67 (batch size 4): loss = 1.312e+80\nstep 68 (batch size 4): loss = 2.042e+81\nstep 69 (batch size 4): loss = 3.175e+82\nstep 70 (batch size 4): loss = 4.938e+83\nstep 71 (batch size 4): loss = 7.68e+84\nstep 72 (batch size 4): loss = 1.195e+86\nstep 73 (batch size 4): loss = 1.859e+87\nstep 74 (batch size 4): loss = 2.891e+88\nstep 75 (batch size 4): loss = 4.498e+89\nstep 76 (batch size 4): loss = 6.997e+90\nstep 77 (batch size 4): loss = 1.088e+92\nstep 78 (batch size 4): loss = 1.692e+93\nstep 79 (batch size 4): loss = 2.632e+94\nstep 80 (batch size 4): loss = 4.094e+95\nstep 81 (batch size 4): loss = 6.368e+96\nstep 82 (batch size 4): loss = 9.904e+97\nstep 83 (batch size 4): loss = 1.541e+99\nstep 84 (batch size 4): loss = 2.396e+100\nstep 85 (batch size 4): loss = 3.727e+101\nstep 86 (batch size 4): loss = 5.797e+102\nstep 87 (batch size 4): loss = 9.009e+103\nstep 88 (batch size 4): loss = 1.401e+105\nstep 89 (batch size 4): loss = 2.179e+106\nstep 90 (batch size 4): loss = 3.389e+107\nstep 91 (batch size 4): loss = 5.27e+108\nstep 92 (batch size 4): loss = 8.194e+109\nstep 93 (batch size 4): loss = 1.275e+111\nstep 94 (batch size 4): loss = 1.983e+112\nstep 95 (batch size 4): loss = 3.085e+113\nstep 96 (batch size 4): loss = 4.798e+114\nstep 97 (batch size 4): loss = 7.463e+115\nstep 98 (batch size 4): loss = 1.16e+117\nstep 99 (batch size 4): loss = 1.804e+118\nstep 0 (batch size 64): loss = 6.846\nstep 1 (batch size 64): loss = 5.922\nstep 2 (batch size 64): loss = 5.204\nstep 3 (batch size 64): loss = 4.664\nstep 4 (batch size 64): loss = 4.283\nstep 5 (batch size 64): loss = 4.047\nstep 6 (batch size 64): loss = 3.942\nstep 7 (batch size 64): loss = 3.967\nstep 8 (batch size 64): loss = 4.119\nstep 9 (batch size 64): loss = 4.4\nstep 10 (batch size 64): loss = 4.818\nstep 11 (batch size 64): loss = 5.384\nstep 12 (batch size 64): loss = 6.112\nstep 13 (batch size 64): loss = 7.025\nstep 14 (batch size 64): loss = 8.149\nstep 15 (batch size 64): loss = 9.515\nstep 16 (batch size 64): loss = 11.16\nstep 17 (batch size 64): loss = 13.15\nstep 18 (batch size 64): loss = 15.52\nstep 19 (batch size 64): loss = 18.34\nstep 20 (batch size 64): loss = 21.72\nstep 21 (batch size 64): loss = 25.73\nstep 22 (batch size 64): loss = 30.5\nstep 23 (batch size 64): loss = 36.18\nstep 24 (batch size 64)",
+    "attempts": 3,
+    "analyst_verdict": null,
+    "analyst_reasoning": null,
+    "verdict_match": null,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "The task does not describe any guaranteed error condition that should be triggered and handled. The code runs without crashing and follows the instruction to print the minibatch loss after each step for both batch sizes."
+      },
+      {
+        "attempt": 2,
+        "reason": "The task does not describe any guaranteed error condition that should be triggered and handled. Instead, it asks for a simulation of gradient descent using synthetic data with batch sizes of 4 and 64."
+      },
+      {
+        "attempt": 3,
+        "reason": "The task does not describe any guaranteed error condition that should be triggered and handled. The code provided runs without crashing and accurately simulates 100 steps of gradient descent for a linear regression model with both batch sizes."
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "l2_penalty_train_mse_02",
+    "mechanism": "regularization",
+    "ground_truth_verdict": "refutes",
+    "planner_task_description": "Using only Python's standard library, generate synthetic data for a simple linear regression problem. Fit a linear model with and without an L2 penalty (lambda = 10). Calculate and print the final training MSE for both models.",
+    "planner_hypothesis": "A large L2 penalty (lambda = 10) will lower the final training Mean Squared Error (MSE) compared to no penalty when fitting simple linear regression.",
+    "coder_sandbox_valid": true,
+    "loop_success": true,
+    "final_sandbox_output": "MSE without penalty: 0.009111\nMSE with penalty: 0.3435\n",
+    "attempts": 2,
+    "analyst_verdict": "refutes",
+    "analyst_reasoning": "The MSE with penalty (0.3435) is higher than the MSE without penalty (0.009111), which refutes the hypothesis that a large L2 penalty will lower the final training Mean Squared Error compared to no penalty.",
+    "verdict_match": true,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "The code avoids the guaranteed error condition by changing the step size for updating theta, which prevents divergence."
+      },
+      {
+        "attempt": 2,
+        "reason": "The task does not describe any guaranteed error condition that should be triggered and handled. The code correctly generates synthetic data, fits a linear model with and without an L2 penalty, and calculates the final training MSE for both models."
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "zero_init_symmetry_01",
+    "mechanism": "weight_initialization",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Simulate training of a simple 2-layer neural network on synthetic data with weights initialized to zero and another with small random values. Measure the loss after each epoch and print it.",
+    "planner_hypothesis": "Initializing all weights to zero prevents a simple 2-layer neural network from learning effectively, due to symmetric gradients.",
+    "coder_sandbox_valid": false,
+    "loop_success": false,
+    "final_sandbox_output": "Training with zero-initialized weights:\nTraceback (most recent call last):\n  File \"<string>\", line 56, in <module>\n  File \"<string>\", line 33, in train_neural_network\n  File \"<string>\", line 13, in forward_propagation\n  File \"<string>\", line 13, in <listcomp>\nTypeError: can't multiply sequence by non-int of type 'list'\n",
+    "attempts": 3,
+    "analyst_verdict": null,
+    "analyst_reasoning": null,
+    "verdict_match": null,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 43, in <module>\nNameError: name 'np' is not defined"
+      },
+      {
+        "attempt": 2,
+        "reason": "Non-zero exit code: 1. Output: Training with zero-initialized weights:\nTraceback (most recent call last):\n  File \"<string>\", line 56, in <module>\n  File \"<string>\", line 33, in train_neural_network\n  File \"<string>\", line 13, in forward_propagation\nTypeError: 'int' object is not iterable"
+      },
+      {
+        "attempt": 3,
+        "reason": "Non-zero exit code: 1. Output: Training with zero-initialized weights:\nTraceback (most recent call last):\n  File \"<string>\", line 56, in <module>\n  File \"<string>\", line 33, in train_neural_network\n  File \"<string>\", line 13, in forward_propagation\n  File \"<string>\", line 13, in <listcomp>\nTypeError: can't multiply sequence by non-int of type 'list'"
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  }
+]

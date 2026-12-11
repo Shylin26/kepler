@@ -1,0 +1,144 @@
+[
+  {
+    "id": "lr_divergence_01",
+    "mechanism": "learning_rate",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Implement a simple linear regression model using gradient descent. Train the model with synthetic data for 10 epochs using both a well-tuned learning rate (e.g., 0.01) and an extremely high learning rate (e.g., 100x the well-tuned rate). Print the loss value at each epoch for both.",
+    "planner_hypothesis": "Using an extremely high learning rate causes SGD to diverge rather than converge when training a simple linear regression model on synthetic data.",
+    "coder_sandbox_valid": true,
+    "loop_success": true,
+    "final_sandbox_output": "Training with learning rate 0.01:\nEpoch 1: Loss = 0.7877\nEpoch 2: Loss = 1.14\nEpoch 3: Loss = 1.886\nEpoch 4: Loss = 3.613\nEpoch 5: Loss = 7.463\nEpoch 6: Loss = 15.25\nEpoch 7: Loss = 29.31\nEpoch 8: Loss = 51.89\nEpoch 9: Loss = 84.48\nEpoch 10: Loss = 128.4\n\nTraining with learning rate 100:\nEpoch 1: Loss = 8.41e+06\nEpoch 2: Loss = 3.058e+14\nEpoch 3: Loss = 7.871e+21\nEpoch 4: Loss = 1.16e+29\nEpoch 5: Loss = 4.233e+36\nEpoch 6: Loss = 1.136e+44\nEpoch 7: Loss = 1.618e+51\nEpoch 8: Loss = 5.835e+58\nEpoch 9: Loss = 1.637e+66\nEpoch 10: Loss = 2.285e+73\n",
+    "attempts": 1,
+    "analyst_verdict": "supports",
+    "analyst_reasoning": "The training with a learning rate of 100 shows extremely high and rapidly increasing loss values, diverging away from convergence. This directly supports the hypothesis that an extremely high learning rate causes SGD to diverge.",
+    "verdict_match": true,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "The task does not guarantee an error condition that should be triggered and handled. Instead, it asks for the implementation of a linear regression model using gradient descent with both a well-tuned learning rate and an extremely high learning rate."
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "l2_weight_shrinkage_01",
+    "mechanism": "regularization",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Using only Python's standard library, simulate 10 epochs of batch gradient descent for a linear regression model with both L2 regularization and no regularization. Use synthetic data where the true weight is known to be 3. Generate 100 samples with noise and learn a single weight parameter. Compare the magnitudes of the learned weights after 10 epochs.",
+    "planner_hypothesis": "Adding L2 regularization reduces the magnitude of learned weights compared to training without regularization on a simple linear regression task.",
+    "coder_sandbox_valid": true,
+    "loop_success": true,
+    "final_sandbox_output": "Weight with L2 regularization: 2.932\nWeight without regularization: 3.017\n",
+    "attempts": 3,
+    "analyst_verdict": "supports",
+    "analyst_reasoning": "The magnitude of the learned weight with L2 regularization (2.932) is smaller compared to the magnitude of the learned weight without regularization (3.017). This supports the hypothesis that adding L2 regularization reduces the magnitude of learned weights.",
+    "verdict_match": true,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"<string>\", line 13, in <listcomp>\nAttributeError: module 'random' has no attribute 'normal'"
+      },
+      {
+        "attempt": 2,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 13, in <module>\n  File \"<string>\", line 13, in <listcomp>\nAttributeError: module 'random' has no attribute 'normal'"
+      },
+      {
+        "attempt": 3,
+        "reason": "The task does not explicitly ask for handling a guaranteed error condition that would cause an infinite loop or similar issue. Instead, it asks to compare the magnitudes of the learned weights after 10 epochs, which is achieved in the provided code."
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "batch_size_loss_std_02",
+    "mechanism": "batch_size",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Using Python's standard library, simulate 100 steps of gradient descent for a simple linear regression model with batch sizes of 64 and 4. Track the loss at each step and calculate the standard deviation of the last 100 losses for each batch size. Print the final standard deviations.",
+    "planner_hypothesis": "The standard deviation of the minibatch loss over the last 100 training steps is lower with batch size 64 than with batch size 4 when training a simple linear regression model on synthetic data.",
+    "coder_sandbox_valid": false,
+    "loop_success": false,
+    "final_sandbox_output": "Traceback (most recent call last):\n  File \"<string>\", line 43, in <module>\n  File \"<string>\", line 43, in <dictcomp>\n  File \"<string>\", line 36, in gradient_descent\n  File \"/usr/local/lib/python3.11/statistics.py\", line 918, in stdev\n    raise StatisticsError('stdev requires at least two data points')\ndiverged at step 19\ndiverged at step 1\nstatistics.StatisticsError: stdev requires at least two data points\n",
+    "attempts": 3,
+    "analyst_verdict": null,
+    "analyst_reasoning": null,
+    "verdict_match": null,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 39, in <module>\n  File \"<string>\", line 39, in <dictcomp>\n  File \"<string>\", line 21, in gradient_descent\n  File \"<string>\", line 21, in <listcomp>\n  File \"<string>\", line 21, in <genexpr>\nNameError: cannot access free variable 'theta' where it is not associated with a value in enclosing scope"
+      },
+      {
+        "attempt": 2,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 40, in <module>\n  File \"<string>\", line 40, in <dictcomp>\n  File \"<string>\", line 30, in gradient_descent\n  File \"<string>\", line 30, in <genexpr>\nOverflowError: (34, 'Numerical result out of range')"
+      },
+      {
+        "attempt": 3,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 43, in <module>\n  File \"<string>\", line 43, in <dictcomp>\n  File \"<string>\", line 36, in gradient_descent\n  File \"/usr/local/lib/python3.11/s"
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "l2_penalty_train_mse_02",
+    "mechanism": "regularization",
+    "ground_truth_verdict": "refutes",
+    "planner_task_description": "Using only Python's standard library, generate synthetic data for a simple linear relationship. Fit a linear regression model with and without a large L2 penalty (lambda = 10). Calculate and print the final mean squared error (MSE) for both models.",
+    "planner_hypothesis": "Adding a large L2 penalty (lambda = 10) lowers the final training MSE compared to no penalty when fitting simple linear regression.",
+    "coder_sandbox_valid": false,
+    "loop_success": false,
+    "final_sandbox_output": "Traceback (most recent call last):\n  File \"<string>\", line 18, in <module>\n  File \"<string>\", line 18, in <genexpr>\nNameError: name 'xi' is not defined. Did you mean: 'i'?\n",
+    "attempts": 3,
+    "analyst_verdict": null,
+    "analyst_reasoning": null,
+    "verdict_match": null,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 18, in <module>\n  File \"<string>\", line 18, in <genexpr>\nNameError: name 'xi' is not defined. Did you mean: 'i'?"
+      },
+      {
+        "attempt": 2,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 18, in <module>\n  File \"<string>\", line 18, in <genexpr>\nNameError: name 'xi' is not defined. Did you mean: 'i'?"
+      },
+      {
+        "attempt": 3,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 18, in <module>\n  File \"<string>\", line 18, in <genexpr>\nNameError: name 'xi' is not defined. Did you mean: 'i'?"
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  },
+  {
+    "id": "zero_init_symmetry_01",
+    "mechanism": "weight_initialization",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Using only Python's standard library, simulate 10 epochs of training for a 2-layer neural network with one input neuron, one hidden layer with 3 neurons, and one output neuron. Initialize weights to zero or small random values (standard normal distribution) and propagate through a single batch of synthetic data. Print the loss per epoch.",
+    "planner_hypothesis": "Initializing all weights to zero instead of small random values prevents a simple 2-layer neural network from learning effectively, due to symmetric gradients.",
+    "coder_sandbox_valid": false,
+    "loop_success": false,
+    "final_sandbox_output": "Traceback (most recent call last):\n  File \"<string>\", line 56, in <module>\n  File \"<string>\", line 56, in <listcomp>\nNameError: name 'w' is not defined. Did you mean: 'dw'?\n",
+    "attempts": 3,
+    "analyst_verdict": null,
+    "analyst_reasoning": null,
+    "verdict_match": null,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 56, in <module>\n  File \"<string>\", line 56, in <listcomp>\nNameError: name 'w' is not defined. Did you mean: 'dw'?"
+      },
+      {
+        "attempt": 2,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 56, in <module>\n  File \"<string>\", line 56, in <listcomp>\nNameError: name 'w' is not defined. Did you mean: 'dw'?"
+      },
+      {
+        "attempt": 3,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 56, in <module>\n  File \"<string>\", line 56, in <listcomp>\nNameError: name 'w' is not defined. Did you mean: 'dw'?"
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  }
+]
