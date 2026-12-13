@@ -1490,3 +1490,21 @@ agents/planner/planner_agent.py line 34, so the NEW arm's rule had an anchor to
 attach to. Not checked: that the patched ollama.generate is the call
 plan_experiment actually makes, or the final prompt text. The result stays
 "not adopted" (14/15 vs the 15 needed).
+
+## [14 december 2026] -- Critic scoring set up (blinded sheet generated, scoring pending)
+
+Plan for human scoring of the Critic's adherence verdicts (the design doc's
+reliability step; planner_sound_human_judgment and critic_correct_human_judgment
+are still None in every results file). Rubric: benchmark/critic_scoring_rubric.md
+(e7c7df3), Amendment 1 sample count (1a86b26), Amendment 2 setup (9647a4a, setup
+choices delegated to Claude in session), generator benchmark/make_critic_sheet.py
+(d89f75f), all committed before the sheet was generated.
+
+Sample: 18 adherence verdicts (8 passed, 10 rejected) in the four v2 run logs.
+Sheet: ~/kepler_critic_scoring/critic_sheet.md, 18 rows shuffled with seed
+20261214, no verdicts shown; key in critic_key.json in the same folder, chmod 000
+until scoring is finished. Both are outside the repo and are committed together
+after scoring. One rater, no agreement statistic. Blinding is imperfect: some
+Critic reasons were read earlier in the session.
+
+Status: sheet generated, scoring not started.
