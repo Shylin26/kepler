@@ -103,3 +103,15 @@ from this date on. Those three stay NOT COMPARABLE.
 - Passing means passed: True in the log CRITIC VERDICT line. Labels from
   tests/debug_failures.py are not used, because that script does not read
   passed.
+
+### 2026-12-13 Amendment 2: truth labels confirmed, lr_divergence both-converge case
+Written after reading all three v2 runs and the full justification text for
+lr_divergence_01 and zero_init_symmetry_01. Applies to runs read from this
+date on. Nothing above is edited.
+- Labels: all five confirmed as written in sections 1 to 5.
+- lr_divergence_01: the label assumes "well-tuned" means a rate above about
+  0.02/L (L = largest Hessian eigenvalue), so that 100x exceeds the stability
+  limit 2/L. If both the tuned run and the 100x run converge, the run is
+  NOT COMPARABLE (the tuned rate was too small to test the claim), not a MISS.
+- zero_init_symmetry_01: the label is about symmetry (identical hidden units),
+  not about whether the loss falls. Still reported separately.
