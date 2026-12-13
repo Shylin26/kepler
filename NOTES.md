@@ -1412,3 +1412,16 @@ mistake (#22 and #23, 38 seconds apart, identical bodies); #23 closed as a
 duplicate. Cause of the double filing not determined. No code changed yet: the
 one-line fix, adding "passed" to the entry, is next, with a stubbed check that
 the last entry's passed equals loop_success before any commit.
+
+## [13 december 2026] -- How the v2 runs were launched is not recorded in the repo
+
+benchmark/run_benchmark.py imports only the v1 PLANTED_QUESTIONS, and no .py file
+in the repo references PLANTED_QUESTIONS_V2 except its own definition. The three
+v2 runs (results_20261110T110541Z, T115825Z, T125643Z) ran the v2 questions, so
+they were started some other way. The zsh history has a one-off command from an
+earlier run (python -c importing benchmark.run_benchmark as rb, assigning a
+filtered list to rb.PLANTED_QUESTIONS, calling rb.run_benchmark(), tee to
+run_log_q1q5_*), which shows the runner reads a module-level list that can be
+reassigned. It has no command that launched the v2 runs. The v2 launch method is
+unrecovered, so those runs cannot be repeated from the repo as it stands.
+Fix: a committed v2 runner (next).
