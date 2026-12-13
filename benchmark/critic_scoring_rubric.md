@@ -36,3 +36,16 @@ adherence verdicts (8 passed, 10 rejected): run 1 2+0, run 2 3+3, run 3 2+7,
 run 4 1+0. Run 4 was read from the full local log (26.6 MB, not in git), not
 the trimmed copy. The 10 rejections include one judge-parse failure (run 2,
 lr_divergence_01 attempt 1); it stays in the sample.
+
+### 2026-12-14 Amendment 2: sheet and scoring setup (decided by Claude, delegated in session)
+Written before the sheet exists. Format: markdown file I fill in alone. Each row
+shows the task description, the code, and the sandbox output capped by
+cap_output (24000 chars, the text the Critic saw). No verdict, reason or run
+label is shown; rows are shuffled with seed 20261214 and identified by number
+only. The key (row -> run, question, attempt, Critic passed and reason) is a
+separate file and is not opened until every row has an A and a B label.
+Files live in ~/kepler_critic_scoring/ (not in git until scoring is done; then
+the filled sheet and the key are committed together). Question A is answered
+from the task description and the code only. Question B uses C1, C4 and the
+stated-numbers check from v2_scoring_rules.md. Generator:
+benchmark/make_critic_sheet.py, committed before it is run.
