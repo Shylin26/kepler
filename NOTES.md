@@ -1401,3 +1401,14 @@ not a rate). Candidate (b), not started: change the Planner to ask for losses
 at intervals and for matching inits. Per the usual process the decision rule,
 including how many extra comparable specs count as an improvement, is written
 and committed before any run. The (a) count is the baseline for it.
+
+## [13 december 2026] -- Issue #22: critic_history omits the Critic passed field
+
+Filed #22: benchmark/run_benchmark.py lines 77-80 build critic_history entries
+with only attempt and reason, dropping the Critic's passed field (the run logs
+print it on every CRITIC VERDICT line). tests/debug_failures.py (fc0bd0c)
+infers PASSED from loop_success meanwhile. The issue was created twice by
+mistake (#22 and #23, 38 seconds apart, identical bodies); #23 closed as a
+duplicate. Cause of the double filing not determined. No code changed yet: the
+one-line fix, adding "passed" to the entry, is next, with a stubbed check that
+the last entry's passed equals loop_success before any commit.
