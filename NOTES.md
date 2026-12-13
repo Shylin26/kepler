@@ -1316,3 +1316,26 @@ the fresh-venv import check for c0a0570 not finished; truth labels not
 confirmed; zero_init stays reported separately. Decision pending: report the
 NOT COMPARABLE count as a pipeline result, or change the Planner to ask for
 losses at intervals (needs its own test, rule committed first).
+
+## [13 december 2026] -- v1 batch run 20261025T113158Z read: capped output kept both curves
+
+**Question:** was the Oct 25 batch_size_gradient_variance_01 "inconclusive"
+(truth: supports) an Analyst misread, or a cut of the large-batch curve by the
+cap? Log run_log_20261025T160623.txt is paired with
+results_20261025T113158Z.json (the log names it on line 720).
+
+**Evidence:** the output was 726,312 chars, 10,000 lines per batch size;
+"batch size 10" first appears at char 358,571. cap_output keeps the first and
+last 12,000 chars. Applying it to the logged output gave 24,037 chars with 346
+"batch size 2" lines (steps 0-346, head) and 325 "batch size 10" lines (steps
+about 9675-9999, tail). The Analyst's reasoning says the output has only a
+batch size 10 curve and "lacks any information" about batch size 2.
+
+**Reading:** that claim is false for the capped text, so this looks like a
+misread, not a cap cut. Separately, the capped text compares early training
+(batch 2) with late training (batch 10), so even a correct reading had a
+weak comparison. I did not confirm the Analyst prompt's exact input beyond
+the cap_output call.
+
+**Probable cause of the huge output (hypothesis):** per-step printing for
+10,000 steps; this run predates the Coder output-size rule.
