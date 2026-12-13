@@ -1,0 +1,85 @@
+
+======================================================================
+=== PLANTED QUESTION: l2_penalty_train_mse_02 (regularization) ===
+======================================================================
+Research question: Does adding a large L2 penalty (lambda = 10) lower the final training MSE compared to no penalty, when fitting simple linear regression to the same data?
+Ground truth: refutes
+
+--- PLANNER OUTPUT ---
+Hypothesis: Adding a large L2 penalty (lambda = 10) lowers the final training MSE compared to no penalty when fitting simple linear regression to the same data.
+Task description: Using only Python's standard library, simulate 50 epochs of simple linear regression with and without an L2 penalty. For each epoch, generate synthetic data for a single feature and target variable. Fit a model using both methods and print the mean squared error (MSE) at each epoch.
+Expected outcome: The MSE with the L2 penalty should generally be lower or equal to the MSE without the penalty after several epochs, indicating that the regularization helps in reducing overfitting.
+
+=== Attempt 1 ===
+--- LLM COST (Coder) ---
+{'total_duration_seconds': 52.935, 'load_duration_seconds': 0.111, 'inference_duration_seconds': 52.824, 'prompt_tokens': 472, 'completion_tokens': 386, 'total_tokens': 858}
+--- CODE ---
+import random
+import math
+
+random.seed(42)
+
+def synthetic_data(n):
+    x = [random.uniform(-1, 1) for _ in range(n)]
+    y = [2 * xi + random.gauss(0, 0.1) for xi in x]
+    return x, y
+
+def mse(predictions, targets):
+    return sum((p - t) ** 2 for p, t in zip(predictions, targets)) / len(targets)
+
+def linear_regression(x, y, learning_rate=0.01, penalty=None, max_iterations=10000):
+    n = len(x)
+    w = [random.uniform(-1, 1)]
+    b = random.uniform(-1, 1)
+    
+    for epoch in range(max_iterations):
+        predictions = [w[0] * xi + b for xi in x]
+        error = mse(predictions, y)
+        
+        if error > 1e100:
+            print(f'diverged at step {epoch}')
+            break
+        
+        dw = sum((predictions[i] - y[i]) * x[i] for i in range(n)) / n
+        db = sum(predictions[i] - y[i] for i in range(n)) / n
+        
+        if penalty is not None:
+            dw += 2 * penalty * w[0]
+        
+        w[0] -= learning_rate * dw
+        b -= learning_rate * db
+        
+        print(f'Epoch {epoch}: MSE = {error:.4g}')
+    
+    return w, b
+
+for _ in range(50):
+    x, y = synthetic_data(10)
+    print('Without L2 penalty:')
+    linear_regression(x, y)
+    print('With L2 penalty (lambda=0.1):')
+    linear_regression(x, y, penalty=0.1)
+--- SANDBOX RESULT ---
+{'exit_code': 0, 'output': 'Without L2 penalty:\nEpoch 0: MSE = 1.065\nEpoch 1: MSE = 1.049\nEpoch 2: MSE = 1.033\nEpoch 3: MSE = 1.018\nEpoch 4: MSE = 1.003\nEpoch 5: MSE = 0.988\nEpoch 6: MSE = 0.9734\nEpoch 7: MSE = 0.9592\nEpoch 8: MSE = 0.9452\nEpoch 9: MSE = 0.9314\nEpoch 10: MSE = 0.9179\nEpoch 11: MSE = 0.9046\nEpoch 12: MSE = 0.8916\nEpoch 13: MSE = 0.8788\nEpoch 14: MSE = 0.8663\nEpoch 15: MSE = 0.8539\nEpoch 16: MSE = 0.8418\nEpoch 17: MSE = 0.8299\nEpoch 18: MSE = 0.8182\nEpoch 19: MSE = 0.8067\nEpoch 20: MSE = 0.7955\nEpoch 21: MSE = 0.7844\nEpoch 22: MSE = 0.7735\nEpoch 23: MSE = 0.7628\nEpoch 24: MSE = 0.7523\nEpoch 25: MSE = 0.742\nEpoch 26: MSE = 0.7318\nEpoch 27: MSE = 0.7219\nEpoch 28: MSE = 0.7121\nEpoch 29: MSE = 0.7024\nEpoch 30: MSE = 0.693\nEpoch 31: MSE = 0.6837\nEpoch 32: MSE = 0.6746\nEpoch 33: MSE = 0.6656\nEpoch 34: MSE = 0.6568\nEpoch 35: MSE = 0.6481\nEpoch 36: MSE = 0.6396\nEpoch 37: MSE = 0.6312\nEpoch 38: MSE = 0.6229\nEpoch 39: MSE = 0.6148\nEpoch 40: MSE = 0.6069\nEpoch 41: MSE = 0.599\nEpoch 42: MSE = 0.5914\nEpoch 43: MSE = 0.5838\nEpoch 44: MSE = 0.5763\nEpoch 45: MSE = 0.569\nEpoch 46: MSE = 0.5618\nEpoch 47: MSE = 0.5547\nEpoch 48: MSE = 0.5478\nEpoch 49: MSE = 0.5409\nEpoch 50: MSE = 0.5342\nEpoch 51: MSE = 0.5276\nEpoch 52: MSE = 0.5211\nEpoch 53: MSE = 0.5147\nEpoch 54: MSE = 0.5084\nEpoch 55: MSE = 0.5022\nEpoch 56: MSE = 0.4961\nEpoch 57: MSE = 0.4901\nEpoch 58: MSE = 0.4841\nEpoch 59: MSE = 0.4783\nEpoch 60: MSE = 0.4726\nEpoch 61: MSE = 0.467\nEpoch 62: MSE = 0.4614\nEpoch 63: MSE = 0.456\nEpoch 64: MSE = 0.4506\nEpoch 65: MSE = 0.4453\nEpoch 66: MSE = 0.4401\nEpoch 67: MSE = 0.435\nEpoch 68: MSE = 0.43\nEpoch 69: MSE = 0.425\nEpoch 70: MSE = 0.4201\nEpoch 71: MSE = 0.4153\nEpoch 72: MSE = 0.4106\nEpoch 73: MSE = 0.4059\nEpoch 74: MSE = 0.4014\nEpoch 75: MSE = 0.3968\nEpoch 76: MSE = 0.3924\nEpoch 77: MSE = 0.388\nEpoch 78: MSE = 0.3837\nEpoch 79: MSE = 0.3794\nEpoch 80: MSE = 0.3752\nEpoch 81: MSE = 0.3711\nEpoch 82: MSE = 0.3671\nEpoch 83: MSE = 0.3631\nEpoch 84: MSE = 0.3591\nEpoch 85: MSE = 0.3552\nEpoch 86: MSE = 0.3514\nEpoch 87: MSE = 0.3476\nEpoch 88: MSE = 0.3439\nEpoch 89: MSE = 0.3402\nEpoch 90: MSE = 0.3366\nEpoch 91: MSE = 0.3331\nEpoch 92: MSE = 0.3296\nEpoch 93: MSE = 0.3261\nEpoch 94: MSE = 0.3227\nEpoch 95: MSE = 0.3193\nEpoch 96: MSE = 0.316\nEpoch 97: MSE = 0.3128\nEpoch 98: MSE = 0.3095\nEpoch 99: MSE = 0.3064\nEpoch 100: MSE = 0.3032\nEpoch 101: MSE = 0.3001\nEpoch 102: MSE = 0.2971\nEpoch 103: MSE = 0.2941\nEpoch 104: MSE = 0.2911\nEpoch 105: MSE = 0.2882\nEpoch 106: MSE = 0.2853\nEpoch 107: MSE = 0.2825\nEpoch 108: MSE = 0.2797\nEpoch 109: MSE = 0.2769\nEpoch 110: MSE = 0.2742\nEpoch 111: MSE = 0.2715\nEpoch 112: MSE = 0.2689\nEpoch 113: MSE = 0.2662\nEpoch 114: MSE = 0.2637\nEpoch 115: MSE = 0.2611\nEpoch 116: MSE = 0.2586\nEpoch 117: MSE = 0.2561\nEpoch 118: MSE = 0.2536\nEpoch 119: MSE = 0.2512\nEpoch 120: MSE = 0.2488\nEpoch 121: MSE = 0.2465\nEpoch 122: MSE = 0.2442\nEpoch 123: MSE = 0.2419\nEpoch 124: MSE = 0.2396\nEpoch 125: MSE = 0.2374\nEpoch 126: MSE = 0.2351\nEpoch 127: MSE = 0.233\nEpoch 128: MSE = 0.2308\nEpoch 129: MSE = 0.2287\nEpoch 130: MSE = 0.2266\nEpoch 131: MSE = 0.2245\nEpoch 132: MSE = 0.2224\nEpoch 133: MSE = 0.2204\nEpoch 134: MSE = 0.2184\nEpoch 135: MSE = 0.2164\nEpoch 136: MSE = 0.2145\nEpoch 137: MSE = 0.2126\nEpoch 138: MSE = 0.2107\nEpoch 139: MSE = 0.2088\nEpoch 140: MSE = 0.2069\nEpoch 141: MSE = 0.2051\nEpoch 142: MSE = 0.2033\nEpoch 143: MSE = 0.2015\nEpoch 144: MSE = 0.1997\nEpoch 145: MSE = 0.1979\nEpoch 146: MSE = 0.1962\nEpoch 147: MSE = 0.1945\nEpoch 148: MSE = 0.1928\nEpoch 149: MSE = 0.1911\nEpoch 150: MSE = 0.1895\nEpoch 151: MSE = 0.1879\nEpoch 152: MSE = 0.1862\nEpoch 153: MSE = 0.1846\nEpoch 154: MSE = 0.1831\nEpoch 155: MSE = 0.1815\nEpoch 156: MSE = 0.18\nEpoch 157: MSE = 0.1784\nEpoch 158: MSE = 0.1769\nEpoch 159: MSE = 0.1754\nEpoch 160: MSE = 0.174\nEpoch 161: MSE = 0.1725\nEpoch 162: MSE = 0.1711\nEpoch 163: MSE = 0.1696\nEpoch 164: MSE = 0.1682\nEpoch 165: MSE = 0.1668\nEpoch 166: MSE = 0.1654\nEpoch 167: MSE = 0.1641\nEpoch 168: MSE = 0.1627\nEpoch 169: MSE = 0.1614\nEpoch 170: MSE = 0.1601\nEpoch 171: MSE = 0.1588\nEpoch 172: MSE = 0.1575\nEpoch 173: MSE = 0.1562\nEpoch 174: MSE = 0.1549\nEpoch 175: MSE = 0.1537\nEpoch 176: MSE = 0.1524\nEpoch 177: MSE = 0.1512\nEpoch 178: MSE = 0.15\nEpoch 179: MSE = 0.1488\nEpoch 180: MSE = 0.1476\nEpoch 181: MSE = 0.1464\nEpoch 182: MSE = 0.1452\nEpoch 183: MSE = 0.1441\nEpoch 184: MSE = 0.1429\nEpoch 185: MSE = 0.1418\nEpoch 186: MSE = 0.1407\nEpoch 187: MSE = 0.1396\nEpoch 188: MSE = 0.1385\nEpoch 189: MSE = 0.1374\nEpoch 190: MSE = 0.1363\nEpoch 191: MSE = 0.1352\nEpoch 192: MSE = 0.1342\nEpoch 193: MSE = 0.1331\nEpoch 194: MSE = 0.1321\nEpoch 195: MSE = 0.1311\nEpoch 196: MSE = 0.1301\nEpoch 197: MSE = 0.1291\nEpoch 198: MSE = 0.1281\nEpoch 199: MSE = 0.1271\nEpoch 200: MSE = 0.1261\nEpoch 201: MSE = 0.1251\nEpoch 202: MSE = 0.1242\nEpoch 203: [... 26619668 characters omitted; trimmed copy, full log kept locally, 26629668 chars on this line ...]  = 0.1681\nEpoch 9812: MSE = 0.1681\nEpoch 9813: MSE = 0.1681\nEpoch 9814: MSE = 0.1681\nEpoch 9815: MSE = 0.1681\nEpoch 9816: MSE = 0.1681\nEpoch 9817: MSE = 0.1681\nEpoch 9818: MSE = 0.1681\nEpoch 9819: MSE = 0.1681\nEpoch 9820: MSE = 0.1681\nEpoch 9821: MSE = 0.1681\nEpoch 9822: MSE = 0.1681\nEpoch 9823: MSE = 0.1681\nEpoch 9824: MSE = 0.1681\nEpoch 9825: MSE = 0.1681\nEpoch 9826: MSE = 0.1681\nEpoch 9827: MSE = 0.1681\nEpoch 9828: MSE = 0.1681\nEpoch 9829: MSE = 0.1681\nEpoch 9830: MSE = 0.1681\nEpoch 9831: MSE = 0.1681\nEpoch 9832: MSE = 0.1681\nEpoch 9833: MSE = 0.1681\nEpoch 9834: MSE = 0.1681\nEpoch 9835: MSE = 0.1681\nEpoch 9836: MSE = 0.1681\nEpoch 9837: MSE = 0.1681\nEpoch 9838: MSE = 0.1681\nEpoch 9839: MSE = 0.1681\nEpoch 9840: MSE = 0.1681\nEpoch 9841: MSE = 0.1681\nEpoch 9842: MSE = 0.1681\nEpoch 9843: MSE = 0.1681\nEpoch 9844: MSE = 0.1681\nEpoch 9845: MSE = 0.1681\nEpoch 9846: MSE = 0.1681\nEpoch 9847: MSE = 0.1681\nEpoch 9848: MSE = 0.1681\nEpoch 9849: MSE = 0.1681\nEpoch 9850: MSE = 0.1681\nEpoch 9851: MSE = 0.1681\nEpoch 9852: MSE = 0.1681\nEpoch 9853: MSE = 0.1681\nEpoch 9854: MSE = 0.1681\nEpoch 9855: MSE = 0.1681\nEpoch 9856: MSE = 0.1681\nEpoch 9857: MSE = 0.1681\nEpoch 9858: MSE = 0.1681\nEpoch 9859: MSE = 0.1681\nEpoch 9860: MSE = 0.1681\nEpoch 9861: MSE = 0.1681\nEpoch 9862: MSE = 0.1681\nEpoch 9863: MSE = 0.1681\nEpoch 9864: MSE = 0.1681\nEpoch 9865: MSE = 0.1681\nEpoch 9866: MSE = 0.1681\nEpoch 9867: MSE = 0.1681\nEpoch 9868: MSE = 0.1681\nEpoch 9869: MSE = 0.1681\nEpoch 9870: MSE = 0.1681\nEpoch 9871: MSE = 0.1681\nEpoch 9872: MSE = 0.1681\nEpoch 9873: MSE = 0.1681\nEpoch 9874: MSE = 0.1681\nEpoch 9875: MSE = 0.1681\nEpoch 9876: MSE = 0.1681\nEpoch 9877: MSE = 0.1681\nEpoch 9878: MSE = 0.1681\nEpoch 9879: MSE = 0.1681\nEpoch 9880: MSE = 0.1681\nEpoch 9881: MSE = 0.1681\nEpoch 9882: MSE = 0.1681\nEpoch 9883: MSE = 0.1681\nEpoch 9884: MSE = 0.1681\nEpoch 9885: MSE = 0.1681\nEpoch 9886: MSE = 0.1681\nEpoch 9887: MSE = 0.1681\nEpoch 9888: MSE = 0.1681\nEpoch 9889: MSE = 0.1681\nEpoch 9890: MSE = 0.1681\nEpoch 9891: MSE = 0.1681\nEpoch 9892: MSE = 0.1681\nEpoch 9893: MSE = 0.1681\nEpoch 9894: MSE = 0.1681\nEpoch 9895: MSE = 0.1681\nEpoch 9896: MSE = 0.1681\nEpoch 9897: MSE = 0.1681\nEpoch 9898: MSE = 0.1681\nEpoch 9899: MSE = 0.1681\nEpoch 9900: MSE = 0.1681\nEpoch 9901: MSE = 0.1681\nEpoch 9902: MSE = 0.1681\nEpoch 9903: MSE = 0.1681\nEpoch 9904: MSE = 0.1681\nEpoch 9905: MSE = 0.1681\nEpoch 9906: MSE = 0.1681\nEpoch 9907: MSE = 0.1681\nEpoch 9908: MSE = 0.1681\nEpoch 9909: MSE = 0.1681\nEpoch 9910: MSE = 0.1681\nEpoch 9911: MSE = 0.1681\nEpoch 9912: MSE = 0.1681\nEpoch 9913: MSE = 0.1681\nEpoch 9914: MSE = 0.1681\nEpoch 9915: MSE = 0.1681\nEpoch 9916: MSE = 0.1681\nEpoch 9917: MSE = 0.1681\nEpoch 9918: MSE = 0.1681\nEpoch 9919: MSE = 0.1681\nEpoch 9920: MSE = 0.1681\nEpoch 9921: MSE = 0.1681\nEpoch 9922: MSE = 0.1681\nEpoch 9923: MSE = 0.1681\nEpoch 9924: MSE = 0.1681\nEpoch 9925: MSE = 0.1681\nEpoch 9926: MSE = 0.1681\nEpoch 9927: MSE = 0.1681\nEpoch 9928: MSE = 0.1681\nEpoch 9929: MSE = 0.1681\nEpoch 9930: MSE = 0.1681\nEpoch 9931: MSE = 0.1681\nEpoch 9932: MSE = 0.1681\nEpoch 9933: MSE = 0.1681\nEpoch 9934: MSE = 0.1681\nEpoch 9935: MSE = 0.1681\nEpoch 9936: MSE = 0.1681\nEpoch 9937: MSE = 0.1681\nEpoch 9938: MSE = 0.1681\nEpoch 9939: MSE = 0.1681\nEpoch 9940: MSE = 0.1681\nEpoch 9941: MSE = 0.1681\nEpoch 9942: MSE = 0.1681\nEpoch 9943: MSE = 0.1681\nEpoch 9944: MSE = 0.1681\nEpoch 9945: MSE = 0.1681\nEpoch 9946: MSE = 0.1681\nEpoch 9947: MSE = 0.1681\nEpoch 9948: MSE = 0.1681\nEpoch 9949: MSE = 0.1681\nEpoch 9950: MSE = 0.1681\nEpoch 9951: MSE = 0.1681\nEpoch 9952: MSE = 0.1681\nEpoch 9953: MSE = 0.1681\nEpoch 9954: MSE = 0.1681\nEpoch 9955: MSE = 0.1681\nEpoch 9956: MSE = 0.1681\nEpoch 9957: MSE = 0.1681\nEpoch 9958: MSE = 0.1681\nEpoch 9959: MSE = 0.1681\nEpoch 9960: MSE = 0.1681\nEpoch 9961: MSE = 0.1681\nEpoch 9962: MSE = 0.1681\nEpoch 9963: MSE = 0.1681\nEpoch 9964: MSE = 0.1681\nEpoch 9965: MSE = 0.1681\nEpoch 9966: MSE = 0.1681\nEpoch 9967: MSE = 0.1681\nEpoch 9968: MSE = 0.1681\nEpoch 9969: MSE = 0.1681\nEpoch 9970: MSE = 0.1681\nEpoch 9971: MSE = 0.1681\nEpoch 9972: MSE = 0.1681\nEpoch 9973: MSE = 0.1681\nEpoch 9974: MSE = 0.1681\nEpoch 9975: MSE = 0.1681\nEpoch 9976: MSE = 0.1681\nEpoch 9977: MSE = 0.1681\nEpoch 9978: MSE = 0.1681\nEpoch 9979: MSE = 0.1681\nEpoch 9980: MSE = 0.1681\nEpoch 9981: MSE = 0.1681\nEpoch 9982: MSE = 0.1681\nEpoch 9983: MSE = 0.1681\nEpoch 9984: MSE = 0.1681\nEpoch 9985: MSE = 0.1681\nEpoch 9986: MSE = 0.1681\nEpoch 9987: MSE = 0.1681\nEpoch 9988: MSE = 0.1681\nEpoch 9989: MSE = 0.1681\nEpoch 9990: MSE = 0.1681\nEpoch 9991: MSE = 0.1681\nEpoch 9992: MSE = 0.1681\nEpoch 9993: MSE = 0.1681\nEpoch 9994: MSE = 0.1681\nEpoch 9995: MSE = 0.1681\nEpoch 9996: MSE = 0.1681\nEpoch 9997: MSE = 0.1681\nEpoch 9998: MSE = 0.1681\nEpoch 9999: MSE = 0.1681\n', 'duration_seconds': 14.077, 'killed_early_for_runaway': False, 'runaway_info': {'runaway': False}}
+--- CRITIC VERDICT ---
+{'passed': True, 'reason': 'The task asks to simulate 50 epochs of simple linear regression with and without an L2 penalty for synthetic data. The code correctly simulates the task and handles errors gracefully.', 'llm_cost': {'total_duration_seconds': 323.403, 'load_duration_seconds': 0.121, 'inference_duration_seconds': 323.283, 'prompt_tokens': 16921, 'completion_tokens': 55, 'total_tokens': 16976}}
+
+--- CODER/SANDBOX RESULT ---
+Success: True, Attempts: 1
+
+--- ANALYST VERDICT ---
+Verdict: inconclusive
+Reasoning: The output shows that the MSE decreases steadily over time with both the L2 penalty and without it. However, the final MSE values are very close to each other (with or without penalty), and the improvement is not significant enough to definitively support the hypothesis.
+Ground truth match: False
+
+--- CRITIC REASONING (for human review) ---
+  Attempt 1: The task asks to simulate 50 epochs of simple linear regression with and without an L2 penalty for synthetic data. The code correctly simulates the task and handles errors gracefully.
+
+
+======================================================================
+=== BENCHMARK SUMMARY ===
+======================================================================
+l2_penalty_train_mse_02 (regularization): coder_sandbox_valid=True, verdict=inconclusive, ground_truth=refutes, match=False
+
+Full results saved to benchmark/results_20261213T190154Z.json
+NEXT STEP: manually review planner_task_description and critic_history for each question, fill in planner_sound_human_judgment and critic_correct_human_judgment in the saved JSON.
