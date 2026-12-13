@@ -75,7 +75,7 @@ def run_benchmark():
             "analyst_reasoning": analysis["reasoning"] if analysis else None,
             "verdict_match": verdict_match,
             "critic_history": [
-                {"attempt": i + 1, "reason": a["verdict"].get("reason", "")}
+                {"attempt": i + 1, "passed": a["verdict"].get("passed"), "reason": a["verdict"].get("reason", "")}
                 for i, a in enumerate(loop_result["history"])
             ],
             # Left blank intentionally -- for human scoring after the run
