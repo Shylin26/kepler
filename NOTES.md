@@ -1367,3 +1367,21 @@ torch redirects warning on macOS is not an error). This shows the pinned
 packages import. It does not show that the pipeline runs on them, and this
 entry does not record how the venv was created. The first attempt failed
 because /tmp/kepler-check did not exist.
+
+## [13 december 2026] -- debug_failures.py fixed: PASSED (inferred) label
+
+The 11 december entry says tests/debug_failures.py labels approvals as
+CRITIC-LLM-REJECTION because it never reads passed. Fixed in fc0bd0c: the last
+attempt of a question with loop_success True is labeled "PASSED (inferred)".
+It is inferred because the results JSON critic_history entries hold only
+attempt and reason (checked over every benchmark/results_*.json); the passed
+field exists only in the run logs. Process note: the commit was made before the
+count check below, against my rule of testing first.
+Check over the three v2 results files: 23 CRASH, 10 CRITIC-LLM-REJECTION, 7
+PASSED (inferred), 40 attempts, matching the counts from the run logs. On the
+three Oct 25 files (results_20261025T113158Z, T115826Z, T121757Z) the number of
+PASSED (inferred) labels equals the number of questions with loop_success True:
+2 and 2, 3 and 3, 0 and 0. The 0 and 0 file has no passing question, so it only
+shows that no passes are invented. The inference is verified on these six files
+only; no other results file was checked. A real fix would store passed in the
+runner's critic_history; not done.
