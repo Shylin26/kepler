@@ -1385,3 +1385,19 @@ PASSED (inferred) labels equals the number of questions with loop_success True:
 shows that no passes are invented. The inference is verified on these six files
 only; no other results file was checked. A real fix would store passed in the
 runner's critic_history; not done.
+
+## [13 december 2026] -- Truth labels confirmed (Amendment 2); NOT COMPARABLE handling decided
+
+The 11 december entry says the five truth labels were not confirmed. Amendment 2
+in benchmark/v2_scoring_rules.md (0083d1a) confirms all five as written and adds
+one rule: if both the tuned and the 100x lr_divergence_01 runs converge, the run
+is NOT COMPARABLE. It applies to runs read from that date on; no v2 run was
+re-scored.
+
+Decision on NOT COMPARABLE experiments (delegated to Claude in session, recorded
+here): (a) for now. The count is reported as a pipeline result: in the three v2
+runs, 7 of 7 verdicts were NOT COMPARABLE, 0 MATCH, 0 MISS (n tiny, a count and
+not a rate). Candidate (b), not started: change the Planner to ask for losses
+at intervals and for matching inits. Per the usual process the decision rule,
+including how many extra comparable specs count as an improvement, is written
+and committed before any run. The (a) count is the baseline for it.
