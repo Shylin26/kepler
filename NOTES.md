@@ -1425,3 +1425,35 @@ run_log_q1q5_*), which shows the runner reads a module-level list that can be
 reassigned. It has no command that launched the v2 runs. The v2 launch method is
 unrecovered, so those runs cannot be repeated from the repo as it stands.
 Fix: a committed v2 runner (next).
+
+## [14 december 2026] -- v2 run 4 (l2_penalty_train_mse_02 only, via benchmark/run_v2.py): NOT COMPARABLE
+
+results_20261213T190154Z.json; full log run_log_v2_20261213T183535.txt is 26.6 MB
+(85 lines; line 63, the sandbox result, is 26,629,668 chars) and is kept local, not
+committed; a trimmed copy (_trimmed.txt, first and last 5000 chars of that line)
+is committed. Analyst verdict inconclusive vs label refutes; scored NOT COMPARABLE
+under section 4: the code uses lambda 0.1 (not 10) and each fit draws its own
+w and b (C1).
+
+Output: 100 fits in 50 pairs of 10,000 printed epochs (about 1,000,100 lines, 25.6M
+chars), no nan/inf; in 50/50 pairs both fits end below their start; in 50/50 the
+penalized final MSE is at least 1.05x the unpenalized one, 0 lower. The data agree
+with the label's direction but the run is not comparable by the rules.
+
+cap_output gave 24,039 chars with 1 "Without L2" header and 0 "With L2" headers. The
+Analyst's reasoning says the final MSEs are "very close"; the log shows otherwise in
+50/50 pairs. Hypothesis, only header counts checked: it never saw a labeled
+penalized fit.
+
+Planner spec (read from the results file): the task description omits lambda = 10,
+which the hypothesis states, and asks for synthetic data "for each epoch" while the
+question says same data. The failure to be comparable starts at the Planner, plus
+Coder choices (lambda 0.1, 10,000 inner epochs; who chose those is not shown).
+The runaway detector did not flag the 1M-line output (epoch numbers differ per
+line). Whether the Coder output rule was in this prompt: not checked.
+
+critic_history now stores passed (f472ebc): [True] with loop_success True. No real
+False seen yet, so #22 stays open.
+
+Running count over four v2 runs (16 question-runs, run 4 one question): 8 reached a
+verdict, all 8 NOT COMPARABLE, 0 MATCH, 0 MISS. Counts, not rates.
