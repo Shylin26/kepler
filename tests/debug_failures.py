@@ -3,9 +3,12 @@ import sys
 
 for q in json.load(open(sys.argv[1])):
     print("=====", q["id"], "| attempts:", q["attempts"])
-    for c in q["critic_history"]:
+    hist = q["critic_history"]
+    for idx, c in enumerate(hist):
         r = c["reason"]
-        if r.startswith("Non-zero exit code"):
+        if q["loop_success"] and idx == len(hist) - 1:
+            kind = "PASSED (inferred)"
+        elif r.startswith("Non-zero exit code"):
             kind = "CRASH"
         elif r.startswith("Code was killed"):
             kind = "RUNAWAY-KILL"
