@@ -1457,3 +1457,27 @@ False seen yet, so #22 stays open.
 
 Running count over four v2 runs (16 question-runs, run 4 one question): 8 reached a
 verdict, all 8 NOT COMPARABLE, 0 MATCH, 0 MISS. Counts, not rates.
+
+## [14 december 2026] -- Planner learning-rate rule test (tests/debug_planner_lr.py): NOT adopted
+
+Log: tests/debug_planner_lr_run_20261214T004500.txt (tee of the run).
+
+Decision rule committed before the run: adopt only if NEW concrete >= OLD concrete
++ 4 and NEW parse failures <= OLD + 1. Result: OLD 11/15 concrete, NEW 14/15, parse
+failures 0 and 0. NEW needed 15/15, so the rule is NOT adopted; the threshold is
+not changed after seeing the result.
+
+By question (5 samples each): q1 OLD 2/5, NEW 5/5; heldout_small_lr 5/5 and 5/5;
+heldout_10x 4/5 and 4/5. The whole gain is in q1, where OLD gave the rates in words
+in 3 of 5 plans; the held-out questions were already concrete in OLD (9 of 10), so
+this may be a ceiling effect, which n=5 cannot separate from no generalization.
+
+Limits: "concrete" means two numbers within 80 chars after a learning-rate keyword; it
+does not check the stated multiple. The one NEW q1 task text printed (run 1) uses
+0.01 and 100, which is 10,000x, not the question's 100x; TASK text prints only for
+run 1 of each question, so the other ratios were not read. Whether the replacement
+of "Research question:" in the Planner prompt took effect was not checked before
+the run (only indirect evidence: q1 2/5 to 5/5, "e.g." wording). One run, one
+model, n=15 per arm. Covers learning rates only; the lambda omission in v2 run 4
+is not tested here. Any further attempt needs a new rule committed first,
+including a check of the stated multiple.
