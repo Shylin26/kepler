@@ -1481,3 +1481,12 @@ the run (only indirect evidence: q1 2/5 to 5/5, "e.g." wording). One run, one
 model, n=15 per arm. Covers learning rates only; the lambda omission in v2 run 4
 is not tested here. Any further attempt needs a new rule committed first,
 including a check of the stated multiple.
+
+## [14 december 2026] -- Planner rule test: prompt anchor confirmed
+
+The previous entry said it was not checked whether the replacement of
+"Research question:" in the Planner prompt took effect. grep finds that string at
+agents/planner/planner_agent.py line 34, so the NEW arm's rule had an anchor to
+attach to. Not checked: that the patched ollama.generate is the call
+plan_experiment actually makes, or the final prompt text. The result stays
+"not adopted" (14/15 vs the 15 needed).
