@@ -1339,3 +1339,18 @@ the cap_output call.
 
 **Probable cause of the huge output (hypothesis):** per-step printing for
 10,000 steps; this run predates the Coder output-size rule.
+
+## [13 december 2026] -- Confirmation: the Analyst applies cap_output (v1 batch read)
+
+The 13 december entry's conclusion (Analyst misread, not a cap cut) assumed the
+Analyst receives cap_output(output). Checked in analyst_agent.py: line 11 sets
+shown_output = cap_output(output), and the prompt interpolates {shown_output}
+under "Actual experiment output:". git log for agents/output_utils.py and
+agents/analyst/analyst_agent.py: the newest commit is fb3ef6d (22 oct, cap
+24000), before the 25 oct run, so no later commit changed either file. Not
+excluded: uncommitted edits in the working tree on 25 oct (git log cannot show
+them). The conclusion stands.
+
+Hypothesis, not tested: the capped text has a marker line "[... 702312
+characters omitted ...]" between a batch size 2 head and a batch size 10 tail,
+and the model may have read the batch size 2 block as missing because of it.
