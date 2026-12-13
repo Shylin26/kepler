@@ -1,0 +1,42 @@
+OLD q1 run 1: values=[] concrete=False
+    TASK: Using only Python's standard library, simulate 10 epochs of stochastic gradient descent (SGD) for a linear regression model trained on synthetic data once with a well-tuned learning rate and once with an extremely high learning rate. Print the average loss per epoch for both settings.
+OLD q1 run 2: values=[0.1, 10.0, 100.0] concrete=True
+OLD q1 run 3: values=[0.001, 100.0] concrete=True
+OLD q1 run 4: values=[] concrete=False
+OLD q1 run 5: values=[] concrete=False
+OLD heldout_small_lr run 1: values=[0.01, 0.1] concrete=True
+    TASK: Using only Python's standard library, simulate 20 steps of gradient descent on a simple quadratic function once with a small learning rate (e.g., 0.01) and once with a moderate learning rate (e.g., 0.1). Print the value at each step for both.
+OLD heldout_small_lr run 2: values=[0.01, 5.0, 10000.0] concrete=True
+OLD heldout_small_lr run 3: values=[0.1, 1.0] concrete=True
+OLD heldout_small_lr run 4: values=[0.1, 1.0] concrete=True
+OLD heldout_small_lr run 5: values=[0.01, 0.1] concrete=True
+OLD heldout_10x run 1: values=[0.0, 0.1, 1.0] concrete=True
+    TASK: Using only Python's standard library, simulate 20 steps of gradient descent on a simple linear regression model with a target function y = 3x + 2. First run with a learning rate of 0.1 and then with a learning rate of 1. The initial guess for the slope is 0.
+OLD heldout_10x run 2: values=[0.01, 0.1] concrete=True
+OLD heldout_10x run 3: values=[] concrete=False
+OLD heldout_10x run 4: values=[0.1, 1.0] concrete=True
+OLD heldout_10x run 5: values=[0.01, 0.1] concrete=True
+=== OLD: concrete 11/15 | parse failures 0 ===
+
+NEW q1 run 1: values=[0.01, 100.0] concrete=True
+    TASK: Using only Python's standard library, simulate 20 steps of stochastic gradient descent for a simple linear regression model with two points (1,2) and (3,4). Perform the simulation once with a well-tuned learning rate (e.g., 0.01) and once with an extremely high learning rate (e.g., 100). Print the v
+NEW q1 run 2: values=[0.1, 10.0] concrete=True
+NEW q1 run 3: values=[0.01, 3.0, 300.0] concrete=True
+NEW q1 run 4: values=[0.01, 1.0, 50.0] concrete=True
+NEW q1 run 5: values=[0.1, 10.0, 20.0] concrete=True
+NEW heldout_small_lr run 1: values=[0.01, 1.0] concrete=True
+    TASK: Using only Python's standard library, simulate 20 steps of gradient descent on a simple quadratic function with a learning rate of 0.01 and another with a learning rate of 1.0. Print the value at each step for both.
+NEW heldout_small_lr run 2: values=[0.001, 0.1] concrete=True
+NEW heldout_small_lr run 3: values=[0.01, 0.1] concrete=True
+NEW heldout_small_lr run 4: values=[0.01, 0.1] concrete=True
+NEW heldout_small_lr run 5: values=[0.01, 0.1] concrete=True
+NEW heldout_10x run 1: values=[0.01, 0.1] concrete=True
+    TASK: Using only Python's standard library, simulate 50 steps of gradient descent on a simple linear regression problem (y = 2x + 1) with a small learning rate of 0.01 and once with a large learning rate of 0.1. Print the value of the parameter at each step for both.
+NEW heldout_10x run 2: values=[0.01, 0.1] concrete=True
+NEW heldout_10x run 3: values=[0.1, 1.0] concrete=True
+NEW heldout_10x run 4: values=[] concrete=False
+NEW heldout_10x run 5: values=[0.1, 1.0] concrete=True
+=== NEW: concrete 14/15 | parse failures 0 ===
+
+DECISION: adopt only if NEW concrete >= OLD concrete + 4 AND NEW parse failures <= OLD + 1
+OLD (11, 0) NEW (14, 0)
