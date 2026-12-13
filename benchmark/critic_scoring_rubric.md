@@ -30,4 +30,9 @@ disagreement listed. No agreement statistic, no rate claims.
 Changes go in as dated entries at the bottom; nothing above is edited.
 
 ## Amendments
-(none yet)
+### 2026-12-14 Amendment 1: sample count verified
+Count by script over the four run logs, before generating the sheet: 18
+adherence verdicts (8 passed, 10 rejected): run 1 2+0, run 2 3+3, run 3 2+7,
+run 4 1+0. Run 4 was read from the full local log (26.6 MB, not in git), not
+the trimmed copy. The 10 rejections include one judge-parse failure (run 2,
+lr_divergence_01 attempt 1); it stays in the sample.
