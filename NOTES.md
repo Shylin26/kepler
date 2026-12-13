@@ -1354,3 +1354,16 @@ them). The conclusion stands.
 Hypothesis, not tested: the capped text has a marker line "[... 702312
 characters omitted ...]" between a batch size 2 head and a batch size 10 tail,
 and the model may have read the batch size 2 block as missing because of it.
+
+## [13 december 2026] -- Import check for requirements.txt (c0a0570) completed
+
+c0a0570 says "Verified in a fresh venv", but the original import check was
+interrupted before printing. Rerun on 13 december 2026 in /tmp/kepler-check
+(Python 3.11.15): pip freeze shows docker 7.2.0, neo4j 6.2.0, ollama 0.6.2,
+pydantic 2.13.4, ray 2.56.1 and sentence-transformers 6.1.0, the same pins as
+requirements.txt. Importing docker, neo4j, ollama, pydantic, ray and
+sentence_transformers printed "imports ok" (42.7 s wall, 5.08 s user CPU; a
+torch redirects warning on macOS is not an error). This shows the pinned
+packages import. It does not show that the pipeline runs on them, and this
+entry does not record how the venv was created. The first attempt failed
+because /tmp/kepler-check did not exist.
