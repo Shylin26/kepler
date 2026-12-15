@@ -1,0 +1,35 @@
+[
+  {
+    "id": "zero_init_symmetry_01",
+    "mechanism": "weight_initialization",
+    "ground_truth_verdict": "supports",
+    "planner_task_description": "Using only Python's standard library, simulate one epoch of training for a simple 2-layer neural network with ReLU activation on a synthetic dataset. Initialize weights either to small random values or all zeros, and propagate the loss through both initializations. Print the final output (e.g., last layer activations) for comparison.",
+    "planner_hypothesis": "Initializing all weights to zero prevents a simple 2-layer neural network from learning effectively due to symmetric gradients.",
+    "coder_sandbox_valid": false,
+    "loop_success": false,
+    "final_sandbox_output": "Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\nTypeError: bad operand type for unary -: 'list'\n",
+    "attempts": 3,
+    "analyst_verdict": null,
+    "analyst_reasoning": null,
+    "verdict_match": null,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 36, in <module>\nTypeError: bad operand type for unary -: 'list'"
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\nTypeError: bad operand type for unary -: 'list'"
+      },
+      {
+        "attempt": 3,
+        "passed": false,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 37, in <module>\nTypeError: bad operand type for unary -: 'list'"
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  }
+]
