@@ -12,6 +12,8 @@ for q in json.load(open(sys.argv[1])):
             kind = "CRASH"
         elif r.startswith("Code was killed"):
             kind = "RUNAWAY-KILL"
+        elif r.startswith("Output exceeded"):
+            kind = "OUTPUT-SIZE-KILL"
         elif r.startswith(("Script ran successfully", "Output contains")):
             kind = "NO-OUTPUT/TRACEBACK"
         else:
