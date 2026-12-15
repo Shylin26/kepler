@@ -1524,3 +1524,24 @@ was scored, so no result is claimed. Options on resume: score a smaller sample
 chosen by a rule written before looking at any verdict (a new rubric
 Amendment), score all 18 alone in a later session, or have Claude score as a
 labeled non-human, non-blind second rater in a separate file.
+
+## [15 december 2026] -- v2 run 5 (zero_init_symmetry_01 only); #22 closed
+
+results_20261215T101918Z.json and run_log_v2_20261215T154228.txt (dd67687), run via
+python -m benchmark.run_v2 zero_init_symmetry_01. No verdict: three Coder attempts,
+all crashing with TypeError: bad operand type for unary -: 'list' (line 36, then 37
+twice). From the code: target comes from y = [[0], [1], [1], [0]], so -target negates
+a list; the retries kept it (another #6 example). Not tested: the fix, or the other
+problems visible in that code (math.log of a ReLU output that can be 0, the sum over
+a single number in d_hidden). The Planner task says "one epoch" and "either small
+random values or all zeros"; the code uses max_iterations 10000 and only small random
+weights, so it never ran a zero-init arm.
+
+critic_history now stores passed: [False, False, False] with loop_success False here,
+and [True] with True in run 4 (results_20261213T190154Z.json). No None values, last
+entry equals loop_success in both. #22 closed with that comment; debug_failures.py
+keeps its inference for old files. Two files, four attempts.
+
+zero_init_symmetry_01 has now had no verdict in 4 of 4 v2 runs (section 5 of the
+scoring rules reports it separately). Counts over the five v2 runs: 17 question-runs,
+8 reached a verdict, all NOT COMPARABLE, 0 MATCH, 0 MISS. Counts, not rates.
