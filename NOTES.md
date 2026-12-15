@@ -1508,3 +1508,19 @@ after scoring. One rater, no agreement statistic. Blinding is imperfect: some
 Critic reasons were read earlier in the session.
 
 Status: sheet generated, scoring not started.
+
+## [15 december 2026] -- Critic scoring paused (0 of 18 rows scored)
+
+The blinded Critic scoring (benchmark/critic_scoring_rubric.md, generator
+benchmark/make_critic_sheet.py) is paused by my decision. At the last check the
+sheet ~/kepler_critic_scoring/critic_sheet.md was unchanged (175070 bytes, 01:14
+timestamp, every A and B line blank), so 0 of 18 rows are scored. The key
+critic_key.json was last seen chmod 000 and has not been opened. A helper
+~/kepler_critic_scoring/fill_row.py (not in git) writes labels into a row and
+refuses to overwrite one that already has an A label.
+
+Why paused: the chat walk-through of row 1 was not working for me. Nothing
+was scored, so no result is claimed. Options on resume: score a smaller sample
+chosen by a rule written before looking at any verdict (a new rubric
+Amendment), score all 18 alone in a later session, or have Claude score as a
+labeled non-human, non-blind second rater in a separate file.
