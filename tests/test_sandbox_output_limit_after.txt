@@ -1,0 +1,5 @@
+P1 million distinct lines: exit=-3 (want -3) chars=100088 secs=1.4 -> PASS
+P2 500 normal lines: exit=0 (want 0) chars=4390 secs=0.7 -> PASS
+P3 same line repeated: exit=-2 (want -2) chars=4725816 secs=2.4 -> PASS
+P4 one 2M-char burst then exit: exit=-3 (want -3) chars=100096 secs=0.7 -> PASS
+DECISION: adopt only if all 4 PASS; failing cases: 0
