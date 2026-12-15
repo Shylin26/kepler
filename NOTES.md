@@ -1545,3 +1545,31 @@ keeps its inference for old files. Two files, four attempts.
 zero_init_symmetry_01 has now had no verdict in 4 of 4 v2 runs (section 5 of the
 scoring rules reports it separately). Counts over the five v2 runs: 17 question-runs,
 8 reached a verdict, all NOT COMPARABLE, 0 MATCH, 0 MISS. Counts, not rates.
+
+## [15 december 2026] -- Sandbox output-size limit (exit code -3), adopted by its decision rule
+
+Why: v2 run 4 printed 25.6M chars (1,000,100 lines that differ by epoch number) in
+14 s and the runaway detector (same line repeated) did not fire.
+
+Rule committed before the change (3a5447f, tests/test_sandbox_output_limit.py):
+adopt only if all 4 cases pass. Baseline (c0ecae9): P1 million distinct lines exit
+0, 25,666,670 chars, 9.5 s; P2 500 normal lines exit 0, 4,390 chars; P3 same line
+repeated exit -2, 4,417,126 chars; P4 one 2M-char burst exit 0, 2,000,001 chars
+(P1 and P4 FAIL, P2 and P3 PASS, as predicted). Change (02e3cf3): MAX_OUTPUT_CHARS
+500,000; above it the container is killed, exit code -3, and the returned output is
+cut to the first and last 50,000 chars; the Critic gives a size-specific reason for
+-3; the repeated-line check still runs first. After (21848d9): P1 exit -3, 100,088
+chars, 1.4 s; P2 unchanged; P3 exit -2, 4,725,816 chars; P4 exit -3, 100,096 chars,
+0.7 s. All 4 PASS, so adopted. The older sandbox tests (runaway detection,
+basic_sanity_check runaway, duration) passed after the change; only their last lines
+were read.
+
+Critic -3 branch: checked by hand, then covered by
+tests/test_basic_sanity_check_output_limit.py (ab521a1). debug_failures.py got an
+OUTPUT-SIZE-KILL label; no real -3 input exists yet.
+
+Limits: the -2 runaway path is still not capped (P3 returned 4.7 MB). Scripts that
+print slowly or stay just under 500,000 chars were not tested. Docker's log file
+grows until the next 0.5 s poll. This stops one failure mode; it does not make
+experiments comparable (shared inits, numbers missing from the spec, and too few
+printed values are separate). The limit of 500,000 is a judgment call, not tuned.
