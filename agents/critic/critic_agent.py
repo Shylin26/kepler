@@ -25,6 +25,9 @@ def basic_sanity_check(sandbox_result:dict)->dict:
         repeated = runaway_info.get("repeated_line", "unknown")
         nan_note = " (nan/inf-related)" if runaway_info.get("nan_related") else ""
         return {"passed": False, "reason": f"Code was killed early for a runaway/stuck loop{nan_note} -- the same line repeated many times with no new output: '{repeated}'. Fix the underlying issue causing the loop to not progress (e.g. numerical instability, an unbounded/non-converging loop, or a missing break condition)."}
+    if exit_code == -3:
+        total = sandbox_result.get("output_chars_total", "unknown")
+        return {"passed": False, "reason": f"Output exceeded the sandbox size limit ({total} characters printed). Print far less: a few summary values, or one line every N steps, never one line per step or per sample."}
     if exit_code!=0:
         return {"passed":False,"reason":f"Non-zero exit code: {exit_code}. Output: {_error_summary(output)}"}
     if not output.strip():

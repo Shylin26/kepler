@@ -3,6 +3,14 @@ import time
 
 RUNAWAY_REPEAT_THRESHOLD = 15  # same line repeated this many times in a row = runaway
 POLL_INTERVAL_SECONDS = 0.5
+MAX_OUTPUT_CHARS = 500_000   # kill or cut above this many output characters
+KEEP_HEAD_TAIL = 50_000      # characters kept at each end when output is cut
+
+
+def _cap_for_size(logs: str) -> str:
+    """Keep the head and tail of oversized output with an explicit marker."""
+    omitted = len(logs) - 2 * KEEP_HEAD_TAIL
+    return logs[:KEEP_HEAD_TAIL] + f"\n[... {omitted} characters omitted ...]\n" + logs[-KEEP_HEAD_TAIL:]
 
 def _check_for_runaway(logs: str) -> dict:
     """Look at the tail of captured logs for a stuck loop: the same line
@@ -42,6 +50,8 @@ def run_code_in_sandbox(code: str, timeout: int = 30) -> dict:
     logs = ""
     runaway_info = {"runaway": False}
     killed_early_for_runaway = False
+    output_limit_exceeded = False
+    output_chars_total = 0
 
     try:
         while True:
@@ -51,11 +61,19 @@ def run_code_in_sandbox(code: str, timeout: int = 30) -> dict:
                 result = container.wait(timeout=1)
                 exit_code = result["StatusCode"]
                 logs = container.logs().decode("utf-8", errors="replace")
+                if len(logs) > MAX_OUTPUT_CHARS:
+                    output_chars_total = len(logs)
+                    exit_code = -3
+                    output_limit_exceeded = True
+                    logs = _cap_for_size(logs) + f"\n[Output exceeded {MAX_OUTPUT_CHARS} characters; cut to head and tail]"
                 break
 
             if elapsed >= timeout:
                 exit_code = -1
                 logs = container.logs().decode("utf-8", errors="replace")
+                if len(logs) > MAX_OUTPUT_CHARS:
+                    output_chars_total = len(logs)
+                    logs = _cap_for_size(logs)
                 logs += "\n[Container did not finish within timeout]"
                 container.kill()
                 break
@@ -69,6 +87,14 @@ def run_code_in_sandbox(code: str, timeout: int = 30) -> dict:
                         f"{' (nan/inf related)' if runaway_info['nan_related'] else ''}]"
                 container.kill()
                 killed_early_for_runaway = True
+                break
+
+            if len(logs) > MAX_OUTPUT_CHARS:
+                output_chars_total = len(logs)
+                exit_code = -3
+                output_limit_exceeded = True
+                logs = _cap_for_size(logs) + f"\n[Killed early: output exceeded {MAX_OUTPUT_CHARS} characters]"
+                container.kill()
                 break
 
             time.sleep(POLL_INTERVAL_SECONDS)
@@ -87,4 +113,6 @@ def run_code_in_sandbox(code: str, timeout: int = 30) -> dict:
         "duration_seconds": round(duration_seconds, 3),
         "killed_early_for_runaway": killed_early_for_runaway,
         "runaway_info": runaway_info,
+        "output_limit_exceeded": output_limit_exceeded,
+        "output_chars_total": output_chars_total or len(logs),
     }
