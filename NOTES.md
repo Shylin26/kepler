@@ -1593,3 +1593,25 @@ read; the numbers check is vacuous for l2_weight_shrinkage (its question has no
 number), which inflates both arms; a spec saying "same" does not prove the Coder's
 code does it; one model, n=20 per arm. Not tested: moving the instruction into the
 Planner example or the Coder prompt, or enforcing shared inits mechanically (Test B).
+
+## [16 december 2026] -- Coder shared-setup rule test: NOT adopted (5 vs 7 violations, needed <= 3)
+
+tests/debug_coder_shared_setup.py (rule committed before the run; threshold and design
+delegated to Claude in session). Three task texts copied from the printed OLD Planner
+plans of the previous test, 5 generated scripts per task per arm, no sandbox. Metric:
+static AST check, violation = a function that calls random.* and has >= 2 call sites
+outside itself. Result: OLD 7/15 violations (1 syntax failure), NEW 5/15 (0 syntax
+failures); rule inserted in 15/15 NEW calls. Needed NEW <= OLD - 4 (<= 3), so NOT
+adopted; threshold unchanged.
+
+By task (OLD, NEW): l2_weight 2, 0; batch 2, 3; l2_penalty 3, 2. Reading: baseline of
+about half the scripts drawing a random start inside a function called more than once
+matches the v2 C1 failures; the rule helped on l2_weight only (5 scripts) and did not
+help on batch; 7 vs 5 of 15 is within sampling noise. Limits: static call sites, not
+runtime; a function that draws minibatch indices with random is flagged even if the
+initial values are shared, so the batch numbers may overcount (flagged batch scripts
+not read yet); a script avoiding the pattern may still be wrong; one model,
+temperature 0.7, n=15 per arm. Generated scripts are in
+tests/debug_coder_shared_setup_scripts_OLD.txt and _NEW.txt. Not tested: sampling
+minibatch indices separately from initial values in the metric, or enforcing shared
+initial values mechanically in the benchmark.
