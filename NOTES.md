@@ -1573,3 +1573,23 @@ print slowly or stay just under 500,000 chars were not tested. Docker's log file
 grows until the next 0.5 s poll. This stops one failure mode; it does not make
 experiments comparable (shared inits, numbers missing from the spec, and too few
 printed values are separate). The limit of 500,000 is a judgment call, not tuned.
+
+## [16 december 2026] -- Planner shared-setup rule test: NOT adopted (3 vs 0, needed +6)
+
+tests/debug_planner_shared_setup.py (rule committed before the run; thresholds and
+bundling delegated to Claude in session). 4 paired v2 questions, 5 plans per question
+per arm. Result: OLD 0/20 fully concrete, NEW 3/20, parse failures 0 and 0; the rule
+was inserted in 20 of 20 NEW calls. Needed NEW >= OLD + 6, so NOT adopted; threshold
+unchanged.
+
+Components (of 20): shared initial values OLD 0, NEW 5; shared data OLD 1, NEW 3;
+numbers from the question stated OLD 17, NEW 16. By question (NEW): lr_divergence 1,
+l2_weight_shrinkage 0, batch_size 2, l2_penalty 0; OLD 0 everywhere.
+
+Reading: OLD almost never states a shared setup (0/20 initial values), consistent with
+the C1 failures in v2 runs 1-4; the rule raised it to 5/20, a small effect. Limits:
+regex on text; only run 1 of each question was printed, so the other plans were not
+read; the numbers check is vacuous for l2_weight_shrinkage (its question has no
+number), which inflates both arms; a spec saying "same" does not prove the Coder's
+code does it; one model, n=20 per arm. Not tested: moving the instruction into the
+Planner example or the Coder prompt, or enforcing shared inits mechanically (Test B).
