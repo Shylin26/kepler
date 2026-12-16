@@ -1,0 +1,38 @@
+OLD l2_weight run 1: violation=True funcs=['gradient_descent']
+OLD l2_weight run 2: violation=False funcs=[]
+OLD l2_weight run 3: violation=False funcs=[]
+OLD l2_weight run 4: SYNTAX FAIL
+OLD l2_weight run 5: violation=True funcs=['gradient_descent']
+OLD batch run 1: violation=False funcs=[]
+OLD batch run 2: violation=False funcs=[]
+OLD batch run 3: violation=True funcs=['gradient_descent']
+OLD batch run 4: violation=False funcs=[]
+OLD batch run 5: violation=True funcs=['linear_regression_gradient_descent']
+OLD l2_penalty run 1: violation=True funcs=['linear_regression']
+OLD l2_penalty run 2: violation=True funcs=['gradient_descent']
+OLD l2_penalty run 3: violation=True funcs=['linear_regression']
+OLD l2_penalty run 4: violation=False funcs=[]
+OLD l2_penalty run 5: violation=False funcs=[]
+=== OLD: violations 7/15 | syntax failures 1 | by task {'l2_weight': 2, 'batch': 2, 'l2_penalty': 3} ===
+
+NEW l2_weight run 1: violation=False funcs=[]
+NEW l2_weight run 2: violation=False funcs=[]
+NEW l2_weight run 3: violation=False funcs=[]
+NEW l2_weight run 4: violation=False funcs=[]
+NEW l2_weight run 5: violation=False funcs=[]
+NEW batch run 1: violation=True funcs=['gradient_descent']
+NEW batch run 2: violation=True funcs=['batch_gradient_descent']
+NEW batch run 3: violation=False funcs=[]
+NEW batch run 4: violation=False funcs=[]
+NEW batch run 5: violation=True funcs=['batch_gradient_descent']
+NEW l2_penalty run 1: violation=True funcs=['linear_regression']
+NEW l2_penalty run 2: violation=False funcs=[]
+NEW l2_penalty run 3: violation=False funcs=[]
+NEW l2_penalty run 4: violation=False funcs=[]
+NEW l2_penalty run 5: violation=True funcs=['linear_regression']
+=== NEW: violations 5/15 | syntax failures 0 | by task {'l2_weight': 0, 'batch': 3, 'l2_penalty': 2} ===
+
+rule inserted in 15 of 15 NEW calls
+DECISION: adopt only if NEW violations <= OLD violations - 4 AND NEW syntax failures <= OLD + 1
+OLD 7 1 NEW 5 0
+RESULT: NOT ADOPTED
