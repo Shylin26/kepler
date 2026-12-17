@@ -1650,3 +1650,28 @@ from flagged to clean; not read. Limits: metric designed after reading some of t
 so this re-uses the same data and is not an adoption test (a fresh run under the new
 metric is needed); static call sites only; randint for initial values and
 append/global mutation are missed; one model, temperature 0.7, n=15 per arm.
+
+## [17 december 2026] -- Coder shared-setup rule, fresh test under the refined metric: ADOPT by its rule (2 vs 6)
+
+tests/debug_coder_shared_setup_v2.py (rule committed before the run; sample size and
+threshold delegated to Claude in session). 4 tasks x 5 scripts per arm, metric imported
+unchanged from tests/rescore_shared_setup.py. The 4th task (lr) is an OLD-arm Planner
+plan; the other three are the previous test's tasks. Result: OLD 6/20 violations, NEW
+2/20, syntax failures 0 and 0; rule inserted in 20/20 NEW calls. Needed NEW <= OLD - 3,
+so ADOPT by the committed rule.
+
+By task (OLD, NEW): l2_weight 0, 0; batch 2, 0; l2_penalty 2, 2; lr 2, 0. Reading: the
+gain is in batch and lr; l2_penalty, where the defect first showed, did not change. The
+margin is one script past the threshold, and earlier tests (7 vs 5 and 6 vs 3 on the
+saved scripts) did not clear theirs, so this is suggestive, not established. Limits:
+static metric (no sandbox run, passing scripts may still be wrong), one model at
+temperature 0.7, three of four tasks reused, n=20 per arm. Scripts in
+tests/debug_coder_shared_setup_v2_scripts_OLD.txt and _NEW.txt; clean NEW batch and lr
+scripts not read yet. The Coder prompt in agents/coder/coder_agent.py is NOT changed
+yet: the rule exists only in the test.
+
+Follow-up on the earlier re-score entry: OLD batch run 5 (flipped from flagged to clean
+by the refined metric) was read and is clean on the shared-start question: data made once at
+top level, w and b set locally per call, random used only for index sampling. It has other
+defects not tested by the metric (batch size 64 branch indexes a list with a list;
+divides by batch_size with 100 samples), not run.
