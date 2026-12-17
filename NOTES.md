@@ -1634,3 +1634,19 @@ rule (exclude index sampling; add in-place mutation of module-level parameters) 
 re-score of the saved scripts before it is used again. Not done. Other defects
 noticed by eye and not run: swapped gradient terms in l2_penalty run 3, returned loss
 before the last update in run 4.
+
+## [17 december 2026] -- Shared-setup scripts re-scored with a refined metric (informational)
+
+tests/rescore_shared_setup.py (a210609, rule committed before counting). Re-scores the 30
+saved scripts from tests/debug_coder_shared_setup.py with a refined static metric:
+violation = function with >= 2 outside call sites that draws random values other than
+index sampling, or mutates a module-level name by subscript. Sanity gate passed
+before counting (reproduces my 8 hand labels on the NEW scripts I had read). Result: OLD
+6/15 (1 syntax failure), NEW 3/15 (0 syntax failures); old metric gave 7 and 5.
+By task (OLD, NEW): l2_weight 2, 0; batch 1, 1; l2_penalty 3, 2. The informational
+line says NEW <= OLD - 4 is not met (gap 3). NEW batch runs 1 and 2 are clean now
+(index sampling only); batch run 5 remains (in-place mutation). OLD batch run 5 flipped
+from flagged to clean; not read. Limits: metric designed after reading some of the data,
+so this re-uses the same data and is not an adoption test (a fresh run under the new
+metric is needed); static call sites only; randint for initial values and
+append/global mutation are missed; one model, temperature 0.7, n=15 per arm.

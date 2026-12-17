@@ -1,0 +1,37 @@
+selftest ok (synthetic cases and 8 hand labels)
+OLD l2_weight run 1: violation=True [('gradient_descent', 'random-in-function')] (old metric: True)
+OLD l2_weight run 2: violation=False [] (old metric: False)
+OLD l2_weight run 3: violation=False [] (old metric: False)
+OLD l2_weight run 4: SYNTAX FAIL
+OLD l2_weight run 5: violation=True [('gradient_descent', 'random-in-function')] (old metric: True)
+OLD batch run 1: violation=False [] (old metric: False)
+OLD batch run 2: violation=False [] (old metric: False)
+OLD batch run 3: violation=True [('gradient_descent', 'random-in-function')] (old metric: True)
+OLD batch run 4: violation=False [] (old metric: False)
+OLD batch run 5: violation=False [] (old metric: True)
+OLD l2_penalty run 1: violation=True [('linear_regression', 'random-in-function')] (old metric: True)
+OLD l2_penalty run 2: violation=True [('gradient_descent', 'random-in-function')] (old metric: True)
+OLD l2_penalty run 3: violation=True [('linear_regression', 'random-in-function')] (old metric: True)
+OLD l2_penalty run 4: violation=False [] (old metric: False)
+OLD l2_penalty run 5: violation=False [] (old metric: False)
+=== OLD: new metric 6/15 | syntax failures 1 | by task {'l2_weight': 2, 'batch': 1, 'l2_penalty': 3} | old metric 7/15 ===
+
+NEW l2_weight run 1: violation=False [] (old metric: False)
+NEW l2_weight run 2: violation=False [] (old metric: False)
+NEW l2_weight run 3: violation=False [] (old metric: False)
+NEW l2_weight run 4: violation=False [] (old metric: False)
+NEW l2_weight run 5: violation=False [] (old metric: False)
+NEW batch run 1: violation=False [] (old metric: True)
+NEW batch run 2: violation=False [] (old metric: True)
+NEW batch run 3: violation=False [] (old metric: False)
+NEW batch run 4: violation=False [] (old metric: False)
+NEW batch run 5: violation=True [('batch_gradient_descent', 'module-level-mutation')] (old metric: True)
+NEW l2_penalty run 1: violation=True [('linear_regression', 'random-in-function')] (old metric: True)
+NEW l2_penalty run 2: violation=False [] (old metric: False)
+NEW l2_penalty run 3: violation=False [] (old metric: False)
+NEW l2_penalty run 4: violation=False [] (old metric: False)
+NEW l2_penalty run 5: violation=True [('linear_regression', 'random-in-function')] (old metric: True)
+=== NEW: new metric 3/15 | syntax failures 0 | by task {'l2_weight': 0, 'batch': 1, 'l2_penalty': 2} | old metric 5/15 ===
+
+DECISION (informational): NEW <= OLD - 4 AND NEW syntax failures <= OLD + 1
+OLD (6, 1) NEW (3, 0) -> WOULD NOT ADOPT (a fresh run is needed before adoption either way)
