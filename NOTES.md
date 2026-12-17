@@ -1615,3 +1615,22 @@ temperature 0.7, n=15 per arm. Generated scripts are in
 tests/debug_coder_shared_setup_scripts_OLD.txt and _NEW.txt. Not tested: sampling
 minibatch indices separately from initial values in the metric, or enforcing shared
 initial values mechanically in the benchmark.
+
+## [17 december 2026] -- Coder shared-setup test: flagged batch scripts read (metric overcounts)
+
+Read the three flagged NEW batch scripts (runs 1, 2, 5 in
+tests/debug_coder_shared_setup_scripts_NEW.txt). Runs 1 and 2 create data and
+initial parameters once at the top level and pass copies or reset from them; the only
+random call inside the flagged function is random.sample for minibatch indices, so
+the flag is a false positive for the shared-start defect. Run 5 is a real violation of
+a different kind: w and b are module-level lists mutated in place and never reset, so
+batch size 64 starts from the weights left by batch size 4 (the metric flagged it
+because of random.sample, not because of this; it would miss this pattern otherwise).
+Also read from the l2_penalty scripts printed alongside: runs 1 and 5 draw theta with
+random.gauss inside a function called twice (true violations); runs 2-4 share the
+start. So the batch counts (OLD 2, NEW 3) do not measure the defect. The test verdict
+(NOT ADOPTED, NEW 5 vs OLD 7) stands under the committed rule; the metric needs a new
+rule (exclude index sampling; add in-place mutation of module-level parameters) and a
+re-score of the saved scripts before it is used again. Not done. Other defects
+noticed by eye and not run: swapped gradient terms in l2_penalty run 3, returned loss
+before the last update in run 4.
