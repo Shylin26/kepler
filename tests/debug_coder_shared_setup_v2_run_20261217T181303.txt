@@ -1,0 +1,48 @@
+OLD l2_weight run 1: violation=False []
+OLD l2_weight run 2: violation=False []
+OLD l2_weight run 3: violation=False []
+OLD l2_weight run 4: violation=False []
+OLD l2_weight run 5: violation=False []
+OLD batch run 1: violation=True [('linear_regression', 'random-in-function')]
+OLD batch run 2: violation=False []
+OLD batch run 3: violation=True [('simulate_gradient_descent', 'random-in-function')]
+OLD batch run 4: violation=False []
+OLD batch run 5: violation=False []
+OLD l2_penalty run 1: violation=True [('lin_reg', 'random-in-function')]
+OLD l2_penalty run 2: violation=True [('linear_regression', 'random-in-function')]
+OLD l2_penalty run 3: violation=False []
+OLD l2_penalty run 4: violation=False []
+OLD l2_penalty run 5: violation=False []
+OLD lr run 1: violation=False []
+OLD lr run 2: violation=True [('linear_regression', 'random-in-function')]
+OLD lr run 3: violation=False []
+OLD lr run 4: violation=False []
+OLD lr run 5: violation=True [('sgd', 'random-in-function')]
+=== OLD: violations 6/20 | syntax failures 0 | by task {'l2_weight': 0, 'batch': 2, 'l2_penalty': 2, 'lr': 2} ===
+
+NEW l2_weight run 1: violation=False []
+NEW l2_weight run 2: violation=False []
+NEW l2_weight run 3: violation=False []
+NEW l2_weight run 4: violation=False []
+NEW l2_weight run 5: violation=False []
+NEW batch run 1: violation=False []
+NEW batch run 2: violation=False []
+NEW batch run 3: violation=False []
+NEW batch run 4: violation=False []
+NEW batch run 5: violation=False []
+NEW l2_penalty run 1: violation=False []
+NEW l2_penalty run 2: violation=True [('linear_regression', 'random-in-function')]
+NEW l2_penalty run 3: violation=True [('linear_regression', 'random-in-function')]
+NEW l2_penalty run 4: violation=False []
+NEW l2_penalty run 5: violation=False []
+NEW lr run 1: violation=False []
+NEW lr run 2: violation=False []
+NEW lr run 3: violation=False []
+NEW lr run 4: violation=False []
+NEW lr run 5: violation=False []
+=== NEW: violations 2/20 | syntax failures 0 | by task {'l2_weight': 0, 'batch': 0, 'l2_penalty': 2, 'lr': 0} ===
+
+rule inserted in 20 of 20 NEW calls
+DECISION: adopt only if NEW violations <= OLD violations - 3 AND NEW syntax failures <= OLD + 1
+OLD 6 0 NEW 2 0
+RESULT: ADOPT

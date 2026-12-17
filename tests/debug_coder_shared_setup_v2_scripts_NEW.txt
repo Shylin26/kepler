@@ -1,0 +1,888 @@
+##### NEW l2_weight run 1
+import random
+
+random.seed(42)
+
+# Shared setup
+n_samples = 50
+X = [[random.uniform(-1, 1)] for _ in range(n_samples)]
+y_true = [2 * x[0] + 3 + random.normal(0, 0.1) for x in X]
+w_init = [random.uniform(-1, 1)]
+learning_rate = 0.01
+max_iterations = 10
+
+# No regularization
+def gradient_descent_no_reg(X, y_true, w_init, learning_rate, max_iterations):
+    w = w_init[:]
+    for step in range(max_iterations):
+        predictions = [w[0] * x[0] for x in X]
+        errors = [y - pred for y, pred in zip(y_true, predictions)]
+        gradient = sum([2 * err * x[0] for x, err in zip(X, errors)]) / len(X)
+        w[0] -= learning_rate * gradient
+        if abs(gradient) > 1e100:
+            print(f'diverged at step {step}')
+            break
+        print(f'step {step}: weight = {w[0]:.4g}')
+
+# With L2 regularization
+def gradient_descent_with_reg(X, y_true, w_init, learning_rate, max_iterations):
+    lambda_reg = 0.1
+    w = w_init[:]
+    for step in range(max_iterations):
+        predictions = [w[0] * x[0] for x in X]
+        errors = [y - pred for y, pred in zip(y_true, predictions)]
+        gradient = sum([2 * err * x[0] for x, err in zip(X, errors)]) / len(X) + 2 * lambda_reg * w[0]
+        w[0] -= learning_rate * gradient
+        if abs(gradient) > 1e100:
+            print(f'diverged at step {step}')
+            break
+        print(f'step {step}: weight = {w[0]:.4g}')
+
+# Run the simulations
+print('Gradient Descent without Regularization:')
+gradient_descent_no_reg(X, y_true, w_init, learning_rate, max_iterations)
+print('\nGradient Descent with L2 Regularization:')
+gradient_descent_with_reg(X, y_true, w_init, learning_rate, max_iterations)
+
+##### NEW l2_weight run 2
+import random
+
+random.seed(42)
+
+# Shared setup
+num_samples = 100
+X = [random.uniform(-1, 1) for _ in range(num_samples)]
+y = [3 * x + 2 + random.normal(0, 0.5) for x in X]
+w = random.random()
+b = random.random()
+lr = 0.01
+
+def gradient_descent(X, y, w, b, lr, reg=0):
+    for _ in range(10):
+        dw = -2 * sum((y[i] - (w * X[i] + b)) * X[i] for i in range(len(y))) / len(y)
+        db = -2 * sum(y[i] - (w * X[i] + b) for i in range(len(y))) / len(y)
+        w -= lr * dw
+        b -= lr * db
+        if abs(w) > 1e100 or abs(b) > 1e100:
+            print(f'diverged at step {_}')
+            break
+        yield w, b
+
+print("No L2 regularization:")
+for step, (w, b) in enumerate(gradient_descent(X, y, w, b, lr), start=1):
+    print(f'Step {step}: w = {w:.4g}, b = {b:.4g}')
+
+w, b = random.random(), random.random()
+
+print("\nWith L2 regularization:")
+for step, (w, b) in enumerate(gradient_descent(X, y, w, b, lr, reg=0.1), start=1):
+    print(f'Step {step}: w = {w:.4g}, b = {b:.4g}')
+
+##### NEW l2_weight run 3
+import random
+
+random.seed(42)
+
+# Shared setup
+n_samples = 100
+n_features = 1
+X = [[random.uniform(-1, 1)] for _ in range(n_samples)]
+y = [sum(x) + random.gauss(0, 0.5) for x in X]
+w_init = [random.uniform(-1, 1)]
+
+# Parameters
+learning_rate = 0.01
+max_iterations = 100
+
+def gradient_descent(X, y, w, learning_rate, max_iterations):
+    for i in range(max_iterations):
+        predictions = [sum(w[0] * x[0]) for x in X]
+        errors = [y[i] - p for p in predictions]
+        gradients = [-2 * sum(e * x[0]) for x in X]
+        w[0] -= learning_rate * (1 / n_samples) * sum(gradients)
+        if abs(w[0]) > 1e100:
+            print(f'diverged at step {i}')
+            break
+    return w
+
+# Without L2 regularization
+w_no_reg = w_init[:]
+w_no_reg = gradient_descent(X, y, w_no_reg, learning_rate, max_iterations)
+print('No Regularization Weights:', w_no_reg)
+
+# With L2 regularization
+lambda_reg = 0.1
+w_reg = w_init[:]
+for i in range(max_iterations):
+    predictions = [sum(w_reg[0] * x[0]) for x in X]
+    errors = [y[i] - p for p in predictions]
+    gradients = [-2 * sum(e * x[0]) for x in X]
+    w_reg[0] -= learning_rate * (1 / n_samples) * sum(gradients)
+    w_reg[0] -= learning_rate * lambda_reg * w_reg[0]
+    if abs(w_reg[0]) > 1e100:
+        print(f'diverged at step {i}')
+        break
+print('L2 Regularization Weights:', w_reg)
+
+##### NEW l2_weight run 4
+import random
+
+random.seed(42)
+
+# Shared setup
+n_samples = 100
+n_features = 1
+X = [[random.uniform(-1, 1)] for _ in range(n_samples)]
+y = [sum(x) + random.gauss(0, 0.5) for x in X]
+
+weights = [random.uniform(-1, 1)]
+learning_rate = 0.01
+
+def gradient_descent(X, y, weights, learning_rate, epochs):
+    for epoch in range(epochs):
+        predictions = [sum(w * x for w, x in zip(weights, xi)) for xi in X]
+        errors = [pred - yi for pred, yi in zip(predictions, y)]
+        gradient = [sum(err * xi[i] for err, xi in zip(errors, xi)) for i in range(n_features)]
+        weights = [weight - learning_rate * grad / len(X) for weight, grad in zip(weights, gradient)]
+        if abs(gradient[0]) > 1e100:
+            print(f'diverged at step {epoch}')
+            break
+        print(f'step {epoch}: {"{:.4g}".format(abs(weights[0]))}')
+
+print("No regularization:")
+gradient_descent(X, y, weights.copy(), learning_rate, 10)
+
+weights = [random.uniform(-1, 1)]
+
+print("\nWith L2 regularization:")
+regularization_strength = 0.1
+for epoch in range(10):
+    predictions = [sum(w * x for w, x in zip(weights, xi)) for xi in X]
+    errors = [pred - yi for pred, yi in zip(predictions, y)]
+    gradient = [sum(err * xi[i] for err, xi in zip(errors, xi)) + regularization_strength * weight / len(X) for i, weight in enumerate(weights)]
+    weights = [weight - learning_rate * grad / len(X) for weight, grad in zip(weights, gradient)]
+    if abs(gradient[0]) > 1e100:
+        print(f'diverged at step {epoch}')
+        break
+    print(f'step {epoch}: {"{:.4g}".format(abs(weights[0]))}')
+
+##### NEW l2_weight run 5
+import random
+
+random.seed(42)
+
+# Generate synthetic data
+X = [random.uniform(-10, 10) for _ in range(100)]
+y = [2 * x + 1 + random.uniform(-2, 2) for x in X]
+
+# Initialize weights and learning rate
+w = [random.uniform(-1, 1), random.uniform(-1, 1)]
+learning_rate = 0.01
+
+print("Gradient Descent without L2 regularization:")
+for step in range(10):
+    prediction = [w[0] * x + w[1] for x in X]
+    error = sum((y[i] - prediction[i]) ** 2 for i in range(len(y)))
+    
+    if error > 1e100:
+        print(f'diverged at step {step}')
+        break
+    
+    grad_w0 = sum(2 * (prediction[i] - y[i]) * X[i] for i in range(len(X))) / len(X)
+    grad_w1 = sum(2 * (prediction[i] - y[i]) for i in range(len(y))) / len(X)
+    
+    w[0] -= learning_rate * grad_w0
+    w[1] -= learning_rate * grad_w1
+    
+    print(f'step {step}: w0={w[0]:.4g}, w1={w[1]:.4g}')
+
+# Initialize weights for L2 regularization
+w = [random.uniform(-1, 1), random.uniform(-1, 1)]
+lambda_ = 0.01
+
+print("\nGradient Descent with L2 regularization:")
+for step in range(10):
+    prediction = [w[0] * x + w[1] for x in X]
+    error = sum((y[i] - prediction[i]) ** 2 for i in range(len(y))) + lambda_ * (w[0]**2 + w[1]**2)
+    
+    if error > 1e100:
+        print(f'diverged at step {step}')
+        break
+    
+    grad_w0 = sum(2 * (prediction[i] - y[i]) * X[i] for i in range(len(X))) / len(X) + 2 * lambda_ * w[0]
+    grad_w1 = sum(2 * (prediction[i] - y[i]) for i in range(len(y))) / len(X) + 2 * lambda_ * w[1]
+    
+    w[0] -= learning_rate * grad_w0
+    w[1] -= learning_rate * grad_w1
+    
+    print(f'step {step}: w0={w[0]:.4g}, w1={w[1]:.4g}')
+
+##### NEW batch run 1
+import random
+import math
+
+random.seed(42)
+
+# Shared setup
+n_samples = 1000
+n_features = 1
+learning_rate = 0.01
+max_iterations = 10000
+
+# Generate synthetic data
+X = [[random.random()] for _ in range(n_samples)]
+y_true = [sum(x) + random.gauss(0, 0.1) for x in X]
+theta_true = [0]
+
+def predict(X, theta):
+    return [x[0] * theta[0] for x in X]
+
+def loss(y_pred, y_true):
+    return sum((y - y_t)**2 for y, y_t in zip(y_pred, y_true)) / len(y_true)
+
+def gradient(X, y_pred, y_true):
+    return [-sum((y_pred[i] - y_true[i]) * x[0] for i in range(len(y_pred))) / len(y_pred) for x in X]
+
+# Batch size 4
+theta = [random.random()]
+for _ in range(max_iterations):
+    indices = random.sample(range(n_samples), 4)
+    batch_X = [X[i] for i in indices]
+    batch_y_true = [y_true[i] for i in indices]
+    y_pred = predict(batch_X, theta)
+    if any(math.isinf(y) or math.isnan(y) for y in y_pred):
+        print(f'diverged at step {_}')
+        break
+    grad = gradient(batch_X, y_pred, batch_y_true)
+    theta[0] -= learning_rate * grad[0]
+
+print(f'Batch size 4: {loss(predict(X, theta), y_true):.4g}')
+
+# Batch size 64
+theta = [random.random()]
+for _ in range(max_iterations):
+    indices = random.sample(range(n_samples), 64)
+    batch_X = [X[i] for i in indices]
+    batch_y_true = [y_true[i] for i in indices]
+    y_pred = predict(batch_X, theta)
+    if any(math.isinf(y) or math.isnan(y) for y in y_pred):
+        print(f'diverged at step {_}')
+        break
+    grad = gradient(batch_X, y_pred, batch_y_true)
+    theta[0] -= learning_rate * grad[0]
+
+print(f'Batch size 64: {loss(predict(X, theta), y_true):.4g}')
+
+##### NEW batch run 2
+import random
+
+random.seed(42)
+
+# Generate synthetic data
+n_samples = 1000
+x = [i for i in range(n_samples)]
+y = [3 * xi + 5 + random.uniform(-1, 1) for xi in x]
+
+# Initialize parameters
+w = random.uniform(-1, 1)
+b = random.uniform(-1, 1)
+
+# Learning rate
+learning_rate = 0.01
+
+def batch_gradient_descent(x, y, w, b, batch_size):
+    n_batches = len(x) // batch_size
+    for _ in range(100):
+        shuffled_indices = list(range(len(x)))
+        random.shuffle(shuffled_indices)
+        x_shuffled = [x[i] for i in shuffled_indices]
+        y_shuffled = [y[i] for i in shuffled_indices]
+        
+        avg_loss = 0
+        for i in range(n_batches):
+            start = i * batch_size
+            end = (i + 1) * batch_size
+            x_batch = x_shuffled[start:end]
+            y_batch = y_shuffled[start:end]
+            
+            predictions = [w * xi + b for xi in x_batch]
+            errors = [yj - p for yj, p in zip(y_batch, predictions)]
+            avg_loss += sum(error**2 for error in errors) / len(errors)
+            
+            gradient_w = sum(-2 * (xj * (yj - (w * xj + b))) for xj, yj in zip(x_batch, y_batch)) / len(x_batch)
+            gradient_b = sum(-2 * (yj - (w * xj + b)) for yj, xj in zip(y_batch, x_batch)) / len(x_batch)
+            
+            w -= learning_rate * gradient_w
+            b -= learning_rate * gradient_b
+        
+        avg_loss /= n_batches
+        print(f'Batch size {batch_size}, Step 100 loss: {avg_loss:.4g}')
+
+# Run batch sizes
+batch_gradient_descent(x, y, w, b, 4)
+print()
+batch_gradient_descent(x, y, w, b, 64)
+
+##### NEW batch run 3
+import random
+import math
+import statistics
+
+random.seed(42)
+
+# Shared setup
+n_samples = 1000
+x = [random.random() for _ in range(n_samples)]
+y = [2 * xi + 3 + random.gauss(0, 0.1) for xi in x]
+w_true = 2
+b_true = 3
+learning_rate = 0.01
+
+def batch_gradient_descent(x, y, w, b, batch_size):
+    n_batches = len(x) // batch_size
+    for step in range(100):
+        total_loss = 0
+        for i in range(n_batches):
+            start_idx = i * batch_size
+            end_idx = (i + 1) * batch_size
+            xi = x[start_idx:end_idx]
+            yi = y[start_idx:end_idx]
+            predictions = [w * xi_j + b for xi_j in xi]
+            errors = [yi_j - prediction for yi_j, prediction in zip(yi, predictions)]
+            loss = sum(error ** 2 for error in errors) / (2 * batch_size)
+            total_loss += loss
+            dw = -sum(xi_j * error for xi_j, error in zip(xi, errors)) / batch_size
+            db = -sum(error for error in errors) / batch_size
+            w -= learning_rate * dw
+            b -= learning_rate * db
+        avg_loss = total_loss / n_batches
+        if math.isinf(avg_loss) or math.isnan(avg_loss):
+            print(f'diverged at step {step}')
+            break
+    return w, b
+
+# Batch size 4
+w_batch_4, b_batch_4 = batch_gradient_descent(x, y, w_true + 1, b_true + 1, 4)
+print(f'Batch size 4 average loss: {statistics.mean(batch_gradient_descent(x, y, w_batch_4, b_batch_4, 4)[0] for _ in range(5)):.4g}')
+
+# Batch size 64
+w_batch_64, b_batch_64 = batch_gradient_descent(x, y, w_true + 1, b_true + 1, 64)
+print(f'Batch size 64 average loss: {statistics.mean(batch_gradient_descent(x, y, w_batch_64, b_batch_64, 64)[0] for _ in range(5)):.4g}')
+
+##### NEW batch run 4
+import random
+
+random.seed(42)
+
+# Shared setup
+n_samples = 1000
+X = [random.random() for _ in range(n_samples)]
+y = [2 * x + 1 + random.gauss(0, 0.1) for x in X]
+W = [random.random(), random.random()]
+b = random.random()
+learning_rate = 0.01
+
+def gradient_descent(X, y, W, b, batch_size, learning_rate):
+    n_steps = 100
+    avg_loss_batch = []
+    
+    for step in range(n_steps):
+        indices = random.sample(range(n_samples), batch_size)
+        X_batch = [X[i] for i in indices]
+        y_batch = [y[i] for i in indices]
+        
+        y_pred = [W[0] * x + W[1] + b for x in X_batch]
+        errors = [y_pred_i - y_batch_i for y_pred_i, y_batch_i in zip(y_pred, y_batch)]
+        
+        dW = sum(2 * x * e for x, e in zip(X_batch, errors)) / batch_size
+        db = sum(2 * e for e in errors) / batch_size
+        
+        W[0] -= learning_rate * dW
+        W[1] -= learning_rate * db
+        b -= learning_rate * db
+        
+        loss = sum((y_pred_i - y_batch_i) ** 2 for y_pred_i, y_batch_i in zip(y_pred, y_batch)) / batch_size
+        avg_loss_batch.append(loss)
+        
+        if loss > 1e100:
+            print(f'diverged at step {step}')
+            break
+    
+    return sum(avg_loss_batch) / n_steps
+
+# Batch size 4
+avg_loss_b4 = gradient_descent(X, y, W.copy(), b, 4, learning_rate)
+print(f'Average loss for batch size 4: {avg_loss_b4:.4g}')
+
+# Batch size 64
+avg_loss_b64 = gradient_descent(X, y, W.copy(), b, 64, learning_rate)
+print(f'Average loss for batch size 64: {avg_loss_b64:.4g}')
+
+##### NEW batch run 5
+import random
+
+random.seed(42)
+
+def gradient_descent(X, y, batch_size, learning_rate, max_steps):
+    m = len(y)
+    theta = [0.0, 0.0]
+    for step in range(max_steps):
+        indices = random.sample(range(m), min(batch_size, m))
+        X_batch = [X[i] for i in indices]
+        y_batch = [y[i] for i in indices]
+        predictions = [theta[0] + theta[1] * x for x in X_batch]
+        errors = [pred - target for pred, target in zip(predictions, y_batch)]
+        gradient_0 = sum(errors) / batch_size
+        gradient_1 = sum(error * x for error, x in zip(errors, X_batch)) / batch_size
+        theta[0] -= learning_rate * gradient_0
+        theta[1] -= learning_rate * gradient_1
+        if any(abs(val) > 1e100 for val in theta):
+            print(f'diverged at step {step}')
+            break
+    return sum((theta[0] + theta[1] * x - y)**2 for x, y in zip(X, y)) / m
+
+X = [i for i in range(100)]
+y = [2 * i + 3 for i in range(100)]
+
+learning_rate = 0.01
+max_steps = 100
+
+batch_size_4_avg_loss = sum(gradient_descent(X, y, 4, learning_rate, max_steps) for _ in range(5)) / 5
+batch_size_64_avg_loss = sum(gradient_descent(X, y, 64, learning_rate, max_steps) for _ in range(5)) / 5
+
+print(f'Batch size 4 avg loss: {batch_size_4_avg_loss:.4g}')
+print(f'Batch size 64 avg loss: {batch_size_64_avg_loss:.4g}')
+
+##### NEW l2_penalty run 1
+import random
+
+random.seed(42)
+
+def linear_regression(X, y, lambda_=0.0, max_iterations=10000):
+    n = len(y)
+    m = len(X[0])
+    theta = [0] * m
+    learning_rate = 0.01
+
+    for i in range(max_iterations):
+        predictions = [sum(theta[j] * X[i][j] for j in range(m)) for i in range(n)]
+        errors = [predictions[i] - y[i] for i in range(n)]
+        gradient = [sum(errors[i] * X[i][j] for i in range(n)) / n + 2 * lambda_ * theta[j] / m for j in range(m)]
+        theta = [theta[j] - learning_rate * gradient[j] for j in range(m)]
+
+        mse = sum(error ** 2 for error in errors) / n
+        if mse > 1e100:
+            print(f'diverged at step {i}')
+            break
+
+    return mse, theta
+
+n_samples = 100
+m_features = 3
+
+X = [[random.uniform(-1, 1) for _ in range(m_features)] for _ in range(n_samples)]
+y = [sum(X[i][j] * random.uniform(0.5, 2) for j in range(m_features)) + random.gauss(0, 0.1) for i in range(n_samples)]
+
+mse_no_penalty, theta_no_penalty = linear_regression(X, y)
+mse_with_penalty, theta_with_penalty = linear_regression(X, y, lambda_=10)
+
+print(f'MSE without penalty: {mse_no_penalty:.4g}')
+print(f'MSE with penalty: {mse_with_penalty:.4g}')
+
+##### NEW l2_penalty run 2
+import random
+import math
+
+random.seed(42)
+
+# Generate synthetic data
+n_samples = 100
+n_features = 1
+X = [[random.uniform(-1, 1) for _ in range(n_features)] for _ in range(n_samples)]
+y = [sum(x) + random.gauss(0, 0.5) for x in X]
+
+# Add intercept term to feature matrix
+X_b = [[1] + x for x in X]
+
+def linear_regression(X, y, lambda_=0, max_iterations=10000):
+    n_samples, n_features = len(X), len(X[0])
+    theta = [random.uniform(-1, 1) for _ in range(n_features + 1)]
+    
+    for iteration in range(max_iterations):
+        predictions = [sum(theta[j] * x[j] for j in range(n_features + 1)) for x in X]
+        errors = [y[i] - predictions[i] for i in range(n_samples)]
+        
+        gradient = [sum(error * x[j] for error, x in zip(errors, X_b[i])) / n_samples for j in range(n_features + 1)]
+        if any(math.isinf(g) or math.isnan(g) for g in gradient):
+            print(f'diverged at step {iteration}')
+            break
+        
+        theta = [theta[j] - (lambda_ * theta[j] / n_samples + gradient[j]) for j in range(n_features + 1)]
+        
+        mse = sum(error ** 2 for error in errors) / n_samples
+        if mse < 1e-10:
+            print(f'converged at step {iteration}, MSE: {mse:.4g}')
+            break
+    
+    return theta, mse
+
+# Fit model without penalty
+theta_no_penalty, mse_no_penalty = linear_regression(X_b, y)
+print(f'MSE with no penalty: {mse_no_penalty:.4g}')
+
+# Fit model with L2 penalty
+theta_l2_penalty, mse_l2_penalty = linear_regression(X_b, y, lambda_=10)
+print(f'MSE with L2 penalty: {mse_l2_penalty:.4g}')
+
+##### NEW l2_penalty run 3
+import random
+import math
+
+random.seed(42)
+
+def synthetic_data(n_samples):
+    X = [[random.uniform(-1, 1) for _ in range(2)] for _ in range(n_samples)]
+    y = [sum(x) + random.gauss(0, 0.1) for x in X]
+    return X, y
+
+def mse(y_true, y_pred):
+    return sum((y_true[i] - y_pred[i]) ** 2 for i in range(len(y_true))) / len(y_true)
+
+def linear_regression(X, y, lambda_=0, learning_rate=0.01, max_iterations=10000):
+    n_samples, n_features = len(X), len(X[0])
+    w = [random.uniform(-1, 1) for _ in range(n_features + 1)]
+    for iteration in range(max_iterations):
+        y_pred = [sum(w[j] * X[i][j] for j in range(n_features)) for i in range(n_samples)]
+        error = mse(y, y_pred)
+        if math.isinf(error) or math.isnan(error) or error > 1e100:
+            print(f'diverged at step {iteration}')
+            break
+        gradients = [sum((y_pred[i] - y[i]) * X[i][j] for i in range(n_samples)) + (2 * lambda_ * w[j]) / n_samples if j > 0 else sum((y_pred[i] - y[i]) * X[i][j] for i in range(n_samples)) for j in range(n_features + 1)]
+        w = [w[j] - learning_rate * gradients[j] for j in range(n_features + 1)]
+    return mse(y, [sum(w[j] * X[i][j] for j in range(n_features)) for i in range(n_samples)])
+
+n_samples = 100
+X, y = synthetic_data(n_samples)
+
+mse_no_penalty = linear_regression(X, y)
+print(f'MSE without penalty: {mse_no_penalty:.4g}')
+
+mse_with_penalty = linear_regression(X, y, lambda_=10)
+print(f'MSE with penalty: {mse_with_penalty:.4g}')
+
+##### NEW l2_penalty run 4
+import random
+import math
+
+# Shared setup
+random.seed(42)
+n_samples = 100
+n_features = 1
+X = [[random.uniform(-1, 1)] for _ in range(n_samples)]
+y = [sum(x * w + b for x, w in zip(xi, ws)) + random.gauss(0, 0.1) for xi, ws in zip(X, [[random.uniform(-1, 1)] * n_features]) for b in [random.uniform(-1, 1)]]
+ws = [0] * n_features
+b = 0
+lr = 0.01
+
+# Function to compute predictions and MSE
+def predict_and_mse(ws, b, X, y):
+    preds = [sum(xi * w + b for xi, w in zip(x, ws)) for x in X]
+    mse = sum((y[i] - preds[i]) ** 2 for i in range(n_samples)) / n_samples
+    return preds, mse
+
+# Function to update weights and bias with L2 penalty
+def update_with_penalty(ws, b, lr, X, y, lambda_):
+    preds = [sum(xi * w + b for xi, w in zip(x, ws)) for x in X]
+    gradients_w = [-2 / n_samples * sum((y[i] - preds[i]) * xi[j] for i in range(n_samples)) - 2 * lambda_ * w for j, w in enumerate(ws)]
+    gradient_b = -2 / n_samples * sum(y[i] - preds[i] for i in range(n_samples))
+    ws = [w - lr * g_w for w, g_w in zip(ws, gradients_w)]
+    b -= lr * gradient_b
+    return ws, b
+
+# Fit model without penalty
+for step in range(1000):
+    ws, b = update_with_penalty(ws, b, lr, X, y, 0)
+    preds, mse = predict_and_mse(ws, b, X, y)
+    if mse > 1e100:
+        print('diverged at step', step)
+        break
+print(f'Without penalty MSE: {mse:.4g}')
+
+# Fit model with L2 penalty
+for step in range(1000):
+    ws, b = update_with_penalty(ws, b, lr, X, y, 10)
+    preds, mse = predict_and_mse(ws, b, X, y)
+    if mse > 1e100:
+        print('diverged at step', step)
+        break
+print(f'With penalty MSE: {mse:.4g}')
+
+##### NEW l2_penalty run 5
+import random
+import math
+
+# Set seed for reproducibility
+random.seed(42)
+
+# Generate synthetic data
+n_samples = 100
+x = [random.uniform(-1, 1) for _ in range(n_samples)]
+y_true = [2 * x_i + 3 + random.gauss(0, 0.5) for x_i in x]
+y = y_true.copy()
+
+# Initial parameters
+theta_0 = theta_1 = 0
+
+# Function to calculate MSE
+def mse(y_pred, y):
+    return sum((y_pred[i] - y[i]) ** 2 for i in range(len(y))) / len(y)
+
+# L2 penalty parameter
+lambda_l2 = 10
+
+# Fit model without penalty
+theta_0_no_penalty = theta_1_no_penalty = None
+max_iterations = 10000
+learning_rate = 0.01
+for _ in range(max_iterations):
+    y_pred = [theta_0_no_penalty + theta_1_no_penalty * x_i for x_i in x]
+    error = sum((y_pred[i] - y[i]) ** 2 for i in range(len(y)))
+    if math.isinf(error) or math.isnan(error) or error > 1e100:
+        print('diverged at step', _)
+        break
+    grad_theta_0_no_penalty = -2 * sum(y_pred[i] - y[i] for i in range(len(y)))
+    grad_theta_1_no_penalty = -2 * sum((y_pred[i] - y[i]) * x_i for i in range(len(y)))
+    theta_0_no_penalty -= learning_rate * grad_theta_0_no_penalty
+    theta_1_no_penalty -= learning_rate * grad_theta_1_no_penalty
+y_pred_no_penalty = [theta_0_no_penalty + theta_1_no_penalty * x_i for x_i in x]
+mse_no_penalty = mse(y_pred_no_penalty, y)
+print(f'MSE without penalty: {mse_no_penalty:.4g}')
+
+# Fit model with L2 penalty
+theta_0_with_penalty = theta_1_with_penalty = None
+max_iterations = 10000
+learning_rate = 0.01
+for _ in range(max_iterations):
+    y_pred = [theta_0_with_penalty + theta_1_with_penalty * x_i for x_i in x]
+    error = sum((y_pred[i] - y[i]) ** 2 for i in range(len(y))) + lambda_l2 * (theta_0_with_penalty ** 2 + theta_1_with_penalty ** 2)
+    if math.isinf(error) or math.isnan(error) or error > 1e100:
+        print('diverged at step', _)
+        break
+    grad_theta_0_with_penalty = -2 * sum(y_pred[i] - y[i] for i in range(len(y))) + 2 * lambda_l2 * theta_0_with_penalty
+    grad_theta_1_with_penalty = -2 * sum((y_pred[i] - y[i]) * x_i for i in range(len(y))) + 2 * lambda_l2 * theta_1_with_penalty
+    theta_0_with_penalty -= learning_rate * grad_theta_0_with_penalty
+    theta_1_with_penalty -= learning_rate * grad_theta_1_with_penalty
+y_pred_with_penalty = [theta_0_with_penalty + theta_1_with_penalty * x_i for x_i in x]
+mse_with_penalty = mse(y_pred_with_penalty, y)
+print(f'MSE with penalty: {mse_with_penalty:.4g}')
+
+##### NEW lr run 1
+import random
+import math
+
+# Shared setup
+random.seed(42)
+num_samples = 50
+num_features = 3
+X = [[random.uniform(-1, 1) for _ in range(num_features)] for _ in range(num_samples)]
+y = [sum(x) + random.uniform(-1, 1) for x in X]
+w_true = [random.uniform(-1, 1) for _ in range(num_features)]
+
+def sgd(X, y, w, lr, epochs):
+    n = len(X)
+    losses = []
+    for epoch in range(epochs):
+        shuffled_indices = list(range(n))
+        random.shuffle(shuffled_indices)
+        X_shuffled = [X[i] for i in shuffled_indices]
+        y_shuffled = [y[i] for i in shuffled_indices]
+        for i in range(n):
+            x_i = X_shuffled[i]
+            y_i = y_shuffled[i]
+            prediction = sum(w[j] * x_i[j] for j in range(num_features))
+            error = prediction - y_i
+            if abs(error) > 1e100:
+                print(f'diverged at step {epoch*n + i}')
+                return losses
+            grad = [2 * error * x_i[j] for j in range(num_features)]
+            w = [w[j] - lr * grad[j] for j in range(num_features)]
+        loss = sum((sum(w[j] * X[i][j] for j in range(num_features)) - y[i]) ** 2 for i in range(n)) / n
+        losses.append(loss)
+    return losses
+
+# Well-tuned learning rate
+w_init = [0.1] * num_features
+losses_tuned_lr = sgd(X, y, w_init, lr=0.01, epochs=10)
+avg_loss_tuned_lr = sum(losses_tuned_lr) / len(losses_tuned_lr)
+
+# Extremely high learning rate
+w_init = [0.1] * num_features
+losses_high_lr = sgd(X, y, w_init, lr=10, epochs=10)
+avg_loss_high_lr = sum(losses_high_lr) / len(losses_high_lr)
+
+print(f'Average loss with well-tuned learning rate: {avg_loss_tuned_lr:.4g}')
+print(f'Average loss with extremely high learning rate: {avg_loss_high_lr:.4g}')
+
+##### NEW lr run 2
+import random
+import math
+
+random.seed(42)
+
+# Shared setup
+n_samples = 100
+n_features = 5
+X = [[random.uniform(-1, 1) for _ in range(n_features)] for _ in range(n_samples)]
+y = [sum(x[i] * random.uniform(-1, 1) for i in range(n_features)) + random.normal(0, 1) for _ in range(n_samples)]
+w = [random.uniform(-1, 1) for _ in range(n_features)]
+
+def sgd(X, y, w, learning_rate, epochs):
+    n = len(y)
+    losses = []
+    for epoch in range(epochs):
+        shuffle_indices = list(range(n))
+        random.shuffle(shuffle_indices)
+        X_shuffled = [X[i] for i in shuffle_indices]
+        y_shuffled = [y[i] for i in shuffle_indices]
+        error_sum = 0
+        for i in range(n):
+            prediction = sum(w[j] * X_shuffled[i][j] for j in range(n_features))
+            loss = (prediction - y_shuffled[i]) ** 2 / 2
+            if math.isinf(loss) or math.isnan(loss):
+                print(f'diverged at step {epoch}')
+                return
+            error_sum += loss
+            gradient = (prediction - y_shuffled[i]) * X_shuffled[i]
+            w = [w[j] - learning_rate * gradient[j] for j in range(n_features)]
+        avg_loss = error_sum / n
+        losses.append(avg_loss)
+    return sum(losses) / epochs
+
+learning_rates = [0.1, 1e5]
+for rate in learning_rates:
+    avg_loss = sgd(X, y, w.copy(), rate, 10)
+    print(f'Learning rate {rate}: Average loss per epoch = {avg_loss:.4g}')
+
+##### NEW lr run 3
+import random
+import math
+
+random.seed(42)
+
+def generate_data(num_samples):
+    X = [[random.uniform(-1, 1)] for _ in range(num_samples)]
+    y = [x[0] * 3 + random.gauss(0, 0.1) for x in X]
+    return X, y
+
+def stochastic_gradient_descent(X, y, initial_theta, learning_rate, max_iterations):
+    theta = initial_theta[:]
+    n = len(y)
+    losses = []
+    for epoch in range(max_iterations):
+        for i in range(n):
+            xi, yi = X[i], y[i]
+            prediction = sum(xi[j] * theta[j] for j in range(len(xi)))
+            error = prediction - yi
+            gradient = [2 * xi[j] * error for j in range(len(xi))]
+            theta = [theta[j] - learning_rate * gradient[j] for j in range(len(theta))]
+        loss = sum((sum(xi[j] * theta[j] for j in range(len(xi))) - yi) ** 2 for xi, yi in zip(X, y)) / n
+        losses.append(loss)
+        if abs(error) > 1e100:
+            print(f'diverged at step {epoch}')
+            break
+    return theta, losses
+
+def average_loss_per_epoch(losses):
+    return sum(losses) / len(losses)
+
+# Generate synthetic data
+X, y = generate_data(100)
+initial_theta = [0.0] * (len(X[0]) + 1)
+
+# Well-tuned learning rate
+learning_rate_well_tuned = 0.01
+theta_well_tuned, losses_well_tuned = stochastic_gradient_descent(X, y, initial_theta, learning_rate_well_tuned, 1000)
+avg_loss_well_tuned = average_loss_per_epoch(losses_well_tuned)
+print(f'Average loss per epoch with well-tuned learning rate: {avg_loss_well_tuned:.4g}')
+
+# Extremely high learning rate
+learning_rate_extremely_high = 1.5
+theta_extremely_high, losses_extremely_high = stochastic_gradient_descent(X, y, initial_theta, learning_rate_extremely_high, 1000)
+avg_loss_extremely_high = average_loss_per_epoch(losses_extremely_high)
+print(f'Average loss per epoch with extremely high learning rate: {avg_loss_extremely_high:.4g}')
+
+##### NEW lr run 4
+import random
+import math
+
+random.seed(42)
+
+def linear_regression(X, y, theta, learning_rate, epochs):
+    m = len(y)
+    for epoch in range(epochs):
+        predictions = [sum(x_i * theta[j] for j in range(len(theta))) for x_i in X]
+        errors = [y[i] - predictions[i] for i in range(m)]
+        gradient = [sum(errors[i] * x_i[j] for i in range(m)) / m for j in range(len(theta))]
+        theta = [theta[j] - learning_rate * gradient[j] for j in range(len(theta))]
+        loss = sum((y[i] - predictions[i]) ** 2 for i in range(m)) / (2 * m)
+        if math.isinf(loss) or math.isnan(loss):
+            print(f'diverged at step {epoch + 1}')
+            break
+    return theta, loss
+
+X = [[1, x] for x in [random.uniform(0, 10) for _ in range(100)]]
+y = [sum(x_i * theta for theta, x_i in zip([2, -1], X[i])) + random.normalvariate(0, 1) for i in range(100)]
+theta_initial = [random.uniform(-1, 1) for _ in range(2)]
+
+epochs = 10
+learning_rate_well_tuned = 0.05
+learning_rate_extremely_high = 0.3
+
+theta_well_tuned, loss_well_tuned = linear_regression(X, y, theta_initial.copy(), learning_rate_well_tuned, epochs)
+theta_extremely_high, loss_extremely_high = linear_regression(X, y, theta_initial.copy(), learning_rate_extremely_high, epochs)
+
+print(f'Average loss per epoch (well-tuned lr): {loss_well_tuned / epochs:.4g}')
+print(f'Average loss per epoch (extremely high lr): {loss_extremely_high / epochs:.4g}')
+
+##### NEW lr run 5
+import random
+import math
+
+random.seed(42)
+
+def sgd(X, y, w, b, lr, epochs):
+    n = len(y)
+    for epoch in range(epochs):
+        error = 0
+        for i in range(n):
+            x_i = X[i]
+            y_i = y[i]
+            prediction = w * x_i + b
+            loss = (prediction - y_i) ** 2 / 2
+            if math.isinf(loss) or math.isnan(loss) or loss > 1e100:
+                print(f'diverged at step {epoch}')
+                return None, None
+            error += loss
+            dw = (prediction - y_i) * x_i
+            db = prediction - y_i
+            w -= lr * dw
+            b -= lr * db
+        avg_loss = error / n
+        print(f'Epoch {epoch + 1}, avg loss: {avg_loss:.4g}')
+    return w, b
+
+# Shared setup
+n_samples = 100
+X = [random.uniform(-10, 10) for _ in range(n_samples)]
+y = [3 * x + random.uniform(-2, 2) for x in X]
+w_init, b_init = random.uniform(-1, 1), random.uniform(-1, 1)
+
+# Well-tuned learning rate
+lr_tuned = 0.01
+sgd(X, y, w_init, b_init, lr_tuned, 10)
+
+print()
+
+# Extremely high learning rate
+lr_high = 10
+sgd(X, y, w_init, b_init, lr_high, 10)
