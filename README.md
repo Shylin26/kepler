@@ -29,7 +29,7 @@ Five v2 runs: 17 question-runs, 8 reached a verdict, and all 8 were NOT COMPARAB
 0 MATCH, 0 MISS. Causes (details in `NOTES.md`): the tuned control diverged, one value
 printed per fit, a wrong gradient sign, different data or starting values per fit, a number
 stated in the hypothesis (for example lambda = 10) missing from the task, and a 26 MB output
-the Analyst never saw in full. The `zero_init_symmetry_01` question has had no verdict in
+of which the Analyst saw only the capped head and tail (24,000 characters). The `zero_init_symmetry_01` question has had no verdict in
 any of the v2 runs (the 7B model does not write a working two-layer network from plain lists).
 
 ## What was tried and did not work
