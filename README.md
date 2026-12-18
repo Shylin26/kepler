@@ -53,6 +53,42 @@ tests; one rater and no agreement statistic (a human scoring of the Critic's ver
 set up and paused at 0 of 18 rows); the Director, literature agent, event bus and any
 fine-tuning are not built.
 
+## Architecture
+
+```mermaid
+flowchart LR
+    D[Director<br/>proposes topic and question] --> P[Planner<br/>ExperimentSpec]
+    P --> C[Coder<br/>Python script]
+    C --> S[Sandbox<br/>Docker, no network]
+    S --> K[Critic<br/>sanity + adherence]
+    K -- fail, up to 3 attempts --> C
+    K -- pass --> A[Analyst<br/>verdict + quoted evidence]
+```
+
+The benchmark runner skips the Director: each planted question is fixed, so it starts at
+the Planner. Runs are logged to `trajectories/` as JSON, and hypotheses and runs to Neo4j.
+
+| Component | Where | What it does |
+|---|---|---|
+| Planner | `agents/planner/`, `schemas/experiment_spec.py` | Turns a question into a structured `ExperimentSpec` (Pydantic); returns the spec and its LLM cost |
+| Coder | `agents/coder/` | Writes a standard-library Python script; `run_loop.py` retries with the failure reason |
+| Sandbox | `execution/sandbox/` | Docker, no network, 512 MB, half a CPU, timeout; kills repeated-line runaways (exit -2) and output over 500,000 characters (exit -3) |
+| Critic | `agents/critic/` | Rule-based sanity check, then an LLM task-adherence check; does not check methodology |
+| Analyst | `agents/analyst/` | Verdict with verbatim supporting quotes, plus direction and scope flags |
+| Director | `director/` | Proposes a topic area and the next research question |
+| Memory | `memory/` | Neo4j hypothesis graph with embedding-based de-duplication, trajectory logger, LLM cost helper |
+| Benchmark | `benchmark/` | Planted questions, scoring rules, runners, results and logs |
+
+Output shown to the Critic and Analyst is capped at 24,000 characters (head and tail) by
+`agents/output_utils.py`.
+
+### Not built
+The original design called for these; none exist in this repo yet: an Experimenter agent,
+an experiment DAG and stopping policy, a literature agent, MCP tool servers, an event bus,
+Postgres and a vector store, microVM sandboxes, a fine-tuning pipeline, a tracing stack and
+a Kubernetes deployment. Methodology checks live in the offline scoring rules
+(`benchmark/v2_scoring_rules.md`), not in the Critic.
+
 ## Layout
 `agents/` agents, `execution/sandbox/` sandbox, `benchmark/` questions, scoring rules,
 runs and logs, `tests/` tests and decision-rule experiments, `NOTES.md` the running log
