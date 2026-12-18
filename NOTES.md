@@ -1675,3 +1675,23 @@ by the refined metric) was read and is clean on the shared-start question: data 
 top level, w and b set locally per call, random used only for index sampling. It has other
 defects not tested by the metric (batch size 64 branch indexes a list with a list;
 divides by batch_size with 100 samples), not run.
+
+## [18 december 2026] -- Coder shared-setup: two NEW scripts read; adoption held, metric misses repeated top-level draws
+
+Read NEW batch run 1 and NEW lr run 1 from tests/debug_coder_shared_setup_v2_scripts_NEW.txt
+(the entry above said clean NEW scripts were not read yet). lr run 1 is clean: data made
+once, each condition gets w_init = [0.1] * n, sgd builds new w lists; random.shuffle only
+changes visiting order (consumes random numbers, so the two conditions see different
+orders). batch run 1 is NOT clean though the metric passes it: data is shared, but
+theta = [random.random()] appears twice at top level, once per batch size, so the two
+conditions start from different values. The metric only looks inside functions called
+>= 2 times, and this script has no such function (it repeats the loop body), so it is
+invisible to the check. Consequence: part of NEW's 2/20 may be scripts that avoid helper
+functions, not scripts that share starts; the same could hold for OLD. Only two NEW
+scripts were read, so how common this is is unknown. The ADOPT by the committed rule
+stands as a record, but adoption into agents/coder/coder_agent.py is HELD: the prompt is
+unchanged. Plan: extend the metric (two or more top-level assignments of the same name
+from a non-index random call), commit that rule before counting, re-score the 70 saved
+scripts (30 + 40), and read the disagreements. Existing Coder prompt test for the output
+rule: tests/test_coder_prompt_output_rule.py (not read); a shared-setup prompt test
+would follow its style.
