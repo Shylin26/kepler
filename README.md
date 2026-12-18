@@ -104,6 +104,31 @@ How the work is run, because it shaped what the numbers mean:
 - Some thresholds and design choices were delegated to an AI assistant during sessions; the
   NOTES entries say so where it happened.
 
+## Reproduce
+Prerequisites: Python 3.11, Docker, and Ollama with the model pulled
+(`ollama pull qwen2.5-coder:7b`). Neo4j 5 runs in a Docker container named `kepler-neo4j`
+(`docker start kepler-neo4j`); the graph client connects to `bolt://localhost:7687`.
+The local development credentials are set in `memory/knowledge_graph/graph_client.py`.
+
+```
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+```
+
+Run one or more v2 benchmark questions and keep the log (the run also writes
+`benchmark/results_<timestamp>.json`):
+
+```
+python -m benchmark.run_v2 l2_penalty_train_mse_02 2>&1 | tee benchmark/run_log_v2_$(date +%Y%m%dT%H%M%S).txt
+```
+
+Question ids are in `benchmark/planted_questions_v2.py`. With no id the runner runs all five,
+which takes about an hour on the local 7B. Score the result by hand against
+`benchmark/v2_scoring_rules.md` (and its amendments), reading the scoring text from the run
+log when the output was capped, not from `verdict_match`. Scripts that re-score saved
+generated code or check the sandbox limit are in `tests/`; run them from the repo root with
+`python -m tests.<name>`.
+
 ## Layout
 `agents/` agents, `execution/sandbox/` sandbox, `benchmark/` questions, scoring rules,
 runs and logs, `tests/` tests and decision-rule experiments, `NOTES.md` the running log
