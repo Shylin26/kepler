@@ -1,5 +1,7 @@
 # Kepler
 
+> **Status: research prototype.** Results so far are negative: no benchmark run has produced a comparable verdict (see Results). The measurement and scoring infrastructure is the main output so far.
+
 An experiment in autonomous ML research: given a research question, a local LLM plans a
 small experiment, writes the code, runs it in a sandbox, and judges the result. This repo
 is a working pipeline plus an honest benchmark of how often it can produce a result that
@@ -88,6 +90,19 @@ an experiment DAG and stopping policy, a literature agent, MCP tool servers, an 
 Postgres and a vector store, microVM sandboxes, a fine-tuning pipeline, a tracing stack and
 a Kubernetes deployment. Methodology checks live in the offline scoring rules
 (`benchmark/v2_scoring_rules.md`), not in the Critic.
+
+## Process
+How the work is run, because it shaped what the numbers mean:
+- Decision rules and thresholds are committed before a test is run. Tests that missed their
+  bar are recorded as not adopted; the threshold is not changed afterwards.
+- Scoring rules for the benchmark were written before any v2 result was read. Later changes are
+  dated amendments at the bottom of `benchmark/v2_scoring_rules.md`; earlier text is not edited.
+- `NOTES.md` is append-only. Mistakes (including commits that claimed a change they did not
+  contain, and counts that were later withdrawn) are corrected by new entries.
+- Edits go through: backup, scripted replace with an anchor check, `git diff`, test, then
+  commit, with each step verified from real terminal output before moving on.
+- Some thresholds and design choices were delegated to an AI assistant during sessions; the
+  NOTES entries say so where it happened.
 
 ## Layout
 `agents/` agents, `execution/sandbox/` sandbox, `benchmark/` questions, scoring rules,
