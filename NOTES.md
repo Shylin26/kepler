@@ -1695,3 +1695,23 @@ from a non-index random call), commit that rule before counting, re-score the 70
 scripts (30 + 40), and read the disagreements. Existing Coder prompt test for the output
 rule: tests/test_coder_prompt_output_rule.py (not read); a shared-setup prompt test
 would follow its style.
+
+## [18 december 2026] -- Extended shared-setup metric: the 6 vs 2 result does not hold (7 vs 5)
+
+tests/rescore_shared_setup_v2.py (84d2289, rule committed before counting) extends the
+earlier metric with: two or more top-level assignments to the same name whose right side
+calls random.* other than index sampling. Sanity gate passed (flags NEW batch run 1, keeps
+the 8 earlier hand labels). Re-scored 70 saved scripts. Violations, earlier metric vs
+extended: test 1 OLD 6 vs 7, NEW 3 vs 4; test 2 OLD 6 vs 7, NEW 2 vs 5. Under the extended
+metric test 2 reads OLD 7, NEW 5, which would not meet the committed NEW <= OLD - 3 bar
+that it met on the earlier metric (6 vs 2). Newly flagged: test 2 NEW batch run 1 (theta
+drawn twice), l2_weight runs 4 and 5 (weights, w drawn twice at top level), OLD l2_weight
+run 5; test 1 OLD l2_weight run 3 and NEW l2_weight run 1 (w and b). Reading: the NEW
+arm had more scripts that repeat code at top level instead of using a helper function,
+which the earlier metric could not see. The Coder shared-setup rule is therefore NOT shown
+to reduce the defect: the earlier ADOPT stands as a record, adoption into
+agents/coder/coder_agent.py stays held, and the prompt is unchanged. The defect itself is
+common in OLD (6-7 of 15-20 scripts). Informational only (metric designed after reading
+scripts); a fresh run under the extended metric would be the adoption test. Limits: static;
+l2_weight runs 4 and 5 flags were not read [update here if read]; randint for initial
+values and loop-level draws are not covered; one model, temperature 0.7.

@@ -1,0 +1,13 @@
+selftest ok (synthetic cases, NEW batch run 1 flagged, 8 earlier hand labels kept)
+test1 ('OLD', 'l2_weight', 3): earlier=False extended=True [('w', 'repeated-top-level-draw')]
+test1 ('OLD', 'l2_weight', 4): SYNTAX FAIL
+=== test1 OLD: scripts 15 | earlier metric 6 | extended 7 | syntax failures 1 ===
+test1 ('NEW', 'l2_weight', 1): earlier=False extended=True [('w', 'repeated-top-level-draw'), ('b', 'repeated-top-level-draw')]
+=== test1 NEW: scripts 15 | earlier metric 3 | extended 4 | syntax failures 0 ===
+test2 ('OLD', 'l2_weight', 5): earlier=False extended=True [('weights', 'repeated-top-level-draw')]
+=== test2 OLD: scripts 20 | earlier metric 6 | extended 7 | syntax failures 0 ===
+test2 ('NEW', 'batch', 1): earlier=False extended=True [('theta', 'repeated-top-level-draw')]
+test2 ('NEW', 'l2_weight', 4): earlier=False extended=True [('weights', 'repeated-top-level-draw')]
+test2 ('NEW', 'l2_weight', 5): earlier=False extended=True [('w', 'repeated-top-level-draw')]
+=== test2 NEW: scripts 20 | earlier metric 2 | extended 5 | syntax failures 0 ===
+scripts scored: 70
