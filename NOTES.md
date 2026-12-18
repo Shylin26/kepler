@@ -1715,3 +1715,15 @@ common in OLD (6-7 of 15-20 scripts). Informational only (metric designed after 
 scripts); a fresh run under the extended metric would be the adoption test. Limits: static;
 l2_weight runs 4 and 5 flags were not read [update here if read]; randint for initial
 values and loop-level draws are not covered; one model, temperature 0.7.
+
+## [18 december 2026] -- Decision: honest-limitations write-up next (delegated to Claude in session)
+
+Chosen next step: a README that reports what was measured, including the failures,
+instead of a third attempt at the paired-fit defect. Reasons: two prompt-level fixes
+did not clear their committed bars under the refined metrics (Planner 3 vs 0 of 20,
+needed +6; Coder 6 vs 2 on the earlier metric but 7 vs 5 on the extended one);
+the benchmark has 0 MATCH and 0 MISS across the v2 runs, all verdict-producing runs
+NOT COMPARABLE; sessions are short and internship prep has priority.
+Deferred, not tried: a pre-sandbox gate that checks generated code for the shared-start
+patterns; a larger Coder model; the paused Critic scoring (0 of 18 rows). Coder
+prompt in agents/coder/coder_agent.py unchanged.
