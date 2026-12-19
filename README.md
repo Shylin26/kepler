@@ -108,7 +108,7 @@ How the work is run, because it shaped what the numbers mean:
 Prerequisites: Python 3.11, Docker, and Ollama with the model pulled
 (`ollama pull qwen2.5-coder:7b`). Neo4j 5 runs in a Docker container named `kepler-neo4j`
 (`docker start kepler-neo4j`); the graph client connects to `bolt://localhost:7687`.
-The local development credentials are set in `memory/knowledge_graph/graph_client.py`.
+The graph client reads `NEO4J_URI`, `NEO4J_USER` and `NEO4J_PASSWORD` from the environment; the defaults match the local development container.
 
 ```
 python -m venv .venv && source .venv/bin/activate
