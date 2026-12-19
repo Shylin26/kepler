@@ -62,6 +62,7 @@ def run_with_self_correction(spec, max_attempts: int = 3)->dict:
             "code": code,
             "sandbox_result": sandbox_result,
             "verdict": verdict,
+            "coder_cost": llm_cost,
 
         })
         if verdict["passed"]:
