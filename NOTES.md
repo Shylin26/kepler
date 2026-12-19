@@ -1740,3 +1740,12 @@ isolation, defaults and overrides) and one real query returning [{'ok': 1}] with
 defaults. Not checked: a real connection with a non-default password. A first attempt
 at this check ran in /tmp/kepler-clone (a throwaway clone) and tested the old code; it
 was discarded and redone in the real repo.
+
+## [19 december 2026] -- Correction: the clone attempt was pushed, not discarded
+
+The previous entry says the first attempt at the graph_client change, run in
+/tmp/kepler-clone, was discarded. GitHub shows it was pushed: commit 7225489 (same
+message, same two files, empty diff against the redone local commit e931212). The
+local copy was dropped as a duplicate by git pull --rebase after the push was rejected
+(fetch first). Result: one graph_client commit in history, content as described there.
+Cause of the push from the clone not confirmed (the clone's origin is this repo).
