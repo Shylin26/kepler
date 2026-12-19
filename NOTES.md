@@ -1727,3 +1727,16 @@ NOT COMPARABLE; sessions are short and internship prep has priority.
 Deferred, not tried: a pre-sandbox gate that checks generated code for the shared-start
 patterns; a larger Coder model; the paused Critic scoring (0 of 18 rows). Coder
 prompt in agents/coder/coder_agent.py unchanged.
+
+## [19 december 2026] -- graph_client: Neo4j settings read from the environment
+
+memory/knowledge_graph/graph_client.py had the Neo4j URI, user and password as string
+literals in a public repo. They now come from NEO4J_URI, NEO4J_USER and NEO4J_PASSWORD
+with the old values as defaults, so nothing changes for the local container. This makes
+the credentials configurable; it does not remove the default password from the file, and
+the old literal remains in earlier commits (history was not rewritten; it is a local dev
+container password). Checked: tests/test_graph_client_config.py (config lines in
+isolation, defaults and overrides) and one real query returning [{'ok': 1}] with the
+defaults. Not checked: a real connection with a non-default password. A first attempt
+at this check ran in /tmp/kepler-clone (a throwaway clone) and tested the old code; it
+was discarded and redone in the real repo.
