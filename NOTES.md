@@ -1763,3 +1763,15 @@ A sweep of 8 other tests passed (output utils, retry prompt, Coder prompt output
 prompt cap, Critic runaway, Critic output limit, graph config, Coder cost). Tests not run:
 the context-window tests, sandbox duration and runaway detection, others in tests/.
 Not checked: whether log_run_to_graph reads history in a way the new key could affect.
+
+## [19 december 2026] -- Planner LLM cost now persisted in the trajectory record
+
+502b460: log_trajectory takes an optional planner_cost and writes it as "planner_cost" (None
+when not given); run_multiple_experiments takes an optional planner_costs list and passes
+planner_costs[i] with each spec; the __main__ block passes planner_costs. Existing callers
+unchanged (only one call site each, found by grep over *.py). Tests, all run before the
+commit: tests/test_log_trajectory_planner_cost.py (new, passed), test_run_loop_coder_cost,
+test_run_loop_sandbox_calls (both passed). Not run: python -m run_loop end to end (needs
+Ollama, Docker, Neo4j and Ray together), so the Ray path with the new history key and the new
+argument is unexercised. #15 now has a comment with what is stored and what is not (Analyst
+and Director costs, budget enforcement).
