@@ -84,7 +84,7 @@ def run_with_self_correction_remote(spec, max_attempts: int = 3) -> dict:
     Planner-output-to-Critic-verdict loop as an independent Ray task."""
     return run_with_self_correction(spec, max_attempts=max_attempts)
 
-def run_multiple_experiments(specs: list, hypothesis_id: str, research_question: str, max_attempts: int = 3) -> list:
+def run_multiple_experiments(specs: list, hypothesis_id: str, research_question: str, max_attempts: int = 3, planner_costs: list = None) -> list:
     """Run multiple ExperimentSpecs in parallel via Ray, logging each result
     to the trajectory store and knowledge graph as it completes."""
     if not ray.is_initialized():
@@ -94,7 +94,7 @@ def run_multiple_experiments(specs: list, hypothesis_id: str, research_question:
     results = ray.get(futures)
 
     logged_results = []
-    for spec, result in zip(specs, results):
+    for i, (spec, result) in enumerate(zip(specs, results)):
         analysis = None
         if result["success"]:
             last_attempt = result["history"][-1]
@@ -103,7 +103,8 @@ def run_multiple_experiments(specs: list, hypothesis_id: str, research_question:
             print(f"--- ANALYST VERDICT: {analysis['verdict']} ---")
             print(f"    {analysis['reasoning']}")
 
-        filepath = log_trajectory(research_question, spec, result)
+        planner_cost = planner_costs[i] if planner_costs else None
+        filepath = log_trajectory(research_question, spec, result, planner_cost=planner_cost)
         run_id = log_run_to_graph(
             hypothesis_id=hypothesis_id,
             success=result["success"],
@@ -144,7 +145,7 @@ if __name__ == "__main__":
         print(f"--- Variation {i+1} task: {s.task_description}")
         print(f"--- Variation {i+1} LLM COST (Planner) ---\n{c}")
     print(f"\n=== RUNNING {num_variations} EXPERIMENTS IN PARALLEL ===")
-    logged_results = run_multiple_experiments(specs, hypothesis_id, research_question)
+    logged_results = run_multiple_experiments(specs, hypothesis_id, research_question, planner_costs=planner_costs)
 
     print("\n=== FINAL RESULTS ===")
     for i, lr in enumerate(logged_results):

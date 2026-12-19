@@ -2,7 +2,7 @@ import json
 import os
 from datetime import datetime,timezone
 
-def log_trajectory(research_question: str, spec, loop_result: dict) -> str:
+def log_trajectory(research_question: str, spec, loop_result: dict, planner_cost: dict = None) -> str:
     os.makedirs("trajectories", exist_ok=True)
     timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
     filename = f"trajectories/{timestamp}.json"
@@ -17,6 +17,7 @@ def log_trajectory(research_question: str, spec, loop_result: dict) -> str:
         "total_sandbox_seconds": loop_result.get("total_sandbox_seconds", 0.0),
         "compute_budget_seconds": spec.compute_budget_seconds,
         "budget_exceeded": loop_result.get("budget_exceeded", False),
+        "planner_cost": planner_cost,
     }
     with open(filename, "w") as f:
         json.dump(record, f, indent=2)
