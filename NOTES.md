@@ -1775,3 +1775,17 @@ test_run_loop_sandbox_calls (both passed). Not run: python -m run_loop end to en
 Ollama, Docker, Neo4j and Ray together), so the Ray path with the new history key and the new
 argument is unexercised. #15 now has a comment with what is stored and what is not (Analyst
 and Director costs, budget enforcement).
+
+## [20 december 2026] -- End-to-end run_loop check: Coder and Planner costs stored
+
+Real run of python -m run_loop (Director, 3 Planner variations, Ray, 3 loops). The three new
+trajectory files (20261219T132608Z, T132610Z, T132641Z) each hold a planner_cost dict that matches
+the printed Planner cost for that variation (626, 630, 617 tokens), and coder_cost on every attempt
+([True, True, True], [True, True, True], [True, True]). Outcomes: variations 1 and 2 failed after 3
+attempts (TypeError and NameError crashes; variation 2 repeated the same len() error on attempts 1
+and 3, variation 1 repeated 'float' object is not iterable on attempts 2 and 3: issue #6);
+variation 3 passed on attempt 2 and the Analyst said supports with a cherry-picking warning (2 of
+10 similar data points quoted); not scored against any rule, and the script is weak evidence. Coder
+calls took 124-451 s each with three loops sharing one Ollama server. Three hypothesis/run nodes
+were added to the real Neo4j graph (ids ...:81 to ...:84). The stub-only caveat in the 502b460
+entry is now resolved for these three runs; Analyst and Director costs are still not stored.
