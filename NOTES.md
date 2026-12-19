@@ -1749,3 +1749,17 @@ message, same two files, empty diff against the redone local commit e931212). Th
 local copy was dropped as a duplicate by git pull --rebase after the push was rejected
 (fetch first). Result: one graph_client commit in history, content as described there.
 Cause of the push from the clone not confirmed (the clone's origin is this repo).
+
+## [19 december 2026] -- Coder LLM cost now stored per attempt; stale test fixed
+
+run_loop.py (039e8e8): history entries now carry "coder_cost" (the dict from generate_code),
+so log_trajectory stores the Coder cost per attempt through history. Planner costs are
+still only printed. Covered by tests/test_run_loop_coder_cost.py (stubbed model, sandbox
+and Critic). Process note: the commit was made before running the existing
+tests/test_run_loop_sandbox_calls.py, against my rule. That test was already failing at
+29f42bb (ValueError: too many values to unpack): its stubs return a bare string while
+generate_code has returned (code, cost) since ae268c3. Stubs fixed in a separate commit.
+A sweep of 8 other tests passed (output utils, retry prompt, Coder prompt output rule,
+prompt cap, Critic runaway, Critic output limit, graph config, Coder cost). Tests not run:
+the context-window tests, sandbox duration and runaway detection, others in tests/.
+Not checked: whether log_run_to_graph reads history in a way the new key could affect.
