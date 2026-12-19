@@ -1,10 +1,12 @@
+import os
+
 from neo4j import GraphDatabase
 from sentence_transformers import SentenceTransformer
 from sentence_transformers.util import cos_sim
 
-URI = "bolt://localhost:7687"
-USER = "neo4j"
-PASSWORD = "keplerpassword"
+URI = os.environ.get("NEO4J_URI", "bolt://localhost:7687")
+USER = os.environ.get("NEO4J_USER", "neo4j")
+PASSWORD = os.environ.get("NEO4J_PASSWORD", "keplerpassword")  # default is the local dev container
 
 driver = GraphDatabase.driver(URI, auth=(USER, PASSWORD))
 
