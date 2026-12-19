@@ -15,7 +15,7 @@ fake_spec = SimpleNamespace(
 
 def test_syntax_failure_skips_sandbox():
     """If syntax check fails, run_code_in_sandbox should NOT be called at all."""
-    with patch("run_loop.generate_code", return_value="def broken(:\n    pass"), \
+    with patch("run_loop.generate_code", return_value=("def broken(:\n    pass", {})), \
          patch("run_loop.run_code_in_sandbox") as mock_sandbox, \
          patch("run_loop.basic_sanity_check", return_value={"passed": False, "reason": "syntax error"}):
         run_loop.run_with_self_correction(fake_spec, max_attempts=1)
@@ -24,7 +24,7 @@ def test_syntax_failure_skips_sandbox():
 def test_valid_syntax_calls_sandbox_once():
     """If syntax check passes, run_code_in_sandbox should be called exactly
     ONCE per attempt -- not twice, which was the bug."""
-    with patch("run_loop.generate_code", return_value="print('hello')"), \
+    with patch("run_loop.generate_code", return_value=("print('hello')", {})), \
          patch("run_loop.run_code_in_sandbox", return_value={"exit_code": 0, "output": "hello"}) as mock_sandbox, \
          patch("run_loop.basic_sanity_check", return_value={"passed": True}):
         run_loop.run_with_self_correction(fake_spec, max_attempts=1)
