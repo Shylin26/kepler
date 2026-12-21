@@ -1808,3 +1808,22 @@ violations (extended metric) flagged in 6 of the 13 scripts that parsed. The 14B
 scripts all exited 0 (two flagged), which shows nothing about its ability at n = 3. Results in
 tests/debug_coder_model_ab_results.json. Not tried: a smaller 14B run (shorter context, fewer
 scripts), another machine, or a hosted model.
+
+## [21 december 2026] -- Coder model A/B (7B vs 14B): stopped, result void; 14B unusable on this laptop
+
+tests/debug_coder_model_ab.py (rule committed in 8185f93 before running): 5 tasks x 3 scripts per
+arm, 7B vs qwen2.5-coder:14b, each script run once in the sandbox. Stopped by me after the 7B arm
+(15 scripts) and the first 3 of 15 14B scripts because the laptop (M5 Air, 16 GB) slowed down a lot.
+Generation time per script: 7B 40-128 s (mostly 45-70 s); 14B 4371, 2412 and 1880 s (31-73 min) for
+the three l2_weight scripts, about 40-90 times slower on the same prompt. The Coder prompt asks for
+num_ctx 32768; a trivial prompt took 37-52 s on the 14B with 100% GPU at 9.3 GB and context 4096, so
+the cost seems to come from the real prompt and context size (not measured further). Full NEW arm
+would have been roughly 8-17 hours. Decision rule outcome: VOID (needed 15 scripts per arm, NEW has
+3); no adoption or rejection is claimed.
+
+7B baseline on these 5 tasks (first attempt, 15 scripts): exit 0 in 6, exit 1 in 6, syntax failure in
+2 (batch run 1, lr run 1 never reached the sandbox); zero_init 0 of 3 at exit 0; shared-start
+violations (extended metric) flagged in 6 of the 13 scripts that parsed. The 14B's three l2_weight
+scripts all exited 0 (two flagged), which shows nothing about its ability at n = 3. Results in
+tests/debug_coder_model_ab_results.json. Not tried: a smaller 14B run (shorter context, fewer
+scripts), another machine, or a hosted model.
