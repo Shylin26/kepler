@@ -1808,3 +1808,16 @@ violations (extended metric) flagged in 6 of the 13 scripts that parsed. The 14B
 scripts all exited 0 (two flagged), which shows nothing about its ability at n = 3. Results in
 tests/debug_coder_model_ab_results.json. Not tried: a smaller 14B run (shorter context, fewer
 scripts), another machine, or a hosted model.
+
+## [22 december 2026] -- Analyst and Director LLM cost persisted in the trajectory record
+
+0e205f9: log_trajectory takes optional analyst_cost and director_costs and writes them as
+"analyst_cost" and "director_cost" (None when not given); run_multiple_experiments takes
+director_costs and passes analysis["llm_cost"] (None when the loop failed and the Analyst did not
+run); the __main__ block passes {"topic_area": ..., "research_question": ...}. The Analyst needed no
+change: grep shows llm_cost on all three return paths of analyze_result (lines 74, 89, 92). The
+Director cost is the same two dicts in every trajectory of a run (one Director call feeds three
+variations). Tests run before the commit: the new stubbed test and the Planner, Coder-cost and
+sandbox-calls tests, all passed. Not run: python -m run_loop end to end for these two arguments.
+Also fixed earlier today (c6287e0): test_run_loop_sandbox_calls now stubs task_adherence_check and
+needs no Ollama. Open on #15: cost or budget enforcement only.
