@@ -1821,3 +1821,15 @@ variations). Tests run before the commit: the new stubbed test and the Planner, 
 sandbox-calls tests, all passed. Not run: python -m run_loop end to end for these two arguments.
 Also fixed earlier today (c6287e0): test_run_loop_sandbox_calls now stubs task_adherence_check and
 needs no Ollama. Open on #15: cost or budget enforcement only.
+
+## [23 december 2026] -- Neo4j environment variables checked against a real non-default password
+
+Follow-up to the entry on graph_client reading its settings from the environment, which listed a
+real connection with a non-default password as not checked. Checked now with a throwaway container
+(neo4j:5, name kepler-neo4j-test, ports 7688 and 7475, NEO4J_AUTH password different from the
+file's default), removed afterwards; the real kepler-neo4j container and its graph were not used.
+With NEO4J_URI and NEO4J_PASSWORD set for the single command, run_write_query('RETURN 1 AS ok')
+returned [{'ok': 1}]; with a wrong password it failed with AuthError
+(Neo.ClientError.Security.Unauthorized). NEO4J_USER was not varied (default neo4j in both runs);
+it is covered only by tests/test_graph_client_config.py. The default password literal is still in
+the file and in earlier commits.
