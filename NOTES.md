@@ -1833,3 +1833,17 @@ returned [{'ok': 1}]; with a wrong password it failed with AuthError
 (Neo.ClientError.Security.Unauthorized). NEO4J_USER was not varied (default neo4j in both runs);
 it is covered only by tests/test_graph_client_config.py. The default password literal is still in
 the file and in earlier commits.
+
+## [24 december 2026] -- End-to-end run_loop check: Analyst and Director costs stored
+
+Real run of python -m run_loop on 23 december (log in benchmark/run_loop_check_*.txt): all three
+variations succeeded (2, 3 and 2 attempts). The three new trajectory files (20261223T131221Z, T131236Z,
+T131305Z) hold planner_cost 617, 618, 632 tokens; analyst_cost 783, 484, 560; director_cost with the same
+topic_area 339 and research_question 891 in all three (one Director call per run); coder_cost on every
+attempt. The Analyst verdicts printed were refutes, inconclusive, supports with no warnings; they are
+pipeline output, not benchmark results (these Director-proposed questions are outside the scoring rules).
+This resolves the stub-only caveat in the 22 december entry for Analyst and Director storage. Two
+trajectory files from 22 december (T202145Z, T202146Z) already carried director_cost from an earlier
+run I did not note at the time; both had success False, so analyst_cost was None there. Open on #15:
+cost or budget enforcement only. The run added one hypothesis and three Run nodes to the real graph (ids
+...:90 to ...:92 for the runs).
