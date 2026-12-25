@@ -7,6 +7,7 @@ from memory.knowledge_graph.graph_client import find_or_create_hypothesis, log_r
 from director.director_agent import propose_next_research_question, propose_topic_area
 from agents.coder.coder_agent import generate_code, strip_markdown_fences, check_syntax
 from agents.analyst.analyst_agent import analyze_result
+from agents.coder.shared_setup_check import check_shared_setup
 
 
 def build_retry_prompt(task_description: str, code: str, reason: str) -> str:
@@ -37,6 +38,7 @@ def run_with_self_correction(spec, max_attempts: int = 3)->dict:
         print("--- CODE ---")
         print(code)
 
+        shared_setup_flags = check_shared_setup(code)
         syntax_check = check_syntax(code)
         if not syntax_check["valid"]:
             print("--- SYNTAX CHECK FAILED (skipped sandbox run) ---")
@@ -63,6 +65,7 @@ def run_with_self_correction(spec, max_attempts: int = 3)->dict:
             "sandbox_result": sandbox_result,
             "verdict": verdict,
             "coder_cost": llm_cost,
+            "shared_setup_flags": shared_setup_flags,
 
         })
         if verdict["passed"]:
