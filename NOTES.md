@@ -1847,3 +1847,19 @@ trajectory files from 22 december (T202145Z, T202146Z) already carried director_
 run I did not note at the time; both had success False, so analyst_cost was None there. Open on #15:
 cost or budget enforcement only. The run added one hypothesis and three Run nodes to the real graph (ids
 ...:90 to ...:92 for the runs).
+
+## [25 december 2026] -- Soft shared-setup check recorded per attempt (not blocking)
+
+d1da0bb adds agents/coder/shared_setup_check.py (check_shared_setup, reusing check_v2 from
+tests/rescore_shared_setup_v2.py unchanged) and tests/test_shared_setup_check.py, which requires it to
+agree with check_v2 on all 70 saved scripts from the two Coder shared-setup tests (23 flagged; not
+broken down by arm). 25b22b0 wires it into run_loop.py: each history entry now carries
+"shared_setup_flags" (list of (name, kind), [] when nothing is flagged, None when the code does not
+parse). It is a soft check: it never blocks the sandbox run and does not change the retry prompt.
+A blocking gate was deliberately not built: the metric was designed after reading scripts, is static,
+and misses randint for initial values and append/global mutation, so a wrong flag would waste one of
+three attempts. Tests run before the commit: tests/test_run_loop_shared_setup_flags.py (new),
+test_run_loop_coder_cost, test_run_loop_sandbox_calls and test_shared_setup_check, all passed. Not
+run: python -m run_loop end to end, so the import inside the Ray workers and the key in a real
+trajectory file are unchecked. Open: how often the flag fires on real runs, and a decision rule for
+blocking or for feeding the flag to the Coder as a retry reason.
