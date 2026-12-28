@@ -1863,3 +1863,14 @@ test_run_loop_coder_cost, test_run_loop_sandbox_calls and test_shared_setup_chec
 run: python -m run_loop end to end, so the import inside the Ray workers and the key in a real
 trajectory file are unchecked. Open: how often the flag fires on real runs, and a decision rule for
 blocking or for feeding the flag to the Coder as a retry reason.
+
+## [28 december 2026] -- Soft shared-setup check verified on a real run
+
+Real python -m run_loop run (log benchmark/run_loop_check_20261226T092945.txt, committed in ec8c28d;
+started 26 december 09:29, trajectories written 27 december). In trajectory 20261227T103044Z (success False,
+3 attempts) every attempt carries shared_setup_flags [["gradient_descent", "random-in-function"]], so the
+import resolves inside the Ray workers and the key reaches the trajectory file. That is 3 flagged attempts in
+one trajectory; it says nothing about how often the check fires in general. A second trajectory
+(T103317Z) was written but its flags are not recorded here, and the third variation's file was not seen. The
+run spanned more than a day; the cause was not determined. An empty log
+benchmark/run_loop_check_20261227T160026.txt is untracked and not committed. The check stays soft.
