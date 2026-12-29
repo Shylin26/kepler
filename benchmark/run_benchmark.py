@@ -39,7 +39,7 @@ def run_benchmark():
         print(f"Task description: {spec.task_description}")
         print(f"Expected outcome: {spec.expected_outcome}")
 
-        loop_result = run_with_self_correction(spec, max_attempts=3)
+        loop_result = run_with_self_correction(spec, max_attempts=3, research_question=pq.research_question)
         coder_sandbox_valid = loop_result["success"]
         print(f"\n--- CODER/SANDBOX RESULT ---")
         print(f"Success: {coder_sandbox_valid}, Attempts: {loop_result['attempts']}")

@@ -23,9 +23,12 @@ Failing code:
 Return the complete corrected script only."""
 
 
-def run_with_self_correction(spec, max_attempts: int = 3)->dict:
+def run_with_self_correction(spec, max_attempts: int = 3, research_question: str = None)->dict:
     task_description = spec.task_description
-    task = task_description
+    coder_task = task_description
+    if research_question:
+        coder_task += f"\n\nOriginal research question (use every number it states):\n{research_question}"
+    task = coder_task
     history=[]
     total_sandbox_seconds = 0.0
     for attempt in range(1,max_attempts+1):
@@ -74,7 +77,7 @@ def run_with_self_correction(spec, max_attempts: int = 3)->dict:
                 print(f"--- WARNING: total sandbox time ({total_sandbox_seconds:.2f}s) exceeded compute_budget_seconds ({spec.compute_budget_seconds}s) across {attempt} attempts ---")
             return {"success": True, "final_code": code, "attempts": attempt, "history": history, "total_sandbox_seconds": round(total_sandbox_seconds, 3), "budget_exceeded": budget_exceeded}
 
-        task = build_retry_prompt(task_description, code, verdict['reason'])
+        task = build_retry_prompt(coder_task, code, verdict['reason'])
 
     budget_exceeded = total_sandbox_seconds > spec.compute_budget_seconds
     if budget_exceeded:
@@ -82,10 +85,10 @@ def run_with_self_correction(spec, max_attempts: int = 3)->dict:
     return {"success": False, "final_code": code, "attempts": max_attempts, "history": history, "total_sandbox_seconds": round(total_sandbox_seconds, 3), "budget_exceeded": budget_exceeded}
 
 @ray.remote
-def run_with_self_correction_remote(spec, max_attempts: int = 3) -> dict:
+def run_with_self_correction_remote(spec, max_attempts: int = 3, research_question: str = None) -> dict:
     """Ray-wrapped version of run_with_self_correction — runs the full
     Planner-output-to-Critic-verdict loop as an independent Ray task."""
-    return run_with_self_correction(spec, max_attempts=max_attempts)
+    return run_with_self_correction(spec, max_attempts=max_attempts, research_question=research_question)
 
 def run_multiple_experiments(specs: list, hypothesis_id: str, research_question: str, max_attempts: int = 3, planner_costs: list = None, director_costs: dict = None) -> list:
     """Run multiple ExperimentSpecs in parallel via Ray, logging each result
@@ -93,7 +96,7 @@ def run_multiple_experiments(specs: list, hypothesis_id: str, research_question:
     if not ray.is_initialized():
         ray.init()
 
-    futures = [run_with_self_correction_remote.remote(spec, max_attempts) for spec in specs]
+    futures = [run_with_self_correction_remote.remote(spec, max_attempts, research_question) for spec in specs]
     results = []
     for i, future in enumerate(futures):
         try:

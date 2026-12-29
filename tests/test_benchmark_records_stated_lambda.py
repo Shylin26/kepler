@@ -16,7 +16,7 @@ history = [{"code": c, "verdict": {"passed": p, "reason": "r"}, "sandbox_result"
 
 rb.PLANTED_QUESTIONS = [pq]
 rb.plan_experiment = lambda q: (spec, {})
-rb.run_with_self_correction = lambda s, max_attempts: {"success": True, "attempts": 2, "history": history}
+rb.run_with_self_correction = lambda s, max_attempts, **kw: {"success": True, "attempts": 2, "history": history}
 rb.analyze_result = lambda *a: {"verdict": "refutes", "reasoning": "r"}
 
 os.chdir(tempfile.mkdtemp())
