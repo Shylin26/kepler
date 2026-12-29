@@ -1,7 +1,9 @@
 import docker
+import re
 import time
 
-RUNAWAY_REPEAT_THRESHOLD = 15  # same line repeated this many times in a row = runaway
+NAN_REPEAT_THRESHOLD = 15  # a nan/inf line repeated this many times in a row = runaway
+RUNAWAY_REPEAT_THRESHOLD = 10_000  # any other line: converged values can repeat legitimately
 POLL_INTERVAL_SECONDS = 0.5
 MAX_OUTPUT_CHARS = 500_000   # kill or cut above this many output characters
 KEEP_HEAD_TAIL = 50_000      # characters kept at each end when output is cut
@@ -18,17 +20,17 @@ def _check_for_runaway(logs: str) -> dict:
     -- any tight repeating print-loop wastes budget the same way -- but flags
     nan/inf separately since that's the originally observed failure mode."""
     lines = [l for l in logs.strip().split("\n") if l.strip()]
-    if len(lines) < RUNAWAY_REPEAT_THRESHOLD:
+    if not lines:
         return {"runaway": False}
 
-    tail = lines[-RUNAWAY_REPEAT_THRESHOLD:]
-    if len(set(tail)) == 1:
-        repeated_line = tail[0]
-        is_nan_related = "nan" in repeated_line.lower() or "inf" in repeated_line.lower()
+    repeated_line = lines[-1]
+    is_nan_related = bool(re.search(r"\b(nan|inf)\b", repeated_line, re.IGNORECASE))
+    threshold = NAN_REPEAT_THRESHOLD if is_nan_related else RUNAWAY_REPEAT_THRESHOLD
+    if len(lines) >= threshold and len(set(lines[-threshold:])) == 1:
         return {
             "runaway": True,
             "repeated_line": repeated_line,
-            "repeat_count_observed": RUNAWAY_REPEAT_THRESHOLD,
+            "repeat_count_observed": threshold,
             "nan_related": is_nan_related,
         }
     return {"runaway": False}
