@@ -20,6 +20,9 @@ spec = ExperimentSpec(
     notes="Synthetic test spec, not a real experiment.",
 )
 
-with patch("run_loop.generate_code", return_value="import time; time.sleep(0.5); print('hi')"), \
+with patch("run_loop.generate_code", return_value=("import time; time.sleep(0.5); print('hi')", {})), \
      patch("run_loop.basic_sanity_check", return_value={"passed": False, "reason": "forced failure to exhaust all attempts"}):
     result = run_loop.run_with_self_correction(spec, max_attempts=3)
+
+assert result["budget_exceeded"] is True, result["total_sandbox_seconds"]
+print("PASS")
