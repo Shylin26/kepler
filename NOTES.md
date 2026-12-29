@@ -1927,3 +1927,10 @@ l2_penalty_train_mse_02 scripts in benchmark/run_log_v2_*.txt (9 scripts, done b
 throwaway script that is not committed): 5 ok, 4 missing, each agreeing with the value set in the code
 (10 or 0.1). One question, one number, one reader; not a general accuracy figure. ok does not show the value
 is used correctly. Not done: wiring into run_loop or the benchmark runner, and other stated numbers.
+
+## [29 december 2026] -- Benchmark records the stated-lambda flag
+
+Each critic_history entry in results files now has "stated_lambda", judged against the research question, not
+the Planner's task text. Test rule committed first (751248d); it failed with [None, None] before the change
+and passed after, with the model calls stubbed. No real benchmark run yet. The flag does not block, does not
+reach the retry prompt and does not change v2 scoring.
