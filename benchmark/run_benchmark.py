@@ -19,6 +19,7 @@ from datetime import datetime, timezone
 from benchmark.planted_questions import PLANTED_QUESTIONS
 from agents.planner.planner_agent import plan_experiment
 from run_loop import run_with_self_correction
+from agents.coder.stated_numbers_check import check_stated_lambda
 from agents.analyst.analyst_agent import analyze_result
 
 
@@ -75,7 +76,8 @@ def run_benchmark():
             "analyst_reasoning": analysis["reasoning"] if analysis else None,
             "verdict_match": verdict_match,
             "critic_history": [
-                {"attempt": i + 1, "passed": a["verdict"].get("passed"), "reason": a["verdict"].get("reason", "")}
+                {"attempt": i + 1, "passed": a["verdict"].get("passed"), "reason": a["verdict"].get("reason", ""),
+                 "stated_lambda": check_stated_lambda(pq.research_question, a["code"])}
                 for i, a in enumerate(loop_result["history"])
             ],
             # Left blank intentionally -- for human scoring after the run
