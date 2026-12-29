@@ -94,7 +94,14 @@ def run_multiple_experiments(specs: list, hypothesis_id: str, research_question:
         ray.init()
 
     futures = [run_with_self_correction_remote.remote(spec, max_attempts) for spec in specs]
-    results = ray.get(futures)
+    results = []
+    for i, future in enumerate(futures):
+        try:
+            results.append(ray.get(future))
+        except Exception as e:
+            print(f"--- VARIATION {i+1} CRASHED: {e} ---")
+            results.append({"success": False, "attempts": 0, "final_code": "", "history": [],
+                            "total_sandbox_seconds": 0.0, "budget_exceeded": False})
 
     logged_results = []
     for i, (spec, result) in enumerate(zip(specs, results)):
