@@ -1894,3 +1894,5 @@ Damage, from a Neo4j query on Run.trajectory_file: 13 paths are shared by more t
 graph keeps those Run nodes, but their path now holds a different run's record. Not checked: whether any
 earlier conclusion in these notes relied on a lost file. benchmark/run_benchmark.py line 86 uses the same
 seconds-only format and is not yet checked.
+
+Checked afterwards: run_benchmark.py writes one results file per whole run, so a same-second collision would need two runs finishing together. Left unchanged.
