@@ -1934,3 +1934,12 @@ Each critic_history entry in results files now has "stated_lambda", judged again
 the Planner's task text. Test rule committed first (751248d); it failed with [None, None] before the change
 and passed after, with the model calls stubbed. No real benchmark run yet. The flag does not block, does not
 reach the retry prompt and does not change v2 scoring.
+
+## [29 december 2026] -- First real run with stated_lambda: NOT COMPARABLE despite match=True
+
+l2_penalty_train_mse_02, benchmark/results_20261229T121703Z.json. Both attempts flagged "missing"; the code
+uses lambda_ = 0.1, so the flag is correct. Analyst said refutes (the label), but under v2 section 4 the run is
+NOT COMPARABLE: lambda is not 10, the two fits draw different random starting weights (C1), and one MSE is
+printed per fit (C4). The Planner's task text dropped "lambda = 10" and also asked for "one iteration" (the code
+ran 10,000). The Critic failed attempt 1 and passed attempt 2; the two scripts read as identical and gave the
+same output, and attempt 1's reason cites a division by zero the task does not mention.

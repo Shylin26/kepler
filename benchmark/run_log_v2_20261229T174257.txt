@@ -1,0 +1,154 @@
+
+======================================================================
+=== PLANTED QUESTION: l2_penalty_train_mse_02 (regularization) ===
+======================================================================
+Research question: Does adding a large L2 penalty (lambda = 10) lower the final training MSE compared to no penalty, when fitting simple linear regression to the same data?
+Ground truth: refutes
+
+--- PLANNER OUTPUT ---
+Hypothesis: Adding a large L2 penalty (lambda = 10) lowers the final training MSE compared to no penalty when fitting simple linear regression.
+Task description: Using only Python's standard library, simulate one iteration of gradient descent for simple linear regression with and without an L2 penalty. Use synthetic data and a single feature for simplicity. Print the final predicted values and the corresponding mean squared error (MSE) for both scenarios.
+Expected outcome: The MSE with the L2 penalty should be lower than the MSE without the penalty, indicating that the large penalty helps in reducing overfitting and improving generalization.
+
+=== Attempt 1 ===
+--- LLM COST (Coder) ---
+{'total_duration_seconds': 61.48, 'load_duration_seconds': 0.266, 'inference_duration_seconds': 61.214, 'prompt_tokens': 467, 'completion_tokens': 524, 'total_tokens': 991}
+--- CODE ---
+import random
+import math
+
+random.seed(42)
+
+# Generate synthetic data
+n_samples = 100
+x = [random.uniform(-1, 1) for _ in range(n_samples)]
+y = [2 * xi + 3 + random.gauss(0, 0.5) for xi in x]
+
+# Parameters
+w = random.uniform(-1, 1)
+b = random.uniform(-1, 1)
+alpha = 0.01
+max_iterations = 10000
+
+# Gradient descent without L2 penalty
+for i in range(max_iterations):
+    predictions = [w * xi + b for xi in x]
+    errors = [y[i] - predictions[i] for i in range(n_samples)]
+    mse = sum(e**2 for e in errors) / n_samples
+    dw = sum(-xi * e for xi, e in zip(x, errors)) / n_samples
+    db = sum(-e for e in errors) / n_samples
+    w -= alpha * dw
+    b -= alpha * db
+    if math.isinf(mse) or math.isnan(mse):
+        print(f'diverged at step {i}')
+        break
+
+print(f'Final weights (no penalty): w = {w:.4g}, b = {b:.4g}')
+print(f'MSE (no penalty): {mse:.4g}')
+
+# Reset parameters
+w = random.uniform(-1, 1)
+b = random.uniform(-1, 1)
+
+# Gradient descent with L2 penalty
+lambda_ = 0.1
+for i in range(max_iterations):
+    predictions = [w * xi + b for xi in x]
+    errors = [y[i] - predictions[i] for i in range(n_samples)]
+    mse = sum(e**2 for e in errors) / n_samples + lambda_ * w**2
+    dw = sum(-xi * e for xi, e in zip(x, errors)) / n_samples + 2 * lambda_ * w
+    db = sum(-e for e in errors) / n_samples
+    w -= alpha * dw
+    b -= alpha * db
+    if math.isinf(mse) or math.isnan(mse):
+        print(f'diverged at step {i}')
+        break
+
+print(f'Final weights (with penalty): w = {w:.4g}, b = {b:.4g}')
+print(f'MSE (with penalty): {mse:.4g}')
+--- SANDBOX RESULT ---
+{'exit_code': 0, 'output': 'Final weights (no penalty): w = 2.095, b = 3.091\nMSE (no penalty): 0.2278\nFinal weights (with penalty): w = 1.325, b = 3.059\nMSE (with penalty): 0.6073\n', 'duration_seconds': 1.574, 'killed_early_for_runaway': False, 'runaway_info': {'runaway': False}, 'output_limit_exceeded': False, 'output_chars_total': 152}
+--- CRITIC VERDICT ---
+{'passed': False, 'reason': 'The code avoids the guaranteed error condition of division by zero. Instead, it uses synthetic data that does not cause this issue.', 'llm_cost': {'total_duration_seconds': 15.503, 'load_duration_seconds': 0.175, 'inference_duration_seconds': 15.328, 'prompt_tokens': 936, 'completion_tokens': 47, 'total_tokens': 983}}
+
+=== Attempt 2 ===
+--- LLM COST (Coder) ---
+{'total_duration_seconds': 82.614, 'load_duration_seconds': 0.113, 'inference_duration_seconds': 82.501, 'prompt_tokens': 1066, 'completion_tokens': 520, 'total_tokens': 1586}
+--- CODE ---
+import random
+import math
+
+random.seed(42)
+
+# Generate synthetic data
+n_samples = 100
+x = [random.uniform(-1, 1) for _ in range(n_samples)]
+y = [2 * xi + 3 + random.gauss(0, 0.5) for xi in x]
+
+# Parameters
+w = random.uniform(-1, 1)
+b = random.uniform(-1, 1)
+alpha = 0.01
+max_iterations = 10000
+
+# Gradient descent without L2 penalty
+for i in range(max_iterations):
+    predictions = [w * xi + b for xi in x]
+    errors = [y[i] - predictions[i] for i in range(n_samples)]
+    mse = sum(e**2 for e in errors) / n_samples
+    dw = sum(-xi * e for xi, e in zip(x, errors)) / n_samples
+    db = sum(-e for e in errors) / n_samples
+    w -= alpha * dw
+    b -= alpha * db
+    if math.isinf(mse) or math.isnan(mse):
+        print(f'diverged at step {i}')
+        break
+
+print(f'Final weights (no penalty): w = {w:.4g}, b = {b:.4g}')
+print(f'MSE (no penalty): {mse:.4g}')
+
+# Reset parameters
+w = random.uniform(-1, 1)
+b = random.uniform(-1, 1)
+
+# Gradient descent with L2 penalty
+lambda_ = 0.1
+for i in range(max_iterations):
+    predictions = [w * xi + b for xi in x]
+    errors = [y[i] - predictions[i] for i in range(n_samples)]
+    mse = sum(e**2 for e in errors) / n_samples + lambda_ * w**2
+    dw = sum(-xi * e for xi, e in zip(x, errors)) / n_samples + 2 * lambda_ * w
+    db = sum(-e for e in errors) / n_samples
+    w -= alpha * dw
+    b -= alpha * db
+    if math.isinf(mse) or math.isnan(mse):
+        print(f'diverged at step {i}')
+        break
+
+print(f'Final weights (with penalty): w = {w:.4g}, b = {b:.4g}')
+print(f'MSE (with penalty): {mse:.4g}')
+--- SANDBOX RESULT ---
+{'exit_code': 0, 'output': 'Final weights (no penalty): w = 2.095, b = 3.091\nMSE (no penalty): 0.2278\nFinal weights (with penalty): w = 1.325, b = 3.059\nMSE (with penalty): 0.6073\n', 'duration_seconds': 1.067, 'killed_early_for_runaway': False, 'runaway_info': {'runaway': False}, 'output_limit_exceeded': False, 'output_chars_total': 152}
+--- CRITIC VERDICT ---
+{'passed': True, 'reason': 'The task does not specify any conditions that should be guaranteed to cause errors. Therefore, the code does not need to trigger and handle any specific error conditions.', 'llm_cost': {'total_duration_seconds': 16.499, 'load_duration_seconds': 0.169, 'inference_duration_seconds': 16.33, 'prompt_tokens': 936, 'completion_tokens': 53, 'total_tokens': 989}}
+
+--- CODER/SANDBOX RESULT ---
+Success: True, Attempts: 2
+
+--- ANALYST VERDICT ---
+Verdict: refutes
+Reasoning: The MSE with the L2 penalty (0.6073) is higher than the MSE without the penalty (0.2278), which refutes the hypothesis that a large L2 penalty lowers the final training MSE.
+Ground truth match: True
+
+--- CRITIC REASONING (for human review) ---
+  Attempt 1: The code avoids the guaranteed error condition of division by zero. Instead, it uses synthetic data that does not cause this issue.
+  Attempt 2: The task does not specify any conditions that should be guaranteed to cause errors. Therefore, the code does not need to trigger and handle any specific error conditions.
+
+
+======================================================================
+=== BENCHMARK SUMMARY ===
+======================================================================
+l2_penalty_train_mse_02 (regularization): coder_sandbox_valid=True, verdict=refutes, ground_truth=refutes, match=True
+
+Full results saved to benchmark/results_20261229T121703Z.json
+NEXT STEP: manually review planner_task_description and critic_history for each question, fill in planner_sound_human_judgment and critic_correct_human_judgment in the saved JSON.
