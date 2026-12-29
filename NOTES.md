@@ -1896,3 +1896,14 @@ earlier conclusion in these notes relied on a lost file. benchmark/run_benchmark
 seconds-only format and is not yet checked.
 
 Checked afterwards: run_benchmark.py writes one results file per whole run, so a same-second collision would need two runs finishing together. Left unchanged.
+
+## [29 december 2026] -- One crashed Ray task no longer loses the whole run
+
+run_multiple_experiments fetched all results with one ray.get, so a raising task stopped the run before any
+variation was logged. Test rule committed first (5cafe0d); it failed with RuntimeError before the fix and
+passed after. Fix (7b533ed): each result is fetched separately; a crashed variation is printed and logged as
+success False, attempts 0, empty history (its attempt history and error are not saved). Tested with stubbed
+Ray only, not with a real worker crash. Still open: an exception in the Analyst or in either logger still
+stops the loop. The other run_loop tests were run after the change; test_budget_exceeded_flag failed because
+its stub predated generate_code returning (code, cost) (ae268c3). Fixed in 0e31667, which also adds an
+assertion; it passed with real containers.
