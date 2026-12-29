@@ -1907,3 +1907,14 @@ Ray only, not with a real worker crash. Still open: an exception in the Analyst 
 stops the loop. The other run_loop tests were run after the change; test_budget_exceeded_flag failed because
 its stub predated generate_code returning (code, cost) (ae268c3). Fixed in 0e31667, which also adds an
 assertion; it passed with real containers.
+
+## [29 december 2026] -- Runaway detector no longer kills repeated converged values
+
+The detector flagged any 15 identical lines, so a converged "loss = 0.0100" counted as a runaway; "inf" also
+matched inside "info" and "inference". No saved trajectory file contains a runaway kill, but 14 records were
+overwritten and cannot be checked. Rule committed first (d8ae3b3): nan/inf as whole words at 15 repeats,
+any other identical line only at 10,000. It failed on 3 of 7 cases before the change and passed after
+(63a0759). The runaway detection, output limit (P1-P4, 0 failing), basic_sanity_check runaway and duration
+tests exited 0 with real containers. Cost: a slow stuck loop without nan/inf now runs until the timeout.
+Unchanged: the -2 path does not cap output (P3 returned 4.6 MB). Results from before and after 63a0759 use
+different runaway rules.
