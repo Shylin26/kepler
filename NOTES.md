@@ -1883,3 +1883,14 @@ flagged (gradient_descent, random-in-function). T103317Z (success True): 2 of 2 
 third file, not seen when that entry was written, exists. Total 5 of 6 attempts flagged, from one run; this is
 not a general rate, and whether the flags are correct was not checked against the scripts. The check log was
 committed before the run had finished; its last 69 lines were added in 9d3cc60.
+
+## [29 december 2026] -- Trajectory files were overwriting each other; fixed
+
+log_trajectory named files by UTC time to the second and opened them with "w". Reproduced: two quick calls
+gave one file. Test rule committed first (707578f): 20 back-to-back calls must leave 20 files; it failed
+with 1 file before the fix and passed after. Fix (4de866d): microseconds added to the timestamp.
+Damage, from a Neo4j query on Run.trajectory_file: 13 paths are shared by more than one Run node (12 by two,
+20260802T024717Z by three), so 14 trajectory records were overwritten, from 1 august to 22 december. The
+graph keeps those Run nodes, but their path now holds a different run's record. Not checked: whether any
+earlier conclusion in these notes relied on a lost file. benchmark/run_benchmark.py line 86 uses the same
+seconds-only format and is not yet checked.
