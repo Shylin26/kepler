@@ -4,7 +4,7 @@ from datetime import datetime,timezone
 
 def log_trajectory(research_question: str, spec, loop_result: dict, planner_cost: dict = None, analyst_cost: dict = None, director_costs: dict = None) -> str:
     os.makedirs("trajectories", exist_ok=True)
-    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%SZ")
+    timestamp = datetime.now(timezone.utc).strftime("%Y%m%dT%H%M%S%fZ")
     filename = f"trajectories/{timestamp}.json"
     record = {
         "timestamp_utc": timestamp,
