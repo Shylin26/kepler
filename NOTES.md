@@ -1943,3 +1943,12 @@ NOT COMPARABLE: lambda is not 10, the two fits draw different random starting we
 printed per fit (C4). The Planner's task text dropped "lambda = 10" and also asked for "one iteration" (the code
 ran 10,000). The Critic failed attempt 1 and passed attempt 2; the two scripts read as identical and gave the
 same output, and attempt 1's reason cites a division by zero the task does not mention.
+
+## [29 december 2026] -- Coder prompt now includes the research question
+
+A/B with the rule committed first (52cd30f), 10 scripts per arm, task text from results_20261229T121703Z:
+stated_lambda ok OLD 0/10, NEW 9/10; exit 0 OLD 8, NEW 7; ADOPT (2f538be). Wired in after a test rule
+(bd1a13f): first and retry Coder prompts carry the question; the Critic still gets only the Planner's task
+text. Also applies to the normal run_loop (Director question), which the A/B did not cover. Limits: one
+question, one task text; ok only shows lambda is bound to 10, not that a run is comparable. Benchmark results
+from before and after this change use different Coder prompts. No full run since the change.
