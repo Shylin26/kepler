@@ -1874,3 +1874,12 @@ one trajectory; it says nothing about how often the check fires in general. A se
 (T103317Z) was written but its flags are not recorded here, and the third variation's file was not seen. The
 run spanned more than a day; the cause was not determined. An empty log
 benchmark/run_loop_check_20261227T160026.txt is untracked and not committed. The check stays soft.
+
+## [29 december 2026] -- Follow-up: shared-setup flags for all three variations
+
+Read from the trajectory files of the run in the previous entry. T103044Z (success False): 3 of 3 attempts
+flagged (gradient_descent, random-in-function). T103317Z (success True): 2 of 2 flagged
+(mini_batch_gradient_descent, random-in-function). T103420Z (success True): 1 attempt, not flagged. So the
+third file, not seen when that entry was written, exists. Total 5 of 6 attempts flagged, from one run; this is
+not a general rate, and whether the flags are correct was not checked against the scripts. The check log was
+committed before the run had finished; its last 69 lines were added in 9d3cc60.
