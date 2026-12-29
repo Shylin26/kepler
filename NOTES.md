@@ -1918,3 +1918,12 @@ any other identical line only at 10,000. It failed on 3 of 7 cases before the ch
 tests exited 0 with real containers. Cost: a slow stuck loop without nan/inf now runs until the timeout.
 Unchanged: the -2 path does not cap output (P3 returned 4.6 MB). Results from before and after 63a0759 use
 different runaway rules.
+
+## [29 december 2026] -- Soft stated-lambda check added (not wired in)
+
+agents/coder/stated_numbers_check.py: if the question states lambda = N, is a lambda-like name bound to N?
+Test rule with 9 hand-written cases committed first (a231208); passed with 1ed5eed. Replay on the logged
+l2_penalty_train_mse_02 scripts in benchmark/run_log_v2_*.txt (9 scripts, done by Claude from a clone with a
+throwaway script that is not committed): 5 ok, 4 missing, each agreeing with the value set in the code
+(10 or 0.1). One question, one number, one reader; not a general accuracy figure. ok does not show the value
+is used correctly. Not done: wiring into run_loop or the benchmark runner, and other stated numbers.
