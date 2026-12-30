@@ -1952,3 +1952,9 @@ stated_lambda ok OLD 0/10, NEW 9/10; exit 0 OLD 8, NEW 7; ADOPT (2f538be). Wired
 text. Also applies to the normal run_loop (Director question), which the A/B did not cover. Limits: one
 question, one task text; ok only shows lambda is bound to 10, not that a run is comparable. Benchmark results
 from before and after this change use different Coder prompts. No full run since the change.
+
+## [29 december 2026] -- Full run after the prompt change: lambda ok, sandbox failed, retries did not change the code
+
+benchmark/results_20261229T133108Z.json (log run_log_v2_20261229T185730.txt). All 3 attempts stated_lambda ok
+and pass l2_penalty=10; all crashed on random.normal (does not exist). No verdict. The three scripts are byte
+identical (same md5), although attempts 2 and 3 were given the traceback. Cause not established. One run.

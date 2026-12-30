@@ -1,0 +1,38 @@
+[
+  {
+    "id": "l2_penalty_train_mse_02",
+    "mechanism": "regularization",
+    "ground_truth_verdict": "refutes",
+    "planner_task_description": "Simulate one round of gradient descent for simple linear regression using synthetic data. Fit a model with both zero and non-zero L2 penalties (lambda = 10). Print the final mean squared error (MSE) for each model.",
+    "planner_hypothesis": "Adding a large L2 penalty (lambda = 10) lowers the final training MSE compared to no penalty when fitting simple linear regression.",
+    "coder_sandbox_valid": false,
+    "loop_success": false,
+    "final_sandbox_output": "Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n  File \"<string>\", line 8, in <listcomp>\nAttributeError: module 'random' has no attribute 'normal'\n",
+    "attempts": 3,
+    "analyst_verdict": null,
+    "analyst_reasoning": null,
+    "verdict_match": null,
+    "critic_history": [
+      {
+        "attempt": 1,
+        "passed": false,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n  File \"<string>\", line 8, in <listcomp>\nAttributeError: module 'random' has no attribute 'normal'",
+        "stated_lambda": "ok"
+      },
+      {
+        "attempt": 2,
+        "passed": false,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n  File \"<string>\", line 8, in <listcomp>\nAttributeError: module 'random' has no attribute 'normal'",
+        "stated_lambda": "ok"
+      },
+      {
+        "attempt": 3,
+        "passed": false,
+        "reason": "Non-zero exit code: 1. Output: Traceback (most recent call last):\n  File \"<string>\", line 8, in <module>\n  File \"<string>\", line 8, in <listcomp>\nAttributeError: module 'random' has no attribute 'normal'",
+        "stated_lambda": "ok"
+      }
+    ],
+    "planner_sound_human_judgment": null,
+    "critic_correct_human_judgment": null
+  }
+]
