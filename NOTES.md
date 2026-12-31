@@ -1972,3 +1972,10 @@ Rule committed first (94145d7). Same failing script (random.normal), 10 retries 
 returned the failing script unchanged OLD 8, NEW 6. Needed NEW >= 7 and a gain >= 4. Not adopted. Across both
 arms all 14 failures were the unchanged script and all 6 changed scripts exited 0. One failing script only.
 Untested idea: a retry that does not show the failing code.
+
+## [29 december 2026] -- Retry prompt "change the failing line": REJECT
+
+Rule committed first (94145d7). Same failing script (random.normal), 10 retries per arm: exit 0 OLD 2, NEW 4;
+returned the failing script unchanged OLD 8, NEW 6. Needed NEW >= 7 and a gain >= 4. Not adopted. Across both
+arms all 14 failures were the unchanged script and all 6 changed scripts exited 0. One failing script only.
+Untested idea: a retry that does not show the failing code.
