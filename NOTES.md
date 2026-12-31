@@ -1958,3 +1958,10 @@ from before and after this change use different Coder prompts. No full run since
 benchmark/results_20261229T133108Z.json (log run_log_v2_20261229T185730.txt). All 3 attempts stated_lambda ok
 and pass l2_penalty=10; all crashed on random.normal (does not exist). No verdict. The three scripts are byte
 identical (same md5), although attempts 2 and 3 were given the traceback. Cause not established. One run.
+
+## [29 december 2026] -- Retry prompt "change the failing line": REJECT
+
+Rule committed first (94145d7). Same failing script (random.normal), 10 retries per arm: exit 0 OLD 2, NEW 4;
+returned the failing script unchanged OLD 8, NEW 6. Needed NEW >= 7 and a gain >= 4. Not adopted. Across both
+arms all 14 failures were the unchanged script and all 6 changed scripts exited 0. One failing script only.
+Untested idea: a retry that does not show the failing code.

@@ -1,0 +1,21 @@
+OLD 1 exit 1 same
+NEW 1 exit 1 same
+OLD 2 exit 1 same
+NEW 2 exit 1 same
+OLD 3 exit 1 same
+NEW 3 exit 0 changed
+OLD 4 exit 1 same
+NEW 4 exit 1 same
+OLD 5 exit 1 same
+NEW 5 exit 1 same
+OLD 6 exit 0 changed
+NEW 6 exit 1 same
+OLD 7 exit 0 changed
+NEW 7 exit 0 changed
+OLD 8 exit 1 same
+NEW 8 exit 0 changed
+OLD 9 exit 1 same
+NEW 9 exit 0 changed
+OLD 10 exit 1 same
+NEW 10 exit 1 same
+exit0: {'OLD': 2, 'NEW': 4} same_as_failed: {'OLD': 8, 'NEW': 6} DECISION: REJECT
