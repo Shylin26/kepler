@@ -1979,3 +1979,7 @@ Rule committed first (94145d7). Same failing script (random.normal), 10 retries 
 returned the failing script unchanged OLD 8, NEW 6. Needed NEW >= 7 and a gain >= 4. Not adopted. Across both
 arms all 14 failures were the unchanged script and all 6 changed scripts exited 0. One failing script only.
 Untested idea: a retry that does not show the failing code.
+
+## [31 december 2026] -- Correction: duplicated entry
+
+The entry "Retry prompt change the failing line: REJECT" appears three times because its command was run more than once. It records one experiment, run on 30 december (not 29 as headed). Left in place because this log is append-only.
