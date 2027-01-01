@@ -115,3 +115,8 @@ date on. Nothing above is edited.
   NOT COMPARABLE (the tuned rate was too small to test the claim), not a MISS.
 - zero_init_symmetry_01: the label is about symmetry (identical hidden units),
   not about whether the loss falls. Still reported separately.
+
+### 2027-01-01 Amendment 3: template runs of l2_penalty_train_mse_02
+Written before any template run. The harness fixes data, initial values, lambda = 10, learning rate and steps;
+the model writes only the training step, which must pass a gradient check. Template runs are counted
+separately and never added to the v2 totals.
