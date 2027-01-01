@@ -7,6 +7,18 @@ small experiment, writes the code, runs it in a sandbox, and judges the result. 
 is a working pipeline plus an honest benchmark of how often it can produce a result that
 actually tests the question. Short answer so far: not yet, and the measurements below show why.
 
+## Quick start
+Try the static checks in a minute. No model, database or running Docker needed:
+```
+git clone https://github.com/Shylin26/kepler.git && cd kepler
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+python -m tests.test_stated_lambda_check
+```
+
+For the full pipeline see [Reproduce](#reproduce). To help, read [CONTRIBUTING.md](CONTRIBUTING.md).
+Security notes are in [SECURITY.md](SECURITY.md). MIT [license](LICENSE).
+
 ## Stack
 Mac (Apple Silicon, no GPU), Python 3.11, a local `qwen2.5-coder:7b` through Ollama,
 a Docker sandbox (`python:3.11-slim`, no network), Neo4j for a hypothesis graph, Ray in
@@ -27,7 +39,7 @@ to check convergence). Otherwise it is NOT COMPARABLE. The `verdict_match` field
 results files is computed against the labels alone and is not used for scoring.
 
 ## Results so far (counts, not rates; n is tiny)
-Five v2 runs: 17 question-runs, 8 reached a verdict, and all 8 were NOT COMPARABLE.
+Seven v2 runs: 19 question-runs, 9 reached a verdict, and all 9 were NOT COMPARABLE.
 0 MATCH, 0 MISS. Causes (details in `NOTES.md`): the tuned control diverged, one value
 printed per fit, a wrong gradient sign, different data or starting values per fit, a number
 stated in the hypothesis (for example lambda = 10) missing from the task, and a 26 MB output
@@ -107,7 +119,7 @@ How the work is run, because it shaped what the numbers mean:
 ## Reproduce
 Prerequisites: Python 3.11, Docker, and Ollama with the model pulled
 (`ollama pull qwen2.5-coder:7b`). Neo4j 5 runs in a Docker container named `kepler-neo4j`
-(`docker start kepler-neo4j`); the graph client connects to `bolt://localhost:7687`.
+(create it once with `docker run -d --name kepler-neo4j -p 127.0.0.1:7474:7474 -p 127.0.0.1:7687:7687 -e NEO4J_AUTH=neo4j/keplerpassword neo4j:5`, later `docker start kepler-neo4j`); the graph client connects to `bolt://localhost:7687`.
 The graph client reads `NEO4J_URI`, `NEO4J_USER` and `NEO4J_PASSWORD` from the environment; the defaults match the local development container.
 
 ```
