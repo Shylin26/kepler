@@ -77,12 +77,14 @@ def run_with_self_correction(spec, max_attempts: int = 3, research_question: str
                 print(f"--- WARNING: total sandbox time ({total_sandbox_seconds:.2f}s) exceeded compute_budget_seconds ({spec.compute_budget_seconds}s) across {attempt} attempts ---")
             return {"success": True, "final_code": code, "attempts": attempt, "history": history, "total_sandbox_seconds": round(total_sandbox_seconds, 3), "budget_exceeded": budget_exceeded}
 
+        if total_sandbox_seconds > spec.compute_budget_seconds:
+            break
         task = build_retry_prompt(coder_task, code, verdict['reason'])
 
     budget_exceeded = total_sandbox_seconds > spec.compute_budget_seconds
     if budget_exceeded:
-        print(f"--- WARNING: total sandbox time ({total_sandbox_seconds:.2f}s) exceeded compute_budget_seconds ({spec.compute_budget_seconds}s) across {max_attempts} attempts ---")
-    return {"success": False, "final_code": code, "attempts": max_attempts, "history": history, "total_sandbox_seconds": round(total_sandbox_seconds, 3), "budget_exceeded": budget_exceeded}
+        print(f"--- WARNING: total sandbox time ({total_sandbox_seconds:.2f}s) exceeded compute_budget_seconds ({spec.compute_budget_seconds}s) across {len(history)} attempts ---")
+    return {"success": False, "final_code": code, "attempts": len(history), "history": history, "total_sandbox_seconds": round(total_sandbox_seconds, 3), "budget_exceeded": budget_exceeded}
 
 @ray.remote
 def run_with_self_correction_remote(spec, max_attempts: int = 3, research_question: str = None) -> dict:
