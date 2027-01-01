@@ -1983,3 +1983,7 @@ Untested idea: a retry that does not show the failing code.
 ## [31 december 2026] -- Correction: duplicated entry
 
 The entry "Retry prompt change the failing line: REJECT" appears three times because its command was run more than once. It records one experiment, run on 30 december (not 29 as headed). Left in place because this log is append-only.
+
+## [01 January 2027] -- Retry without the failing code: REJECT
+
+Rule committed first (b7e24ee). Same failing script, 10 retries per arm: exit 0 with current prompt 1, without code 4; identical to the failing script 9 and 0. Needed >= 7 and a gain >= 4. Not adopted. One failing script only.
