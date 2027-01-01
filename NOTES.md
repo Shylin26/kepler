@@ -1987,3 +1987,7 @@ The entry "Retry prompt change the failing line: REJECT" appears three times bec
 ## [01 January 2027] -- Retry without the failing code: REJECT
 
 Rule committed first (b7e24ee). Same failing script, 10 retries per arm: exit 0 with current prompt 1, without code 4; identical to the failing script 9 and 0. Needed >= 7 and a gain >= 4. Not adopted. One failing script only.
+
+## [01 January 2027] -- Soft stated-batch-size check added (not wired in)
+
+check_stated_batch_size: every batch size stated in the question must be bound to a batch-like name. Test rule committed first (8dfeb6f); 8 hand-written cases pass, and the lambda test still passes. Not replayed on logged scripts and not wired into the benchmark.
