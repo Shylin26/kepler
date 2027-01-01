@@ -6,6 +6,8 @@ import re
 
 STATED = re.compile(r"(?:\blambda\b|λ)\s*(?:=|of)\s*(\d+(?:\.\d+)?)", re.IGNORECASE)
 NAME = re.compile(r"lam|lmbda|l2|reg|penalty", re.IGNORECASE)
+STATED_BATCH = re.compile(r"batch[ _-]?sizes?\s*(?:of\s*)?(\d+(?:\s*(?:,|and|or|vs\.?)\s*\d+)*)", re.IGNORECASE)
+BATCH_NAME = re.compile(r"batch|^bs$", re.IGNORECASE)
 
 
 def _numbers(node):
@@ -15,15 +17,8 @@ def _numbers(node):
             if isinstance(i, ast.Constant) and type(i.value) in (int, float)]
 
 
-def check_stated_lambda(question: str, code: str) -> str:
-    stated = STATED.search(question)
-    if not stated:
-        return "not_stated"
-    try:
-        tree = ast.parse(code)
-    except SyntaxError:
-        return "unparsed"
-
+def _bindings(tree):
+    """(name, value node) pairs for assignments, loops, defaults and call arguments."""
     params = {n.name: [a.arg for a in n.args.args]
               for n in ast.walk(tree) if isinstance(n, ast.FunctionDef)}
     bound = []  # (name, value node)
@@ -41,7 +36,33 @@ def check_stated_lambda(question: str, code: str) -> str:
             bound += [(k.arg, k.value) for k in n.keywords if k.arg]
             if isinstance(n.func, ast.Name):
                 bound += list(zip(params.get(n.func.id, []), n.args))
+    return bound
+
+
+def check_stated_lambda(question: str, code: str) -> str:
+    stated = STATED.search(question)
+    if not stated:
+        return "not_stated"
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return "unparsed"
+
+    bound = _bindings(tree)
 
     value = float(stated.group(1))
     found = any(NAME.search(name) and value in _numbers(node) for name, node in bound)
     return "ok" if found else "missing"
+
+
+def check_stated_batch_size(question: str, code: str) -> str:
+    """Same statuses as check_stated_lambda. "ok" needs every stated batch size to be bound."""
+    stated = {float(x) for group in STATED_BATCH.findall(question) for x in re.findall(r"\d+", group)}
+    if not stated:
+        return "not_stated"
+    try:
+        tree = ast.parse(code)
+    except SyntaxError:
+        return "unparsed"
+    used = {v for name, node in _bindings(tree) if BATCH_NAME.search(name) for v in _numbers(node)}
+    return "ok" if stated <= used else "missing"
