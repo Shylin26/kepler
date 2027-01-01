@@ -1991,3 +1991,7 @@ Rule committed first (b7e24ee). Same failing script, 10 retries per arm: exit 0 
 ## [01 January 2027] -- Soft stated-batch-size check added (not wired in)
 
 check_stated_batch_size: every batch size stated in the question must be bound to a batch-like name. Test rule committed first (8dfeb6f); 8 hand-written cases pass, and the lambda test still passes. Not replayed on logged scripts and not wired into the benchmark.
+
+## [01 January 2027] -- Total compute budget now stops retries
+
+Test rule committed first (e22c00f); it failed before the change and passed after. No new attempt starts once total sandbox time exceeds compute_budget_seconds; "attempts" now reports attempts actually run. A running attempt is not cut short, so the total can still exceed the budget by one attempt. LLM time and tokens are not counted. Runs after this change may get fewer attempts than earlier ones.
