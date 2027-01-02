@@ -1995,3 +1995,7 @@ check_stated_batch_size: every batch size stated in the question must be bound t
 ## [01 January 2027] -- Total compute budget now stops retries
 
 Test rule committed first (e22c00f); it failed before the change and passed after. No new attempt starts once total sandbox time exceeds compute_budget_seconds; "attempts" now reports attempts actually run. A running attempt is not cut short, so the total can still exceed the budget by one attempt. LLM time and tokens are not counted. Runs after this change may get fewer attempts than earlier ones.
+
+## [02 January 2027] -- Template run for l2_penalty_train_mse_02: REJECT, first comparable run
+
+Rule committed first (f08f566). The model wrote only step(); the harness fixed data, init, lambda = 10, lr and steps. 1 of 10 comparable (needed 5), and that one was MATCH (refutes). First comparable run; a template run, not added to v2 totals. It does not show the model can design an experiment. Of runs 1-5 (6-10 not read): 3 correct; 2 and 4 did not divide by n; 5 never updated b and did not divide by n; 1 had break outside a loop. Runs 1 and 5 include divergence checks not asked for; the Coder standing prompt is a possible cause, untested.

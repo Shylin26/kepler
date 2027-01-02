@@ -1,0 +1,72 @@
+[
+  {
+    "run": 1,
+    "comparable": false,
+    "verdict": null,
+    "code": "def step(w, b, xs, ys, lam, lr):\n    n = len(xs)\n    dw = 2 / n * sum((w * x + b - y) * x for x, y in zip(xs, ys)) + 2 * lam * w\n    db = 2 / n * sum(w * x + b - y for x, y in zip(xs, ys))\n    w -= lr * dw\n    if abs(w) > 1e100:\n        print(f'diverged at step {i}')\n        break\n    return w, b",
+    "output": "  File \"<string>\", line 8\nSyntaxError: 'break' outside loop\n"
+  },
+  {
+    "run": 2,
+    "comparable": false,
+    "verdict": null,
+    "code": "def step(w, b, xs, ys, lam, lr):\n    dw = 0.0\n    db = 0.0\n    n = len(xs)\n    \n    for x, y in zip(xs, ys):\n        dw += (2 * w * x + 2 * b - 2 * y) * x\n        db += (2 * w * x + 2 * b - 2 * y)\n    \n    dw += 2 * lam * w\n    \n    w -= lr * dw\n    b -= lr * db\n    \n    return w, b",
+    "output": "STEP_WRONG\n"
+  },
+  {
+    "run": 3,
+    "comparable": true,
+    "verdict": "refutes",
+    "code": "def step(w, b, xs, ys, lam, lr):\n    dw = 0.0\n    db = 0.0\n    for x, y in zip(xs, ys):\n        dw += (w * x + b - y) * 2 * x + 2 * lam * w\n        db += 2 * (w * x + b - y)\n    \n    w -= lr * dw / len(xs)\n    b -= lr * db / len(xs)\n    \n    return w, b",
+    "output": "no penalty | step 0 | training MSE 10.771463\nno penalty | step 10 | training MSE 2.175633\nno penalty | step 100 | training MSE 0.229408\nno penalty | step 1000 | training MSE 0.227769\nno penalty | step 2000 | training MSE 0.227769\nlambda = 10 | step 0 | training MSE 10.771463\nlambda = 10 | step 10 | training MSE 2.747397\nlambda = 10 | step 100 | training MSE 1.640627\nlambda = 10 | step 1000 | training MSE 1.640626\nlambda = 10 | step 2000 | training MSE 1.640626\n"
+  },
+  {
+    "run": 4,
+    "comparable": false,
+    "verdict": null,
+    "code": "import random\n\ndef step(w, b, xs, ys, lam, lr):\n    random.seed(42)\n    n = len(xs)\n    dw = 0.0\n    db = 0.0\n    \n    for x, y in zip(xs, ys):\n        dw += (w * x + b - y) * 2 * x + 2 * lam * w\n        db += (w * x + b - y) * 2\n    \n    w -= lr * dw\n    b -= lr * db\n    \n    return w, b",
+    "output": "STEP_WRONG\n"
+  },
+  {
+    "run": 5,
+    "comparable": false,
+    "verdict": null,
+    "code": "def step(w, b, xs, ys, lam, lr):\n    n = len(xs)\n    dw = 0.0\n    for i in range(n):\n        dw += 2 * (w * xs[i] + b - ys[i]) * xs[i]\n    dw += 2 * lam * w\n    if abs(dw) > 1e100:\n        print('diverged at step N')\n        return None, None\n    w -= lr * dw\n    return w, b",
+    "output": "STEP_WRONG\n"
+  },
+  {
+    "run": 6,
+    "comparable": false,
+    "verdict": null,
+    "code": "import math\n\ndef step(w, b, xs, ys, lam, lr):\n    dw = 0\n    db = 0\n    n = len(xs)\n    \n    for x, y in zip(xs, ys):\n        dw += (w * x + b - y) * x + 2 * lam * w\n        db += (w * x + b - y)\n    \n    w -= lr * dw / n\n    if math.isinf(w) or math.isinf(b):\n        print('diverged at step 1')\n        return None, None\n    \n    return w, b",
+    "output": "STEP_WRONG\n"
+  },
+  {
+    "run": 7,
+    "comparable": false,
+    "verdict": null,
+    "code": "def step(w, b, xs, ys, lam, lr):\n    dw = 0.0\n    for x, y in zip(xs, ys):\n        dw += (w * x + b - y) * x + 2 * lam * w\n    db = sum(w * x + b - y for x, y in zip(xs, ys))\n    w -= lr * dw\n    b -= lr * db\n    return w, b",
+    "output": "STEP_WRONG\n"
+  },
+  {
+    "run": 8,
+    "comparable": false,
+    "verdict": null,
+    "code": "import math\n\ndef step(w, b, xs, ys, lam, lr):\n    dw = 0\n    db = 0\n    for x, y in zip(xs, ys):\n        pred = w * x + b\n        dw += (2 * (pred - y) * x + 2 * lam * w)\n        db += 2 * (pred - y)\n    w -= lr * dw\n    b -= lr * db\n    return w, b",
+    "output": "STEP_WRONG\n"
+  },
+  {
+    "run": 9,
+    "comparable": false,
+    "verdict": null,
+    "code": "def step(w, b, xs, ys, lam, lr):\n    w_gradient = sum(2 * (w * x + b - y) * x for x, y in zip(xs, ys)) + 2 * lam * w\n    b_gradient = sum(w * x + b - y for x, y in zip(xs, ys))\n    \n    new_w = w - lr * w_gradient\n    if abs(new_w) > 1e100:\n        return 'diverged at step 1'\n    \n    return (new_w, b)",
+    "output": "STEP_WRONG\n"
+  },
+  {
+    "run": 10,
+    "comparable": false,
+    "verdict": null,
+    "code": "import random\n\ndef step(w, b, xs, ys, lam, lr):\n    random.seed(42)\n    n = len(xs)\n    dw = sum(2 * (w * x + b - y) * x for x, y in zip(xs, ys)) / n + 2 * lam * w\n    db = sum(2 * (w * x + b - y) for x, y in zip(xs, ys)) / n\n    w -= lr * dw\n    if abs(w) > 1e100:\n        print('diverged at step 1')\n        return None, None\n    return w, b",
+    "output": "STEP_WRONG\n"
+  }
+]
