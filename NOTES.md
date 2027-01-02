@@ -1999,3 +1999,5 @@ Test rule committed first (e22c00f); it failed before the change and passed afte
 ## [02 January 2027] -- Template run for l2_penalty_train_mse_02: REJECT, first comparable run
 
 Rule committed first (f08f566). The model wrote only step(); the harness fixed data, init, lambda = 10, lr and steps. 1 of 10 comparable (needed 5), and that one was MATCH (refutes). First comparable run; a template run, not added to v2 totals. It does not show the model can design an experiment. Of runs 1-5 (6-10 not read): 3 correct; 2 and 4 did not divide by n; 5 never updated b and did not divide by n; 1 had break outside a loop. Runs 1 and 5 include divergence checks not asked for; the Coder standing prompt is a possible cause, untested.
+
+Clarification: in the entry above, "3 correct" means run number 3 was correct, not three runs.
